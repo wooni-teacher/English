@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>영어 탐정 사무소</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<div id="game">
+
+  <!-- 표지 -->
+  <section id="scr-title" class="screen active">
+    <div class="bgbox" id="title-bg"></div>
+    <div class="title-box">
+      <div class="eyebrow" id="title-ep">영어 탐정 사무소 · 1탄</div>
+      <h1 id="title-name">잃어버린 목소리</h1>
+      <p class="title-sub" id="title-sub"></p>
+      <div class="title-btns">
+        <button class="btn gold big" id="btn-new">🕵️ 처음부터 시작</button>
+        <button class="btn big hidden" id="btn-continue">▶ 이어서 하기</button>
+        <a class="btn ghost" href="index.html">← 사건 목록</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 탐정 고르기 -->
+  <section id="scr-select" class="screen">
+    <div class="sel-wrap">
+      <h2>나는 어떤 견습 탐정일까요?</h2>
+      <div class="sel-row">
+        <button class="sel-card" data-av="m"><span class="pic" data-pic="char/det_m" data-emoji="🧒"></span><b>견습 탐정 (남)</b></button>
+        <button class="sel-card" data-av="f"><span class="pic" data-pic="char/det_f" data-emoji="👧"></span><b>견습 탐정 (여)</b></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 장면 (프롤로그·엔딩) -->
+  <section id="scr-scene" class="screen">
+    <div class="bgbox" id="scene-bg"></div>
+  </section>
+
+  <!-- 에코 타운 지도 -->
+  <section id="scr-map" class="screen">
+    <div class="bgbox" id="map-bg"></div>
+    <div id="map-path"></div>
+    <div id="map-pins"></div>
+    <div class="hud-top">
+      <div class="pill" id="map-title">📍 에코 타운</div>
+      <div class="pill pieces" id="map-pieces"></div>
+      <div class="pill timer"><span>⏱</span><span class="t-left">40:00</span></div>
+    </div>
+    <div class="hud-btns">
+      <button class="round-btn" id="map-hint"><span class="pic sm" data-pic="char/hiro" data-emoji="🦎"></span><span>히로 힌트</span></button>
+      <button class="round-btn" id="map-note"><span class="emo">📒</span><span>탐정 수첩</span></button>
+    </div>
+  </section>
+
+  <!-- 방 안 -->
+  <section id="scr-room" class="screen">
+    <div class="bgbox" id="room-bg"></div>
+    <button id="room-npc" class="npc hidden"><span class="pic" id="room-npc-pic"></span><span class="npc-name" id="room-npc-name"></span></button>
+    <div class="hud-top">
+      <div class="pill" id="room-loc"></div>
+      <div class="pill pieces" id="room-pieces"></div>
+      <div class="pill timer"><span>⏱</span><span class="t-left">40:00</span></div>
+    </div>
+    <div class="mission-bar">
+      <div class="m-steps" id="m-steps"></div>
+      <button class="btn gold big" id="m-go">▶ 미션 시작</button>
+    </div>
+    <div class="room-btns">
+      <button class="btn ghost" id="room-exit">← 지도로</button>
+      <button class="btn ghost" id="room-replay">🔁 다시 듣기</button>
+    </div>
+    <div class="hud-btns">
+      <button class="round-btn" id="room-hint"><span class="pic sm" data-pic="char/hiro" data-emoji="🦎"></span><span>히로 힌트</span></button>
+      <button class="round-btn" id="room-note"><span class="emo">📒</span><span>탐정 수첩</span></button>
+    </div>
+  </section>
+
+  <!-- 대화창 -->
+  <div id="dialog" class="hidden">
+    <div class="portrait"><span class="pic" id="dlg-pic"></span></div>
+    <div class="bubble">
+      <div class="dlg-name" id="dlg-name"></div>
+      <div class="dlg-text" id="dlg-text"></div>
+      <div class="dlg-sub" id="dlg-sub"></div>
+      <div class="dlg-tools">
+        <button id="dlg-say" title="다시 듣기">🔊</button>
+        <button id="dlg-ko" class="hidden">한글 뜻</button>
+        <span class="dlg-next">눌러서 계속 ▼</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 미션 창 -->
+  <div id="mission" class="overlay hidden">
+    <div class="m-box" id="m-box">
+      <div class="m-head"><span class="m-kind" id="m-kind"></span><span class="m-title" id="m-title"></span><button class="x" id="m-x">✕</button></div>
+      <div class="m-q" id="m-q"></div>
+      <div class="m-body" id="m-body"></div>
+      <div class="m-foot" id="m-foot"></div>
+    </div>
+  </div>
+
+  <!-- 탐정 수첩 -->
+  <div id="notebook" class="overlay hidden">
+    <div class="nb-box">
+      <div class="m-head"><span class="m-title">📒 탐정 수첩</span><button class="x" id="nb-x">✕</button></div>
+      <div class="nb-tabs"><button data-tab="clue" class="on">🔍 단서</button><button data-tab="sus" id="nb-tab-sus">🕵️ 용의자</button><button data-tab="expr">🗣️ 배운 표현</button></div>
+      <div class="nb-body" id="nb-body"></div>
+    </div>
+  </div>
+
+  <!-- 난이도 고르기 -->
+  <div id="level" class="overlay hidden">
+    <div class="lv-box">
+      <h2>탐정 등급을 골라요</h2>
+      <p class="lv-note">이야기와 단서는 같아요. 말하기·쓰기 방법과 힌트 수가 달라요.</p>
+      <div class="lv-row">
+        <button class="lv-card" data-lv="1"><span class="badge b1">🥉</span><b>견습 탐정</b><small>듣고 따라 말하기<br>낱말 카드 맞추기<br>한글 뜻 항상 보기<br>힌트 무제한</small></button>
+        <button class="lv-card" data-lv="2"><span class="badge b2">🥈</span><b>정식 탐정</b><small>상황 보고 말하기<br>알파벳 타일·헷갈리는 카드<br>한글 뜻은 버튼으로<br>힌트 방마다 3번</small></button>
+        <button class="lv-card" data-lv="3"><span class="badge b3">🥇</span><b>수석 탐정</b><small>상황만 보고 말하기<br>핵심 낱말 직접 쓰기<br>한글 뜻 없음<br>힌트 방마다 1번</small></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 결과 -->
+  <div id="result" class="overlay hidden">
+    <div class="res-box">
+      <div class="res-badge" id="res-badge">🥉</div>
+      <h2 id="res-title">사건 해결!</h2>
+      <div class="res-row"><span>걸린 시간</span><b id="res-time"></b></div>
+      <div class="res-row"><span>힌트</span><b id="res-hint"></b></div>
+      <div class="res-row"><span>말하기 통과</span><b id="res-speak"></b></div>
+      <p id="res-msg"></p>
+      <div class="title-btns"><a class="btn gold big" id="res-next" href="index.html">다음 이야기 ▶</a><a class="btn ghost" href="index.html">사건 목록</a></div>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden"></div>
+  <div id="fade"></div>
+  <div id="tester" class="hidden"><b>🧪 테스터</b><button id="t-pass">이 미션 통과</button><button id="t-room">방 건너뛰기</button><button id="t-end">엔딩 보기</button></div>
+</div>
+<script type="module" src="js/engine.js"></script>
+</body>
+</html>

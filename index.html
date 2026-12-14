@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>5학년 영어 허브</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<link rel="stylesheet" href="shared/hub.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="logo">ABC</span><div><b>5학년 영어 허브</b><small>English Hub</small></div></div>
+    <div class="tabs" role="tablist">
+      <button data-sem="1">1학기</button>
+      <button data-sem="2" class="on">2학기</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="sem" data-sem="2">
+    <h2>2학기 · Lesson 7 ~ 12</h2>
+    <div class="cards">
+      <a class="card feature" href="detective/index.html">
+        <div class="c-pic" data-pic="img/ui/title_ep1" data-emoji="🕵️"></div>
+        <div class="c-body">
+          <span class="tag">방탈출 · 3탄</span>
+          <h3>영어 탐정 사무소: 잃어버린 목소리</h3>
+          <p>에코 타운 사람들의 사라진 목소리를 찾아요. 영어로 말하고 써서 방을 탈출해요.</p>
+          <div class="lessons"><span>1탄 L7·L8</span><span>2탄 L9·L10</span><span>3탄 L11·L12</span></div>
+          <div class="my-badges" id="badges"></div>
+        </div>
+      </a>
+      <div class="card soon"><div class="c-pic"><i class="ph">🗣️</i></div><div class="c-body"><span class="tag gray">준비 중</span><h3>다음 영어 활동</h3><p>새 활동이 생기면 여기에 추가돼요.</p></div></div>
+    </div>
+  </section>
+
+  <section class="sem hidden" data-sem="1">
+    <h2>1학기 · Lesson 1 ~ 6</h2>
+    <div class="cards">
+      <div class="card soon"><div class="c-pic"><i class="ph">📚</i></div><div class="c-body"><span class="tag gray">준비 중</span><h3>1학기 활동</h3><p>1학기 영어 활동을 준비하고 있어요.</p></div></div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>기록은 이 기기에만 저장돼요. 다른 기기에서는 처음부터 시작해요.</p>
+  <label class="tester"><input type="checkbox" id="tester"> 🧪 테스터 모드 <small>(선생님 점검용: 모든 탄·방이 열리고 미션을 버튼으로 통과해요)</small></label>
+</footer>
+
+<script type="module">
+import { get, isTester, setTester } from './shared/store.js';
+const $ = s => document.querySelector(s);
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.sem').forEach(s => s.classList.toggle('hidden', s.dataset.sem !== b.dataset.sem));
+  try { localStorage.setItem('english-hub-sem', b.dataset.sem); } catch (e) {}
+});
+try { const sem = localStorage.getItem('english-hub-sem'); if (sem) document.querySelector(`.tabs button[data-sem="${sem}"]`)?.click(); } catch (e) {}
+// 그림: 파일이 있으면 그림, 없으면 이모지
+document.querySelectorAll('[data-pic]').forEach(el => {
+  el.innerHTML = `<i class="ph">${el.dataset.emoji}</i>`;
+  const exts = ['webp', 'png', 'jpg']; let i = 0;
+  const tryNext = () => { if (i >= exts.length) return; const im = new Image(), src = `${el.dataset.pic}.${exts[i++]}`; im.onload = () => { el.innerHTML = ''; el.append(im); }; im.onerror = tryNext; im.src = src; };
+  tryNext();
+});
+const badges = get('badges', {}); const B = { 1: '🥉', 2: '🥈', 3: '🥇' };
+$('#badges').innerHTML = [1, 2, 3].map(n => `<span class="${badges[n] ? 'got' : ''}">${n}탄 ${badges[n] ? B[badges[n]] : '·'}</span>`).join('');
+const t = $('#tester'); t.checked = isTester();
+t.onchange = () => { setTester(t.checked); document.body.classList.toggle('testing', t.checked); };
+document.body.classList.toggle('testing', isTester());
+</script>
+</body>
+</html>
