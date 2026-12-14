@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 8 생김새 말하기 · 5학년 영어 허브</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  h1{font-size:40px;margin:26px 0 4px}
+  .lead{color:var(--muted);margin:0 0 24px;font-size:17px}
+  h2.sec{font-size:26px;margin:30px 0 12px}
+  .acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+  .act{padding:26px;display:flex;flex-direction:column;gap:10px;min-height:220px}
+  .act .step{font-weight:800;font-size:14px;color:var(--coral)}
+  .act h2{margin:0;font-size:30px}
+  .act p{margin:0;color:var(--muted);flex:1;line-height:1.5}
+  .act .ic{font-size:44px}
+  .act.soon{opacity:.5}
+  .exs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+  .ex{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:14px 16px;border-radius:14px;background:var(--card);border:2px solid var(--line)}
+  .ex .en{font-weight:800;font-size:18px;color:var(--ink)}
+  .ex .ko{color:var(--muted);font-size:14px}
+  .ex.playing{border-color:var(--sky)}
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="back" href="../../index.html">← 영어 허브</a>
+    <span class="sp"></span>
+    <span class="title display">2학기 Lesson 8 · 생김새 말하기</span>
+  </div>
+  <div class="wrap">
+    <h1 class="display">생김새 말하기 👓</h1>
+    <p class="lead">사람의 머리 모양, 눈, 옷차림을 영어로 말해요.</p>
+    <div class="acts">
+      <a class="card act" href="../../detective/game.html?ep=1">
+        <span class="ic">🕵️</span>
+        <span class="step">활동 · 혼자 · Lesson 7·8</span>
+        <h2 class="display">영어 탐정 사무소 1탄</h2>
+        <p>「축제 뒤에 사라진 목소리」 사라진 목소리를 찾아 방을 탈출해요. 영어로 말하고 써서 자물쇠를 열어요.</p>
+      </a>
+      <div class="card act soon">
+        <span class="ic">➕</span>
+        <span class="step">준비 중</span>
+        <h2 class="display">다음 활동</h2>
+        <p>이 Lesson의 새 활동이 생기면 여기에 추가돼요.</p>
+      </div>
+    </div>
+    <h2 class="sec display">핵심 표현 듣기</h2>
+    <div class="exs">
+      <button class="ex" data-file="expr_ep1_17" data-en="What does he look like?"><span class="en">🔊 What does he look like?</span><span class="ko">그는 어떻게 생겼니?</span></button>
+      <button class="ex" data-file="expr_ep1_18" data-en="What does she look like?"><span class="en">🔊 What does she look like?</span><span class="ko">그녀는 어떻게 생겼니?</span></button>
+      <button class="ex" data-file="expr_ep1_19" data-en="He has short straight hair."><span class="en">🔊 He has short straight hair.</span><span class="ko">그는 짧은 생머리야.</span></button>
+      <button class="ex" data-file="expr_ep1_20" data-en="He has short curly hair."><span class="en">🔊 He has short curly hair.</span><span class="ko">그는 짧은 곱슬머리야.</span></button>
+      <button class="ex" data-file="expr_ep1_21" data-en="She has long curly hair."><span class="en">🔊 She has long curly hair.</span><span class="ko">그녀는 긴 곱슬머리야.</span></button>
+      <button class="ex" data-file="expr_ep1_22" data-en="She has long straight hair."><span class="en">🔊 She has long straight hair.</span><span class="ko">그녀는 긴 생머리야.</span></button>
+      <button class="ex" data-file="expr_ep1_23" data-en="He has blue eyes."><span class="en">🔊 He has blue eyes.</span><span class="ko">그는 눈이 파란색이야.</span></button>
+      <button class="ex" data-file="expr_ep1_24" data-en="He&#x27;s wearing a green T-shirt."><span class="en">🔊 He&#x27;s wearing a green T-shirt.</span><span class="ko">그는 초록색 티셔츠를 입고 있어.</span></button>
+      <button class="ex" data-file="expr_ep1_25" data-en="He is wearing yellow glasses."><span class="en">🔊 He is wearing yellow glasses.</span><span class="ko">그는 노란 안경을 쓰고 있어.</span></button>
+      <button class="ex" data-file="expr_ep1_26" data-en="She is wearing an orange dress."><span class="en">🔊 She is wearing an orange dress.</span><span class="ko">그녀는 주황색 원피스를 입고 있어.</span></button>
+      <button class="ex" data-file="expr_ep1_27" data-en="He&#x27;s wearing a cap."><span class="en">🔊 He&#x27;s wearing a cap.</span><span class="ko">그는 모자를 쓰고 있어.</span></button>
+    </div>
+  </div>
+<script type="module">
+import { play } from '../../shared/voice.js';
+document.querySelectorAll('.ex').forEach(b => b.onclick = async () => {
+  document.querySelectorAll('.ex').forEach(x => x.classList.remove('playing')); b.classList.add('playing');
+  await play(`../../audio/expr/${b.dataset.file}.mp3`, b.dataset.en, { lang: 'en' });
+  b.classList.remove('playing');
+});
+</script>
+</body>
+</html>

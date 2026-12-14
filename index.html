@@ -2,75 +2,123 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>5학년 영어 허브</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
-<link rel="stylesheet" href="shared/hub.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .hero{padding:44px 20px 24px;text-align:center}
+  .hero .eyebrow{font-weight:700;color:var(--coral);letter-spacing:.1em;font-size:14px}
+  .hero h1{font-size:52px;margin:8px 0 6px}
+  .hero p{margin:0;color:var(--muted);font-size:17px}
+  .tabs{display:flex;justify-content:center;gap:10px;margin:18px 0 26px}
+  .tab{padding:12px 30px;border-radius:999px;font-size:20px;background:var(--card);border:2px solid var(--line)}
+  .tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+  .unit{padding:22px;position:relative;min-height:170px;display:flex;flex-direction:column;gap:8px}
+  .unit .no{font-size:15px;font-weight:800;color:var(--muted)}
+  .unit h3{margin:0;font-size:28px}
+  .unit .desc{color:var(--muted);font-size:15px;flex:1}
+  .unit .en{font-size:14px;color:var(--sky);font-weight:700}
+  .unit.ready{cursor:pointer;border-color:var(--ink)}
+  .unit.ready:hover{transform:translateY(-2px)}
+  .unit.ready .badge{background:var(--mint);color:#fff}
+  .unit.soon{opacity:.55}
+  .badge{align-self:flex-start;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:800;background:#efe8d8}
+  .deco{position:absolute;right:18px;top:16px;font-size:34px}
+  .finale{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);overflow:hidden;margin-bottom:26px;border-color:var(--ink);color:inherit;text-decoration:none}
+  .finale:hover{transform:translateY(-2px)}
+  .finale .pic{min-height:220px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#ffd1dc,#ffe7a3 55%,#a8e0ff);font-size:110px}
+  .finale .pic img{width:100%;height:100%;min-height:220px;object-fit:cover;display:block}
+  .finale .txt{padding:24px 26px;display:flex;flex-direction:column;gap:8px}
+  .finale .no{font-size:15px;font-weight:800;color:var(--coral)}
+  .finale h3{margin:0;font-size:34px}
+  .finale .desc{color:var(--muted);font-size:15px;line-height:1.55;flex:1;word-break:keep-all}
+  .finale .badge{background:var(--mint);color:#fff}
+  .finale .eps{display:flex;gap:6px;flex-wrap:wrap}
+  .finale .eps span{padding:3px 10px;border-radius:999px;font-size:13px;font-weight:800;background:#efe8d8;color:var(--muted)}
+  .finale .eps span.got{background:#fff0c2;color:#7a5200}
+  .sem-hidden{display:none}
+  @media (max-width:640px){.finale{grid-template-columns:1fr}}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:40px 0 30px}
+  .tester{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:14px;font-weight:700;color:var(--ink)}
+  .tester input{width:20px;height:20px}
+  body.testing::before{content:'🧪 테스터 모드 켜짐';position:fixed;top:8px;right:8px;z-index:9;background:#ffe9f0;border:2px solid #e05a8a;border-radius:10px;padding:2px 10px;font-size:14px;font-weight:700}
+</style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <div class="brand"><span class="logo">ABC</span><div><b>5학년 영어 허브</b><small>English Hub</small></div></div>
-    <div class="tabs" role="tablist">
-      <button data-sem="1">1학기</button>
-      <button data-sem="2" class="on">2학기</button>
-    </div>
+  <div class="hero">
+    <div class="eyebrow">GRADE 5 · ENGLISH</div>
+    <h1 class="display">5학년 영어 허브</h1>
+    <p>Lesson을 골라 영어 활동을 시작해요</p>
   </div>
-</header>
-
-<main class="wrap">
-  <section class="sem" data-sem="2">
-    <h2>2학기 · Lesson 7 ~ 12</h2>
-    <div class="cards">
-      <a class="card feature" href="detective/index.html">
-        <div class="c-pic" data-pic="img/ui/title_ep1" data-emoji="🕵️"></div>
-        <div class="c-body">
-          <span class="tag">방탈출 · 3탄</span>
-          <h3>영어 탐정 사무소: 잃어버린 목소리</h3>
-          <p>에코 타운 사람들의 사라진 목소리를 찾아요. 영어로 말하고 써서 방을 탈출해요.</p>
-          <div class="lessons"><span>1탄 L7·L8</span><span>2탄 L9·L10</span><span>3탄 L11·L12</span></div>
-          <div class="my-badges" id="badges"></div>
-        </div>
-      </a>
-      <div class="card soon"><div class="c-pic"><i class="ph">🗣️</i></div><div class="c-body"><span class="tag gray">준비 중</span><h3>다음 영어 활동</h3><p>새 활동이 생기면 여기에 추가돼요.</p></div></div>
+  <div class="wrap">
+    <div class="tabs">
+      <button class="tab display" data-s="1">1학기</button>
+      <button class="tab display" data-s="2">2학기</button>
     </div>
-  </section>
-
-  <section class="sem hidden" data-sem="1">
-    <h2>1학기 · Lesson 1 ~ 6</h2>
-    <div class="cards">
-      <div class="card soon"><div class="c-pic"><i class="ph">📚</i></div><div class="c-body"><span class="tag gray">준비 중</span><h3>1학기 활동</h3><p>1학기 영어 활동을 준비하고 있어요.</p></div></div>
-    </div>
-  </section>
-</main>
-
-<footer class="wrap foot">
-  <p>기록은 이 기기에만 저장돼요. 다른 기기에서는 처음부터 시작해요.</p>
-  <label class="tester"><input type="checkbox" id="tester"> 🧪 테스터 모드 <small>(선생님 점검용: 모든 탄·방이 열리고 미션을 버튼으로 통과해요)</small></label>
-</footer>
-
+    <a class="card finale" id="finale" href="detective/index.html">
+      <div class="pic" id="finale-pic">🕵️</div>
+      <div class="txt">
+        <span class="no">2학기 마무리 · Lesson 7~12 · 3탄 시리즈</span>
+        <h3 class="display">영어 탐정 사무소: 잃어버린 목소리</h3>
+        <span class="desc">에코 타운 사람들이 영어로 말을 못 하게 됐어요! 견습 탐정과 히로가 영어로 말하고 써서 방을 탈출하고, 사라진 목소리를 되찾아요. 1탄 L7·8 · 2탄 L9·10 · 3탄 L11·12</span>
+        <div class="eps" id="eps"></div>
+        <span class="badge">열기 →</span>
+      </div>
+    </a>
+    <div class="grid" id="grid"></div>
+  </div>
+  <footer>
+    5학년 · 영어 허브 · 기록은 이 기기에만 저장돼요<br>
+    <label class="tester"><input type="checkbox" id="tester"> 🧪 테스터 모드 (선생님 점검용: 모든 탄·방이 열리고 미션을 버튼으로 통과해요)</label>
+  </footer>
 <script type="module">
 import { get, isTester, setTester } from './shared/store.js';
-const $ = s => document.querySelector(s);
-document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
-  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
-  document.querySelectorAll('.sem').forEach(s => s.classList.toggle('hidden', s.dataset.sem !== b.dataset.sem));
-  try { localStorage.setItem('english-hub-sem', b.dataset.sem); } catch (e) {}
-});
-try { const sem = localStorage.getItem('english-hub-sem'); if (sem) document.querySelector(`.tabs button[data-sem="${sem}"]`)?.click(); } catch (e) {}
-// 그림: 파일이 있으면 그림, 없으면 이모지
-document.querySelectorAll('[data-pic]').forEach(el => {
-  el.innerHTML = `<i class="ph">${el.dataset.emoji}</i>`;
-  const exts = ['webp', 'png', 'jpg']; let i = 0;
-  const tryNext = () => { if (i >= exts.length) return; const im = new Image(), src = `${el.dataset.pic}.${exts[i++]}`; im.onload = () => { el.innerHTML = ''; el.append(im); }; im.onerror = tryNext; im.src = src; };
-  tryNext();
-});
-const badges = get('badges', {}); const B = { 1: '🥉', 2: '🥈', 3: '🥇' };
-$('#badges').innerHTML = [1, 2, 3].map(n => `<span class="${badges[n] ? 'got' : ''}">${n}탄 ${badges[n] ? B[badges[n]] : '·'}</span>`).join('');
-const t = $('#tester'); t.checked = isTester();
-t.onchange = () => { setTester(t.checked); document.body.classList.toggle('testing', t.checked); };
-document.body.classList.toggle('testing', isTester());
+// Lesson 목록: 준비된 Lesson에 href를 넣으면 카드가 열립니다.
+const UNITS = {
+  1: [1, 2, 3, 4, 5, 6].map(n => ({ n })),
+  2: [
+    { n: 7, title: '지난 일 말하기', en: 'What did you do during the vacation?', desc: '방학에 한 일을 묻고 답해요', href: 's2/l7/index.html', deco: '🏖️' },
+    { n: 8, title: '생김새 말하기', en: 'What does he look like?', desc: '사람의 생김새와 옷차림을 말해요', href: 's2/l8/index.html', deco: '👓' },
+    { n: 9, title: '길 묻고 답하기', en: 'Where is the toy store?', desc: '길을 묻고 안내해요', href: 's2/l9/index.html', deco: '🧭' },
+    { n: 10, title: '물건 값 묻고 사기', en: 'How much are these gloves?', desc: '가격을 묻고 물건을 사요', href: 's2/l10/index.html', deco: '🛍️' },
+    { n: 11, title: '집 안에 있는 것 말하기', en: "What's in the kitchen?", desc: '방에 무엇이 있는지 말해요', href: 's2/l11/index.html', deco: '🏠' },
+    { n: 12, title: '하고 싶은 일 말하기', en: 'What do you want to do?', desc: '하고 싶은 일을 묻고 제안해요', href: 's2/l12/index.html', deco: '⛺' },
+  ],
+};
+let sem = 2;
+try { sem = parseInt(localStorage.getItem('english5-sem')) || 2; } catch (e) {}
+function render() {
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', +t.dataset.s === sem));
+  document.getElementById('finale').classList.toggle('sem-hidden', sem !== 2);
+  document.getElementById('grid').innerHTML = UNITS[sem].map(u => u.href ? `
+    <a class="card unit ready" href="${u.href}">
+      <span class="deco">${u.deco || ''}</span>
+      <span class="no">${sem}학기 Lesson ${u.n}</span>
+      <h3 class="display">${u.title}</h3>
+      <span class="en">${u.en}</span>
+      <span class="desc">${u.desc || ''}</span>
+      <span class="badge">열기 →</span>
+    </a>` : `
+    <div class="card unit soon">
+      <span class="no">${sem}학기 Lesson ${u.n}</span>
+      <h3 class="display">${u.title || '준비 중'}</h3>
+      <span class="desc"></span>
+      <span class="badge">준비 중</span>
+    </div>`).join('');
+}
+document.querySelectorAll('.tab').forEach(t => t.onclick = () => { sem = +t.dataset.s; try { localStorage.setItem('english5-sem', sem); } catch (e) {} render(); });
+render();
+// 표지 그림 (img/ui/title_ep1 이 있으면 그 그림)
+(() => { const el = document.getElementById('finale-pic'), ex = ['webp', 'png', 'jpg']; let i = 0;
+  const next = () => { if (i >= ex.length) return; const im = new Image(); im.onload = () => { el.textContent = ''; el.append(im); }; im.onerror = next; im.src = `img/ui/title_ep1.${ex[i++]}`; }; next(); })();
+const badges = get('badges', {}), B = { 1: '🥉', 2: '🥈', 3: '🥇' };
+document.getElementById('eps').innerHTML = [1, 2, 3].map(n => `<span class="${badges[n] ? 'got' : ''}">${n}탄 ${badges[n] ? B[badges[n]] + ' 해결' : ''}</span>`).join('');
+const t = document.getElementById('tester'); t.checked = isTester();
+const paint = () => document.body.classList.toggle('testing', isTester());
+t.onchange = () => { setTester(t.checked); paint(); }; paint();
 </script>
 </body>
 </html>

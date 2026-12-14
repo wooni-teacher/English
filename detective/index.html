@@ -2,48 +2,65 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>영어 탐정 사무소 · 잃어버린 목소리</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>영어 탐정 사무소 · 5학년 영어 허브</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
-<link rel="stylesheet" href="../shared/hub.css">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  h1{font-size:40px;margin:26px 0 4px}
+  .lead{color:var(--muted);margin:0 0 18px;font-size:17px;word-break:keep-all}
+  .av{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:22px;font-weight:700}
+  .av button{padding:8px 16px;border-radius:999px;background:var(--card);border:2px solid var(--line);font-weight:700}
+  .av button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .eps{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+  .ep{overflow:hidden;display:flex;flex-direction:column}
+  .ep:hover{transform:translateY(-2px)}
+  .ep .pic{height:180px;display:flex;align-items:center;justify-content:center;font-size:84px;background:linear-gradient(160deg,#ffd1dc,#ffe7a3 55%,#a8e0ff)}
+  .ep .pic img{width:100%;height:100%;object-fit:cover;display:block}
+  .ep .txt{padding:18px 22px 22px;display:flex;flex-direction:column;gap:6px}
+  .ep .step{font-weight:800;font-size:14px;color:var(--coral)}
+  .ep h2{margin:0;font-size:28px}
+  .ep .state{font-weight:800;color:var(--muted)}
+  .ep .state.done{color:var(--mint)}
+  .how{padding:20px 24px;margin:26px 0 40px}
+  .how h2{margin:0 0 6px;font-size:24px}
+  .how ul{margin:0;padding-left:20px;line-height:1.8}
+</style>
 </head>
-<body class="det">
-<div class="wrap">
-  <div class="det-hero">
+<body>
+  <div class="topbar">
     <a class="back" href="../index.html">← 영어 허브</a>
-    <h1>영어 탐정 사무소: 잃어버린 목소리</h1>
-    <p>에코 타운 사람들이 영어로 말을 못 하게 됐어요. 견습 탐정과 히로가 사라진 목소리를 찾아 떠나요!</p>
-    <div class="av-row"><span>나의 탐정:</span><button data-av="m">🧒 견습 탐정 (남)</button><button data-av="f">👧 견습 탐정 (여)</button></div>
+    <span class="sp"></span>
+    <span class="title display">2학기 마무리 · Lesson 7~12</span>
   </div>
-  <div class="eps" id="eps"></div>
-  <div class="how">
-    <h3>이렇게 해요</h3>
-    <ul>
-      <li>탄을 시작할 때 <b>견습 · 정식 · 수석</b> 탐정 등급을 골라요. 이야기는 같고, 말하기·쓰기 방법과 힌트 수가 달라요.</li>
-      <li>🎤 말하기 주문은 <b>50점</b>이면 통과! 틀리게 말해도 괜찮아요. 크롬(Chrome)에서 해요.</li>
-      <li>방마다 목소리 조각을 찾아 5개를 모으면 사건 해결이에요.</li>
-    </ul>
+  <div class="wrap">
+    <h1 class="display">영어 탐정 사무소: 잃어버린 목소리 🕵️</h1>
+    <p class="lead">에코 타운 사람들이 영어로 말을 못 하게 됐어요. 견습 탐정과 히로가 영어로 말하고 써서 방을 탈출하고, 사라진 목소리를 되찾아요.</p>
+    <div class="av"><span>나의 탐정</span><button data-av="m">🧒 견습 탐정 (남)</button><button data-av="f">👧 견습 탐정 (여)</button></div>
+    <div class="eps" id="eps"></div>
+    <div class="card how">
+      <h2 class="display">이렇게 해요</h2>
+      <ul>
+        <li>탄을 시작할 때 <b>견습 · 정식 · 수석</b> 탐정 등급을 골라요. 이야기는 같고, 말하기·쓰기 방법과 힌트 수가 달라요.</li>
+        <li>🎤 말하기 주문은 <b>50점</b>이면 통과! 틀리게 말해도 괜찮아요. 크롬(Chrome)에서 해요.</li>
+        <li>방마다 목소리 조각을 하나씩 찾아요. 5개를 모으면 사건 해결!</li>
+      </ul>
+    </div>
   </div>
-</div>
 <script type="module">
 import { get, set } from '../shared/store.js';
 import { TITLES } from './data/script.js';
 const LESS = { 1: 'Lesson 7 · 8', 2: 'Lesson 9 · 10', 3: 'Lesson 11 · 12' }, EMO = { 1: '🎪', 2: '🧭', 3: '🏚️' }, B = { 1: '🥉 견습', 2: '🥈 정식', 3: '🥇 수석' };
 const badges = get('badges', {});
-function stateOf(n) { try { const s = JSON.parse(localStorage.getItem(`english-detective-ep${n}-v1`)); if (s && s.prologue && !s.done) return `▶ 이어하기 (목소리 조각 ${s.pieces || 0}/5)`; } catch (e) {} return ''; }
-document.getElementById('eps').innerHTML = [1, 2, 3].map(n => `<a class="ep" href="game.html?ep=${n}">
-  <div class="c-pic" data-pic="../img/ui/title_ep${n}" data-emoji="${EMO[n]}"></div>
-  <div class="ep-body"><span class="ep-no">${n}탄 · ${LESS[n]}</span><h3>${TITLES[n]}</h3>
-  <div class="ep-state ${badges[n] ? 'done' : ''}">${badges[n] ? `✅ 해결 · ${B[badges[n]]} 배지` : stateOf(n) || '🔍 사건 시작하기'}</div></div></a>`).join('');
-document.querySelectorAll('[data-pic]').forEach(el => {
-  el.innerHTML = `<i class="ph">${el.dataset.emoji}</i>`;
-  const exts = ['webp', 'png', 'jpg']; let i = 0;
-  const tryNext = () => { if (i >= exts.length) return; const im = new Image(); im.onload = () => { el.innerHTML = ''; el.append(im); }; im.onerror = tryNext; im.src = `${el.dataset.pic}.${exts[i++]}`; };
-  tryNext();
-});
-const av = () => get('avatar', '');
-const paint = () => document.querySelectorAll('[data-av]').forEach(b => b.classList.toggle('on', b.dataset.av === av()));
+function stateOf(n) { try { const s = JSON.parse(localStorage.getItem(`english-detective-ep${n}-v1`)); if (s && s.prologue && !s.done) return `▶ 이어하기 · 목소리 조각 ${s.pieces || 0}/5`; } catch (e) {} return ''; }
+document.getElementById('eps').innerHTML = [1, 2, 3].map(n => `<a class="card ep" href="game.html?ep=${n}">
+  <div class="pic" data-pic="../img/ui/title_ep${n}">${EMO[n]}</div>
+  <div class="txt"><span class="step">${n}탄 · ${LESS[n]}</span><h2 class="display">${TITLES[n]}</h2>
+  <span class="state ${badges[n] ? 'done' : ''}">${badges[n] ? `✅ 해결 · ${B[badges[n]]} 배지` : stateOf(n) || '🔍 사건 시작하기'}</span></div></a>`).join('');
+document.querySelectorAll('[data-pic]').forEach(el => { const ex = ['webp', 'png', 'jpg']; let i = 0;
+  const next = () => { if (i >= ex.length) return; const im = new Image(); im.onload = () => { el.textContent = ''; el.append(im); }; im.onerror = next; im.src = `${el.dataset.pic}.${ex[i++]}`; }; next(); });
+const paint = () => document.querySelectorAll('[data-av]').forEach(b => b.classList.toggle('on', b.dataset.av === get('avatar', '')));
 document.querySelectorAll('[data-av]').forEach(b => b.onclick = () => { set('avatar', b.dataset.av); paint(); });
 paint();
 </script>
