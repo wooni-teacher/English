@@ -111,9 +111,9 @@ function render() {
 }
 document.querySelectorAll('.tab').forEach(t => t.onclick = () => { sem = +t.dataset.s; try { localStorage.setItem('english5-sem', sem); } catch (e) {} render(); });
 render();
-// 표지 그림 (img/ui/title_ep1 이 있으면 그 그림)
+// 표지 그림 (img/ui/cover_1 이 있으면 그 그림)
 (() => { const el = document.getElementById('finale-pic'), ex = ['webp', 'png', 'jpg']; let i = 0;
-  const next = () => { if (i >= ex.length) return; const im = new Image(); im.onload = () => { el.textContent = ''; el.append(im); }; im.onerror = next; im.src = `img/ui/title_ep1.${ex[i++]}`; }; next(); })();
+  const next = () => { if (i >= ex.length) return; const im = new Image(); im.onload = () => { el.textContent = ''; el.append(im); }; im.onerror = next; im.src = `img/ui/cover_1.${ex[i++]}`; }; next(); })();
 const badges = get('badges', {}), B = { 1: '🥉', 2: '🥈', 3: '🥇' };
 document.getElementById('eps').innerHTML = [1, 2, 3].map(n => `<span class="${badges[n] ? 'got' : ''}">${n}탄 ${badges[n] ? B[badges[n]] + ' 해결' : ''}</span>`).join('');
 const t = document.getElementById('tester'); t.checked = isTester();

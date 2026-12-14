@@ -6,9 +6,9 @@ export default {
   no: 3, title: '조용한 집의 비밀', sub: 'Lesson 11 집 안 물건 말하기 · Lesson 12 하고 싶은 일 말하기',
   cover: bg('ui/title_ep3', '🏚️', '3탄 표지', 'gray'),
   prologue: [
-    { bg: bg('bg/ep2_end_house', '🏚️', '쉿 박사의 집 앞', 'gray'), lines: [1, 2, 3], pick: 'level' },
+    { bg: bg('bg/ep2_end', '🏚️', '쉿 박사의 집 앞', 'gray'), lines: [1, 2, 3], pick: 'level' },
   ],
-  map: { title: '쉿 박사의 집', bg: bg('bg/ep2_end_house', '🏚️', '쉿 박사의 집', 'gray') },
+  map: { title: '쉿 박사의 집', bg: bg('bg/ep2_end', '🏚️', '쉿 박사의 집', 'gray') },
   clues: {
     key: { name: '현관 열쇠', emoji: '🔑', img: 'item/cat_key', text: '고양이 밑에 있던 열쇠. 현관문이 열렸어요.' },
     bottle: { name: '목소리 병', emoji: '🫙', img: 'item/voice_bottle', text: '냄비 속에 숨겨져 있던 병. 할머니의 목소리가 담겨 있었어요.' },
@@ -71,6 +71,7 @@ export default {
       hints: ['What do you want to do? = 너는 무엇을 하고 싶니?'],
       steps: [
         { type: 'speak', title: '하고 싶은 일 묻기', before: [28], say: 'What do you want to do?', situ: 'Sam 아저씨에게 무엇을 하고 싶은지 물어봐요.', hint: '"What do you want to do?"', after: [29] },
+        { type: 'speak', title: 'Sam 위로하기', say: "It's okay. Let's talk together.", ko: '괜찮아요. 함께 이야기해요.', situ: 'Sam 아저씨에게 괜찮다고, 함께 이야기하자고 영어로 말해요.', hint: '"It\'s okay. Let\'s talk together."' },
         { type: 'order', title: 'Sam의 소원', words: 'I want to make friends.', extra: ['wants', 'go'], blank: 'friends', hint: 'I want to + 하고 싶은 일(make friends)' },
         { type: 'speak', title: '함께 하자!', before: [30], say: ["Let's go camping.", "Let's go fishing.", "Let's go hiking.", "Let's take a walk.", "Let's make a video.", "Let's learn the guitar.", "Let's go ice-skating."],
           situ: 'Sam 아저씨에게 함께 할 일을 Let\'s로 제안해요. (캠핑·낚시·하이킹·산책·영상 만들기 무엇이든!)', hint: '"Let\'s go camping." 처럼 Let\'s 뒤에 하고 싶은 일을 붙여요.', after: [31, 32] },

@@ -49,16 +49,18 @@ function probe(path) {
 }
 function fillPic(el, path, emoji = '❔') {
   if (!el) return;
+  const list = [].concat(path || []).filter(Boolean), key = list.join('|');
+  if (el.dataset.cur === key && el.querySelector('img')) return;
   el.innerHTML = `<i class="ph">${emoji}</i>`;
-  if (!path) return;
-  el.dataset.cur = path;
-  probe(path).then(ext => { if (ext && el.dataset.cur === path) el.innerHTML = `<img src="../img/${path}.${ext}" alt="">`; });
+  if (!list.length) return;
+  el.dataset.cur = key;
+  (async () => { for (const p of list) { const ext = await probe(p); if (ext) { if (el.dataset.cur === key) el.innerHTML = `<img src="../img/${p}.${ext}" alt="">`; return; } } })();
 }
-function fillBg(el, bg) {
+function fillBg(el, bg, onArt) {
   // bg: { img, emoji, label, tone }
   el.innerHTML = `<div class="ph-bg tone-${bg.tone || 'day'}"><span class="ph-emo">${bg.emoji || ''}</span><span class="ph-label">${esc(bg.label || '')}</span><span class="ph-file">그림 자리: img/${esc(bg.img || '')}</span></div>`;
   el.dataset.cur = bg.img || '';
-  if (bg.img) probe(bg.img).then(ext => { if (ext && el.dataset.cur === bg.img) el.innerHTML = `<img src="../img/${bg.img}.${ext}" alt="">`; });
+  if (bg.img) probe(bg.img).then(ext => { if (ext && el.dataset.cur === bg.img) { el.innerHTML = `<img src="../img/${bg.img}.${ext}" alt="">`; onArt && onArt(); } });
 }
 function initPics(root = document) { root.querySelectorAll('[data-pic]').forEach(el => fillPic(el, el.dataset.pic, el.dataset.emoji)); }
 
@@ -96,7 +98,8 @@ let dlgResolve = null, dlgLine = null;
 function showLine(L) {
   return new Promise(resolve => {
     const p = personOf(L.who), en = p.lang === 'en';
-    fillPic($('dlg-pic'), p.pic, p.emoji);
+    const happy = current === 'scr-room' && room() && room().npc === L.who && !npcMuted();
+    fillPic($('dlg-pic'), happy ? [p.pic + '_happy', p.pic] : p.pic, p.emoji);
     document.querySelector('#dialog .portrait').classList.toggle('empty', !p.emoji);
     $('dlg-name').textContent = p.name; $('dlg-name').style.display = p.name ? '' : 'none';
     $('dlg-text').textContent = L.text; $('dlg-text').classList.toggle('en', en);
@@ -195,7 +198,7 @@ async function enterRoom(i) {
     fillBg($('room-bg'), r.bg);
     $('room-loc').innerHTML = `<span class="pin-dot">📍</span>${i + 1}. ${esc(r.name)}`;
     const npc = $('room-npc');
-    if (r.npc) { const p = personOf(r.npc); fillPic($('room-npc-pic'), p.pic, p.emoji); $('room-npc-name').textContent = p.name; npc.classList.remove('hidden'); npc.classList.toggle('mute', !!r.mute && roomStep() < (r.unmuteAt ?? 1)); }
+    if (r.npc) { $('room-npc-name').textContent = personOf(r.npc).name; npc.classList.remove('hidden'); paintNpc(); }
     else npc.classList.add('hidden');
     renderPieces(); renderSteps();
   });
@@ -207,7 +210,14 @@ function renderSteps() {
   const all = k >= r.steps.length;
   $('m-go').textContent = all ? '✅ 이 방은 해결했어요' : `▶ 미션 ${k + 1} / ${r.steps.length}: ${r.steps[k].title || KIND[r.steps[k].type].name}`;
   $('m-go').disabled = all;
-  $('room-npc').classList.toggle('mute', !!r.mute && k < (r.unmuteAt ?? 1));
+  paintNpc();
+}
+const npcMuted = () => { const r = room(); return !!r.mute && roomStep() < (r.unmuteAt ?? 1); };
+function paintNpc() {
+  const r = room(); if (!r || !r.npc) return;
+  const p = personOf(r.npc), muted = npcMuted();
+  $('room-npc').classList.toggle('mute', muted);
+  fillPic($('room-npc-pic'), muted ? p.pic : [p.pic + '_happy', p.pic], p.emoji);
 }
 async function runCurrent() {
   const r = room(); if (RI !== S.room && !TESTER) return;
@@ -327,7 +337,7 @@ const MISSION = {
     const opts = st.opts.map((o, i) => ({ ...o, i }));
     const list = st.keep ? opts : shuffle(opts);
     $('m-body').innerHTML = `${st.play ? `<div class="m-listen">${playBtn(st.play, '🔊 대사 듣기')}</div>` : ''}
-      <div class="opts ${list.length > 4 ? 'many' : ''}">${list.map(o => `<button class="opt" data-i="${o.i}">${o.img ? `<span class="pic md" data-pic="${o.img}" data-emoji="${o.e || '❔'}"></span>` : o.e ? `<span class="o-emo">${o.e}</span>` : ''}<span class="o-t ${/[a-z]/i.test(o.t) && !/[가-힣]/.test(o.t) ? 'en' : ''}">${esc(o.t)}</span>${o.ko && lv() === 1 ? `<small>${esc(o.ko)}</small>` : ''}</button>`).join('')}</div>`;
+      <div class="opts ${list.length > 4 ? 'many' : ''}">${list.map(o => `<button class="opt" data-i="${o.i}">${o.img ? `<span class="pic photo" data-pic="${o.img}" data-emoji="${o.e || '❔'}"></span>` : o.e ? `<span class="o-emo">${o.e}</span>` : ''}<span class="o-t ${/[a-z]/i.test(o.t) && !/[가-힣]/.test(o.t) ? 'en' : ''}">${esc(o.t)}</span>${o.ko && lv() === 1 ? `<small>${esc(o.ko)}</small>` : ''}</button>`).join('')}</div>`;
     foot(); bindPlay($('m-body')); initPics($('m-body'));
     if (st.play && st.autoplay !== false) setTimeout(() => $('m-body').querySelector('[data-play]')?.click(), 350);
     $('m-body').querySelectorAll('.opt').forEach(b => b.onclick = () => { stopVoice(); if (+b.dataset.i === st.a) { b.classList.add('ok'); pass(st.ok); } else { b.classList.add('no'); setTimeout(() => b.classList.remove('no'), 700); wrong(st.no); } });
@@ -464,7 +474,7 @@ const MISSION = {
     const color = id => Object.keys(links).indexOf(id);
     const draw = () => {
       $('m-body').innerHTML = `${st.pic || ''}${st.play ? `<div class="m-listen">${playBtn(st.play, '🔊 대사 듣기')}</div>` : ''}<div class="match">
-        <div class="mcol">${st.left.map(it => { const c = links[it.id] ? color(it.id) : -1; return `<button class="mcard ${pickL === it.id ? 'sel' : ''} ${c >= 0 ? 'c' + c : ''}" data-l="${it.id}">${it.img ? `<span class="pic sm" data-pic="${it.img}" data-emoji="${it.e || ''}"></span>` : it.e ? `<span class="o-emo">${it.e}</span>` : ''}<span>${esc(it.label || '')}</span>${c >= 0 ? `<b class="num">${c + 1}</b>` : ''}</button>`; }).join('')}</div>
+        <div class="mcol">${st.left.map(it => { const c = links[it.id] ? color(it.id) : -1; return `<button class="mcard ${pickL === it.id ? 'sel' : ''} ${c >= 0 ? 'c' + c : ''}" data-l="${it.id}">${it.img ? `<span class="pic photo sm" data-pic="${it.img}" data-emoji="${it.e || ''}"></span>` : it.e ? `<span class="o-emo">${it.e}</span>` : ''}<span>${esc(it.label || '')}</span>${c >= 0 ? `<b class="num">${c + 1}</b>` : ''}</button>`; }).join('')}</div>
         <div class="mcol">${right.map(it => { const l = Object.keys(links).find(k => links[k] === it.id); const c = l ? color(l) : -1; return `<button class="mcard r ${c >= 0 ? 'c' + c : ''}" data-r="${it.id}">${c >= 0 ? `<b class="num">${c + 1}</b>` : ''}<span class="${/[가-힣]/.test(it.label) ? '' : 'en'}">${esc(it.label)}</span>${it.say ? `<i class="mini-say" data-say="${esc(it.say)}">🔊</i>` : ''}</button>`; }).join('')}</div></div>`;
       initPics($('m-body')); bindPlay($('m-body'));
       $('m-body').querySelectorAll('[data-l]').forEach(b => b.onclick = () => { const id = b.dataset.l; sfx.tap(); if (links[id]) { delete links[id]; pickL = id; } else pickL = pickL === id ? null : id; draw(); });
@@ -495,7 +505,7 @@ const MISSION = {
     const cur = Object.assign({ hair: 'short-straight', eyes: 'brown', glasses: 'none', shirt: 'red', hat: 'none' }, st.start || {});
     const draw = () => {
       $('m-body').innerHTML = `${st.play ? `<div class="m-listen">${playBtn(st.play, '🔊 설명 듣기')}</div>` : ''}<div class="mont">
-        <div class="mont-face">${faceSVG(cur)}</div>
+        <div class="mont-face">${faceArt(cur)}</div>
         <div class="mont-parts">${keys.map(k => `<div class="mp"><b>${PARTS[k].name}</b><div class="mp-opts">${PARTS[k].opts.map(([v, en]) => `<button class="mpo en ${cur[k] === v ? 'on' : ''}" data-k="${k}" data-v="${v}">${en}</button>`).join('')}</div></div>`).join('')}</div></div>`;
       bindPlay($('m-body'));
       $('m-body').querySelectorAll('.mpo').forEach(b => b.onclick = () => { cur[b.dataset.k] = b.dataset.v; sfx.key(); draw(); });
@@ -556,7 +566,7 @@ const MISSION = {
     const draw = () => {
       $('m-body').innerHTML = `<div class="sus-row">${st.list.map(s => { const p = PEOPLE[s.who] || { name: s.name }; const m = S.marks[s.id] || '';
         return `<div class="sus-card ${pick === s.id ? 'pick' : ''}">
-          <button class="sus-pic" data-pick="${s.id}"><span class="pic md" data-pic="${s.img}" data-emoji="${s.e}"></span><b>${esc(s.name)}</b><small>${esc(s.job)}</small></button>
+          <button class="sus-pic" data-pick="${s.id}"><span class="pic fig" data-pic="${s.img}" data-emoji="${s.e}"></span><b>${esc(s.name)}</b><small>${esc(s.job)}</small></button>
           ${playBtn(s.play, '🔊 듣기')}
           <div class="sus-marks">${Object.entries(MK).map(([k, v]) => `<button class="${m === k ? 'on' : ''}" data-m="${k}" data-s="${s.id}">${v}</button>`).join('')}</div></div>`; }).join('')}</div>
         <p class="m-note">표시는 탐정 수첩에 저장돼요. 범인을 눌러 고른 뒤 지목해요.</p>`;
@@ -579,6 +589,14 @@ function bindHold(btn, fn) {
 }
 
 /* ---------------- 몽타주 얼굴 그림 ---------------- */
+const LAYER = { hair: { 'short-straight': 0, 'short-curly': 1, 'long-straight': 2, 'long-curly': 3 }, shirt: { green: 0, red: 1, blue: 2, yellow: 3 }, eyes: { blue: 0, brown: 1, green: 2 }, glasses: { yellow: 0, black: 1, none: 2, sun: 3 } };
+function faceArt(c) {
+  // img/item/montage 부품 그림을 겹쳐요 (face → hair → shirt → eye → glass → cap). 그림이 없으면 SVG로 그려요
+  if (found['item/montage/face'] === null) return faceSVG(c);
+  const parts = ['face', 'hair' + LAYER.hair[c.hair], 'shirt' + LAYER.shirt[c.shirt], 'eye' + LAYER.eyes[c.eyes], 'glass' + LAYER.glasses[c.glasses], ...(c.hat === 'cap' ? ['cap'] : [])];
+  return `<div class="layers">${parts.map(x => `<img src="../img/item/montage/${x}.webp" alt="">`).join('')}</div>`;
+}
+probe('item/montage/face');
 function faceSVG(c) {
   const H = '#5a3a22', eye = { blue: '#3a7bd5', brown: '#7a4a24', green: '#3a9a5a' }[c.eyes];
   const shirt = { green: '#3fae5a', red: '#d9453b', blue: '#3a6fd8', yellow: '#f2c230' }[c.shirt];
@@ -658,7 +676,7 @@ async function playEnding() {
   S.done = true; save();
   const badges = get('badges', {}); const prev = badges[EP] || 0; badges[EP] = Math.max(prev, S.level || 1); set('badges', badges);
   const L = LV[S.level || 1];
-  $('res-badge').textContent = L.badge; $('res-title').textContent = `${D.no}탄 해결! ${L.name}`;
+  $('res-badge').textContent = L.badge; fillPic($('res-badge'), 'ui/badge_' + (S.level || 1), L.badge); $('res-title').textContent = `${D.no}탄 해결! ${L.name}`;
   $('res-time').textContent = fmt(S.elapsed); $('res-hint').textContent = S.hints + '번'; $('res-speak').textContent = S.speakOk + '번';
   $('res-msg').textContent = S.hints === 0 ? '힌트 없이 해결한 명탐정!' : '끝까지 영어로 말하며 사건을 풀었어요. 정말 멋져요!';
   const nx = $('res-next'); if (EP < 3) { nx.href = `game.html?ep=${EP + 1}`; nx.textContent = `${EP + 1}탄으로 ▶`; } else { nx.href = 'index.html'; nx.textContent = '🏆 사건 목록으로'; nx.nextElementSibling?.classList.add('hidden'); }
@@ -719,7 +737,7 @@ async function boot() {
   document.title = `영어 탐정 사무소 ${EP}탄 · ${D.title}`;
   $('title-ep').textContent = `영어 탐정 사무소 · ${EP}탄`;
   $('title-name').textContent = D.title; $('title-sub').textContent = D.sub;
-  fillBg($('title-bg'), D.cover);
+  fillBg($('title-bg'), D.cover, () => $('scr-title').classList.add('has-art'));
   bind();
   const saved = load();
   if (saved && saved.prologue && !saved.done) { S = saved; $('btn-continue').classList.remove('hidden'); }

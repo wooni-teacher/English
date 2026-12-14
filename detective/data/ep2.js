@@ -13,7 +13,8 @@ const LEO_MAP = `<svg class="mapfig" viewBox="0 0 300 200">
     <text x="180" y="188" font-size="20">⛲</text><text x="215" y="190">fountain (나)</text>
   </g></svg>`;
 
-const RECEIPT = `<div class="receipt"><div><b>Mr. Lee's Store</b><span>RECEIPT</span></div><hr>
+const RECEIPT_IMG = `<img class="kp-pic" src="../img/item/receipt.webp" alt="영수증">`;
+const RECEIPT_OLD = `<div class="receipt"><div><b>Mr. Lee's Store</b><span>RECEIPT</span></div><hr>
   <div><span>socks 🧦</span><span class="blot">????</span></div><div><span>pants 👖</span><span class="blot">????</span></div><div><span>jacket 🧥</span><span class="blot">????</span></div><hr>
   <div><b>TOTAL</b><b>? ? ? ? ? won</b></div></div>`;
 
@@ -21,18 +22,18 @@ export default {
   no: 2, title: '쉿 박사를 쫓아라', sub: 'Lesson 9 길 묻고 답하기 · Lesson 10 물건 값 묻고 사기',
   cover: bg('ui/title_ep2', '🧭', '2탄 표지', 'day'),
   prologue: [
-    { bg: bg('bg/ep2_r1_fountain', '🗺️', '분수대 광장', 'day'), lines: [1, 2, 3, 4, 5], pick: 'level' },
+    { bg: bg('bg/ep2_fountain', '🗺️', '분수대 광장', 'day'), lines: [1, 2, 3, 4, 5], pick: 'level' },
   ],
   map: { title: '에코 타운 거리', bg: bg('bg/ep1_town', '🏘️', '에코 타운 지도', 'sea') },
   clues: {
     fullmap: { name: '완성된 지도', emoji: '🗺️', img: 'item/map_piece', text: '장난감 가게는 시장 옆, 신발 가게는 장난감 가게 옆, 야구장은 직진해서 오른쪽!' },
     tip: { name: 'Jake의 목격담', emoji: '🚴', img: 'char/jake', text: '"I saw Dr. Shush yesterday. He went to the clothes shop."' },
-    disguise: { name: '변장 몽타주', emoji: '🕶️', img: 'char/shush_disguise', text: "Now he's wearing sunglasses and a cap. 장갑도 샀어요." },
-    note: { name: '배달 쪽지', emoji: '📦', img: 'item/delivery_note', text: '금고 속 배달 쪽지. 주소 칸이 비어 있어요. Jake의 녹음이 붙어 있어요.' },
-    house: { name: '회색 집', emoji: '🏚️', img: 'bg/ep2_end_house', text: '신발 가게 옆 회색 집. 문에 "Quiet, please." 팻말이 걸려 있어요.' },
+    disguise: { name: '변장 몽타주', emoji: '🕶️', img: 'item/sunglasses', text: "Now he's wearing sunglasses and a cap. 장갑도 샀어요." },
+    note: { name: '배달 쪽지', emoji: '📦', img: 'item/delivery', text: '금고 속 배달 쪽지. 주소 칸이 비어 있어요. Jake의 녹음이 붙어 있어요.' },
+    house: { name: '회색 집', emoji: '🏚️', img: 'bg/ep2_end', text: '신발 가게 옆 회색 집. 문에 "Quiet, please." 팻말이 걸려 있어요.' },
   },
   rooms: [
-    { id: 'fountain', name: '분수대', emoji: '⛲', pin: [16, 66], bg: bg('bg/ep2_r1_fountain', '⛲', '분수대 광장', 'day'), npc: 'leo',
+    { id: 'fountain', name: '분수대', emoji: '⛲', pin: [16, 66], bg: bg('bg/ep2_fountain', '⛲', '분수대 광장', 'day'), npc: 'leo',
       intro: [6], replay: [7, 8, 9, 11],
       hints: ['Leo의 말을 🔁 다시 듣기로 들어요. next to = ~ 옆에'],
       steps: [
@@ -46,7 +47,7 @@ export default {
       ],
       clues: ['fullmap'] },
 
-    { id: 'alley', name: '골목길', emoji: '🚴', pin: [34, 36], bg: bg('bg/ep2_r2_alley', '🚲', '자전거가 있는 골목', 'day'), npc: 'jake', mute: true,
+    { id: 'alley', name: '골목길', emoji: '🚴', pin: [34, 36], bg: bg('bg/ep2_alley', '🚲', '자전거가 있는 골목', 'day'), npc: 'jake', mute: true,
       intro: [12], replay: [14, 15, 16, 17, 18],
       hints: ['Go straight = ⬆️ 한 블록, Turn left = ⬅️, Turn right = ➡️'],
       steps: [
@@ -60,12 +61,14 @@ export default {
       ],
       clues: ['tip'] },
 
-    { id: 'clothes', name: '옷 가게', emoji: '👕', pin: [54, 62], bg: bg('bg/ep2_r3_shop', '🧤', "Ms. Lopez's 옷 가게", 'shop'), npc: 'lopez', mute: true,
+    { id: 'clothes', name: '옷 가게', emoji: '👕', pin: [54, 62], bg: bg('bg/ep2_shop', '🧤', "Ms. Lopez's 옷 가게", 'shop'), npc: 'lopez', mute: true,
       intro: [21], replay: [22, 23, 24, 26, 27, 29],
       hints: ['How much are these ~? = 이 ~은 얼마예요?'],
       steps: [
         { type: 'speak', title: '장갑 값 묻기', say: 'How much are these gloves?', situ: '손님처럼 이 장갑이 얼마인지 영어로 물어봐요.', hint: '"How much are these gloves?"', after: [22, 23, 24] },
         { type: 'speak', title: '사이즈 말하기', say: ['Small, please.', 'Small please'], situ: '"What size do you want?" 작은 사이즈로 달라고 말해요.', hint: '"Small, please."', after: [25, 26, 27] },
+        { type: 'choose', title: '변장 물건 찾기', q: '쉿 박사가 어제 옷 가게에서 산 물건이 아닌 것은?', play: [26], hint: 'sunglasses, a cap, gloves를 샀어요.',
+          opts: [{ e: '🧦', img: 'item/socks', t: 'socks' }, { e: '🕶️', img: 'item/sunglasses', t: 'sunglasses' }, { e: '🧢', img: 'item/cap', t: 'a cap' }, { e: '🧤', img: 'item/gloves', t: 'gloves' }], a: 0 },
         { type: 'montage', title: '변장 몽타주', before: [28], q: '쉿 박사가 변장했어요! 1탄 몽타주에서 바뀐 곳을 고쳐요.', play: [26, 27], parts: ['hair', 'glasses', 'shirt', 'hat'],
           start: { hair: 'short-curly', eyes: 'blue', glasses: 'yellow', shirt: 'green' }, answer: { hair: 'short-curly', glasses: 'sun', shirt: 'green', hat: 'cap' }, hint: 'sunglasses = 선글라스, a cap = 모자' },
         { type: 'choose', title: '쉿 박사는 어디로?', q: '쉿 박사는 옷 가게 다음에 어디로 갔나요?', play: [29], hint: 'market = 시장',
@@ -73,17 +76,17 @@ export default {
       ],
       clues: ['disguise'] },
 
-    { id: 'market', name: '시장 잡화점', emoji: '🛒', pin: [72, 32], bg: bg('bg/ep2_r4_market', '🛒', "Mr. Lee's 잡화점", 'shop'), npc: 'lee', mute: true,
+    { id: 'market', name: '시장 잡화점', emoji: '🛒', pin: [72, 32], bg: bg('bg/ep2_market', '🛒', "Mr. Lee's 잡화점", 'shop'), npc: 'lee', mute: true,
       intro: [30], replay: [32, 33, 34, 35],
       hints: ['hundred = 백(100), thousand = 천(1,000)'],
       steps: [
         { type: 'speak', title: '모자 값 묻기', say: 'How much is this cap?', situ: '아저씨께 이 모자가 얼마인지 물어봐요.', hint: '"How much is this cap?" — 한 개는 is this, 여러 개(장갑)는 are these', after: [31, 32] },
         { type: 'spell', title: '숫자 낱말', word: 'thousand', e: '🔢', ko: '천 (1,000)', hint: 't-h-o-u-s-a-n-d' },
-        { type: 'keypad', title: '영수증 금고', q: '세 가격을 듣고 모두 더해요. 합계가 금고 비밀번호예요.', pic: RECEIPT, play: [33, 34, 35], answer: 15700, unit: '원', hint: 'seven hundred(700) + three thousand(3,000) + twelve thousand(12,000)', after: [36, 37] },
+        { type: 'keypad', title: '영수증 금고', q: '세 가격을 듣고 모두 더해요. 합계가 금고 비밀번호예요.', pic: RECEIPT_IMG, play: [33, 34, 35], answer: 15700, unit: '원', hint: 'seven hundred(700) + three thousand(3,000) + twelve thousand(12,000)', after: [36, 37] },
       ],
       clues: ['note'] },
 
-    { id: 'storage', name: '배달 창고', emoji: '📦', pin: [86, 62], bg: bg('bg/ep2_r5_storage', '📦', '배달 창고', 'room'), npc: 'jake',
+    { id: 'storage', name: '배달 창고', emoji: '📦', pin: [86, 62], bg: bg('bg/ep2_storage', '📦', '배달 창고', 'room'), npc: 'jake',
       intro: [38], replay: [39, 40, 41],
       hints: ['Then = 그다음에'],
       steps: [
@@ -97,5 +100,5 @@ export default {
       ],
       clues: ['house'] },
   ],
-  ending: [{ bg: bg('bg/ep2_end_house', '🏚️', '조용한 회색 집', 'gray'), lines: [45] }],
+  ending: [{ bg: bg('bg/ep2_end', '🏚️', '조용한 회색 집', 'gray'), lines: [45] }],
 };

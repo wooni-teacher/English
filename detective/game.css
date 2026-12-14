@@ -293,3 +293,30 @@ button { font: inherit; cursor: pointer; border: 0; color: inherit; }
   .match { grid-template-columns: 1fr; }
   .npc .pic { width: 150px; height: 180px; }
 }
+
+/* ---- 실제 그림 연결 ---- */
+.pic img { object-fit: contain; }
+#dialog .portrait .pic img, .sel-card .pic img { object-fit: cover; object-position: top; }
+#dialog .portrait .pic { background: #fff8ea; }
+.npc .pic { background: none !important; box-shadow: none !important; border-radius: 0 !important; width: min(34vh, 300px) !important; height: min(52vh, 440px) !important; }
+.npc .pic img { object-fit: contain; object-position: bottom; filter: drop-shadow(0 8px 12px rgba(0,0,0,.35)); }
+.npc { bottom: 112px; }
+.npc.mute .pic img { filter: grayscale(1) drop-shadow(0 8px 12px rgba(0,0,0,.35)); }
+.npc.mute .pic::after { right: 6%; top: 18%; transform: none; }
+.pic.photo { width: 100%; height: 120px; border-radius: 12px; background: #f3ead7; }
+.pic.photo img { object-fit: cover; }
+.pic.photo.sm { width: 110px; height: 64px; flex: none; }
+.pic.fig { width: 120px; height: 160px; border-radius: 14px; background: #f3ead7; }
+.pic.fig .ph { font-size: 70px; }
+.cp-pic.pic.big { width: 220px; height: 180px; background: none; }
+.ev .pic.sm { width: 90px; height: 70px; border-radius: 10px; background: none; }
+.nb-s .pic.sm img { object-fit: cover; object-position: top; }
+.badge.pic { width: 96px; height: 108px; background: none; } .badge.pic .ph { font-size: 54px; }
+.res-badge.pic, #res-badge { display: flex; justify-content: center; }
+#res-badge img { width: 120px; height: 135px; object-fit: contain; }
+.mont-face .layers { position: relative; aspect-ratio: 320 / 360; }
+.mont-face .layers img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.kp-pic { display: block; width: min(170px, 50%); margin: 0 auto 6px; }
+#scr-title.has-art .title-box { background: none; backdrop-filter: none; padding: 0; left: 5%; bottom: 8%; }
+#scr-title.has-art .eyebrow, #scr-title.has-art h1, #scr-title.has-art .title-sub { display: none; }
+.opt .pic.photo + .o-t { margin-top: 2px; }

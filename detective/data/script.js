@@ -1642,6 +1642,12 @@ export const EXPR = {
 "ko": "함께 하자.",
 "lesson": "L12",
 "ep": 3
+},
+"It's okay. Let's talk together.": {
+"file": "expr_extra_01",
+"ko": "괜찮아요. 함께 이야기해요.",
+"lesson": "L12",
+"ep": 3
 }
 };
 export const TITLES = {"1": "축제 뒤에 사라진 목소리", "2": "쉿 박사를 쫓아라", "3": "조용한 집의 비밀"};
