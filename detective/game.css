@@ -320,3 +320,4 @@ button { font: inherit; cursor: pointer; border: 0; color: inherit; }
 #scr-title.has-art .title-box { background: none; backdrop-filter: none; padding: 0; left: 5%; bottom: 8%; }
 #scr-title.has-art .eyebrow, #scr-title.has-art h1, #scr-title.has-art .title-sub { display: none; }
 .opt .pic.photo + .o-t { margin-top: 2px; }
+.kp-pic.wide { width: min(380px, 85%); border-radius: 12px; }

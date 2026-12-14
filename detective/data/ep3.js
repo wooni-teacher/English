@@ -4,20 +4,21 @@ const bg = (img, emoji, label, tone) => ({ img, emoji, label, tone });
 
 export default {
   no: 3, title: '조용한 집의 비밀', sub: 'Lesson 11 집 안 물건 말하기 · Lesson 12 하고 싶은 일 말하기',
-  cover: bg('ui/title_ep3', '🏚️', '3탄 표지', 'gray'),
+  cover: bg('ui/title_ep3', '🏚️', '3탄 표지', 'gray'), coverText: false,
+  cast: { shush: { name: 'Sam (Dr. Shush)', pic: 'char/sam' } },
   prologue: [
-    { bg: bg('bg/ep2_end', '🏚️', '쉿 박사의 집 앞', 'gray'), lines: [1, 2, 3], pick: 'level' },
+    { bg: bg('bg/ep3_door', '🏚️', '쉿 박사의 집 앞', 'gray'), lines: [1, 2, 3], pick: 'level' },
   ],
-  map: { title: '쉿 박사의 집', bg: bg('bg/ep2_end', '🏚️', '쉿 박사의 집', 'gray') },
+  map: { title: '쉿 박사의 집', bg: bg('bg/ep3_door', '🏚️', '쉿 박사의 집', 'gray') },
   clues: {
-    key: { name: '현관 열쇠', emoji: '🔑', img: 'item/cat_key', text: '고양이 밑에 있던 열쇠. 현관문이 열렸어요.' },
-    bottle: { name: '목소리 병', emoji: '🫙', img: 'item/voice_bottle', text: '냄비 속에 숨겨져 있던 병. 할머니의 목소리가 담겨 있었어요.' },
-    photo: { name: '어린 Sam의 사진', emoji: '🖼️', img: 'char/sam_young', text: '혼자 울고 있는 어린 남자아이. 사진 뒤에 Sam이라고 적혀 있어요.' },
-    diary: { name: 'Sam의 일기장', emoji: '📓', img: 'item/diary_sam', text: '"I want to talk again. But I\'m scared."' },
-    letter: { name: 'Emma의 감사 편지', emoji: '💌', img: 'item/thanks_letter', text: 'Dear detectives, thank you. Echo Town is not quiet now!' },
+    key: { name: '현관 열쇠', emoji: '🔑', img: 'bg/ep3_r1_garden', text: '고양이 밑에 있던 열쇠. 현관문이 열렸어요.' },
+    bottle: { name: '목소리 병', emoji: '🫙', img: 'item/voice_piece', text: '냄비 속에 숨겨져 있던 병. 할머니의 목소리가 담겨 있었어요.' },
+    photo: { name: '어린 Sam의 사진', emoji: '🖼️', img: 'item/album_sam', text: '혼자 울고 있는 어린 남자아이. 사진 뒤에 Sam이라고 적혀 있어요.' },
+    diary: { name: 'Sam의 일기장', emoji: '📓', img: 'bg/ep3_r4_bed', text: '"I want to talk again. But I\'m scared."' },
+    letter: { name: 'Emma의 감사 편지', emoji: '💌', img: 'item/letter', text: 'Dear detectives, thank you. Echo Town is not quiet now!' },
   },
   rooms: [
-    { id: 'garden', name: '정원', emoji: '🌷', pin: [16, 66], bg: bg('bg/ep3_r1_garden', '🌷', '꽃이 가득한 정원', 'farm'), npc: 'emma',
+    { id: 'garden', name: '정원', emoji: '🌷', pin: [16, 66], bg: bg('bg/ep3_r1_garden', '🌷', '꽃이 가득한 정원', 'farm'), npc: 'emma', npcX: 80,
       intro: [4, 5], replay: [4, 5],
       hints: ['There is + 하나, There are + 여러 개'],
       steps: [
@@ -48,7 +49,7 @@ export default {
           left: [{ id: 'v', e: '🏺' }, { id: 'c', e: '🕰️' }, { id: 's', e: '🛋️' }, { id: 'a', e: '📔' }],
           right: [{ id: 'v', label: 'a vase', say: 'There is a vase.' }, { id: 'c', label: 'a clock', say: 'There is a clock.' }, { id: 's', label: 'a sofa', say: 'There is a sofa.' }, { id: 'a', label: 'an album', say: 'There is an album.' }],
           answer: { v: 'v', c: 'c', s: 's', a: 'a' } },
-        { type: 'choose', title: '앨범 속 비밀', before: [15], q: '어린 Sam에게 무슨 일이 있었나요?', play: [16], hint: 'mistake = 실수, laughed = 웃었다',
+        { type: 'choose', title: '앨범 속 비밀', before: [15], pic: '<img class="kp-pic wide" src="../img/item/album_sam.webp" alt="어린 Sam의 사진">', q: '어린 Sam에게 무슨 일이 있었나요?', play: [16], hint: 'mistake = 실수, laughed = 웃었다',
           opts: [{ e: '😢', t: '실수를 했는데 사람들이 웃었다' }, { e: '🗺️', t: '길을 잃었다' }, { e: '🎪', t: '축제에 못 갔다' }, { e: '🎒', t: '가방을 잃어버렸다' }], a: 0, after: [17] },
       ],
       clues: ['photo'] },
@@ -58,7 +59,7 @@ export default {
       hints: ['bedroom = 침실, bathroom = 욕실, toothbrushes = 칫솔들'],
       steps: [
         { type: 'choose', title: '욕실 살피기', q: '욕실에 있는 것은 무엇인가요?', play: [19], hint: 'toothbrushes = 칫솔들, hairdryer = 헤어드라이어',
-          opts: [{ e: '🪥', t: '칫솔 여러 개와 헤어드라이어' }, { e: '🛏️', t: '침대와 책' }, { e: '🍲', t: '냄비와 숟가락' }, { e: '🏺', t: '꽃병과 시계' }], a: 0 },
+          opts: [{ e: '🪥', img: 'bg/ep3_r4_bath', t: '칫솔 여러 개와 헤어드라이어' }, { e: '🛏️', img: 'bg/ep3_r4_bed', t: '침대와 책' }, { e: '🍲', img: 'bg/ep3_r2_kitchen', t: '냄비와 숟가락' }, { e: '🏺', img: 'bg/ep3_r3_living', t: '꽃병과 시계' }], a: 0 },
         { type: 'order', title: '일기장 첫 문장', before: [20], words: 'There are many books in the bedroom.', extra: ['is', 'bed'], blank: 'books', hint: 'There are → many books → in the bedroom' },
         { type: 'choose', title: '일기 마지막 장', q: 'Sam의 일기 마지막 문장은 무슨 뜻일까요?', play: [21], hint: 'want to talk = 말하고 싶다, scared = 무서운',
           opts: [{ e: '😟', t: '다시 말하고 싶어. 하지만 무서워.' }, { e: '😴', t: '이제 자고 싶어. 너무 피곤해.' }, { e: '😠', t: '시끄러운 게 싫어. 조용히 해.' }, { e: '😋', t: '배가 고파. 냄비를 찾아야 해.' }], a: 0, after: [22] },
@@ -66,7 +67,7 @@ export default {
       ],
       clues: ['diary'] },
 
-    { id: 'attic', name: '다락방', emoji: '🫙', pin: [86, 62], bg: bg('bg/ep3_r5_attic', '🫙', '목소리 병이 가득한 다락방', 'attic'), npc: 'sam',
+    { id: 'attic', name: '다락방', emoji: '🫙', pin: [86, 62], bg: bg('bg/ep3_r5_attic', '🫙', '목소리 병이 가득한 다락방', 'attic'), npc: null,
       intro: [23, 24, 25, 26, 27], replay: [25, 26, 29],
       hints: ['What do you want to do? = 너는 무엇을 하고 싶니?'],
       steps: [
@@ -80,7 +81,8 @@ export default {
       clues: [] },
   ],
   ending: [
-    { bg: bg('bg/ep3_end_festival', '🎉', '다시 열린 축제', 'fest'), lines: [34, 35, 36, 37] },
+    { bg: bg('bg/ep3_peace', '🫙', '목소리가 돌아온 다락방', 'attic'), lines: [34, 35, 36] },
+    { bg: bg('bg/ep3_end_festival', '🎉', '다시 열린 축제', 'fest'), lines: [37] },
     { bg: bg('bg/ep3_end_festival', '💌', '다시 열린 축제', 'fest'), lines: [38], clue: 'letter' },
     { bg: bg('bg/ep1_office', '🕵️', '탐정 사무소', 'room'), lines: [39, 40] },
   ],

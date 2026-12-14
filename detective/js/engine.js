@@ -198,7 +198,7 @@ async function enterRoom(i) {
     fillBg($('room-bg'), r.bg);
     $('room-loc').innerHTML = `<span class="pin-dot">📍</span>${i + 1}. ${esc(r.name)}`;
     const npc = $('room-npc');
-    if (r.npc) { $('room-npc-name').textContent = personOf(r.npc).name; npc.classList.remove('hidden'); paintNpc(); }
+    if (r.npc) { $('room-npc-name').textContent = personOf(r.npc).name; npc.style.left = (r.npcX || 50) + '%'; npc.classList.remove('hidden'); paintNpc(); }
     else npc.classList.add('hidden');
     renderPieces(); renderSteps();
   });
@@ -336,7 +336,7 @@ const MISSION = {
   choose(st) {
     const opts = st.opts.map((o, i) => ({ ...o, i }));
     const list = st.keep ? opts : shuffle(opts);
-    $('m-body').innerHTML = `${st.play ? `<div class="m-listen">${playBtn(st.play, '🔊 대사 듣기')}</div>` : ''}
+    $('m-body').innerHTML = `${st.pic || ''}${st.play ? `<div class="m-listen">${playBtn(st.play, '🔊 대사 듣기')}</div>` : ''}
       <div class="opts ${list.length > 4 ? 'many' : ''}">${list.map(o => `<button class="opt" data-i="${o.i}">${o.img ? `<span class="pic photo" data-pic="${o.img}" data-emoji="${o.e || '❔'}"></span>` : o.e ? `<span class="o-emo">${o.e}</span>` : ''}<span class="o-t ${/[a-z]/i.test(o.t) && !/[가-힣]/.test(o.t) ? 'en' : ''}">${esc(o.t)}</span>${o.ko && lv() === 1 ? `<small>${esc(o.ko)}</small>` : ''}</button>`).join('')}</div>`;
     foot(); bindPlay($('m-body')); initPics($('m-body'));
     if (st.play && st.autoplay !== false) setTimeout(() => $('m-body').querySelector('[data-play]')?.click(), 350);
@@ -737,7 +737,8 @@ async function boot() {
   document.title = `영어 탐정 사무소 ${EP}탄 · ${D.title}`;
   $('title-ep').textContent = `영어 탐정 사무소 · ${EP}탄`;
   $('title-name').textContent = D.title; $('title-sub').textContent = D.sub;
-  fillBg($('title-bg'), D.cover, () => $('scr-title').classList.add('has-art'));
+  fillBg($('title-bg'), D.cover, () => { if (D.coverText !== false) $('scr-title').classList.add('has-art'); });
+  for (const [k, v] of Object.entries(D.cast || {})) PEOPLE[k] = { ...PEOPLE[k], ...v };
   bind();
   const saved = load();
   if (saved && saved.prologue && !saved.done) { S = saved; $('btn-continue').classList.remove('hidden'); }
