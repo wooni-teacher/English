@@ -2,120 +2,92 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>5학년 영어 허브</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
-<link rel="stylesheet" href="assets/style.css">
 <style>
-  .hero{padding:44px 20px 24px;text-align:center}
-  .hero .eyebrow{font-weight:700;color:var(--coral);letter-spacing:.1em;font-size:14px}
-  .hero h1{font-size:52px;margin:8px 0 6px}
-  .hero p{margin:0;color:var(--muted);font-size:17px}
-  .tabs{display:flex;justify-content:center;gap:10px;margin:18px 0 26px}
-  .tab{padding:12px 30px;border-radius:999px;font-size:20px;background:var(--card);border:2px solid var(--line)}
-  .tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
-  .unit{padding:22px;position:relative;min-height:170px;display:flex;flex-direction:column;gap:8px}
-  .unit .no{font-size:15px;font-weight:800;color:var(--muted)}
-  .unit h3{margin:0;font-size:28px}
-  .unit .desc{color:var(--muted);font-size:15px;flex:1}
-  .unit .en{font-size:14px;color:var(--sky);font-weight:700}
-  .unit.ready{cursor:pointer;border-color:var(--ink)}
-  .unit.ready:hover{transform:translateY(-2px)}
-  .unit.ready .badge{background:var(--mint);color:#fff}
-  .unit.soon{opacity:.55}
-  .badge{align-self:flex-start;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:800;background:#efe8d8}
-  .deco{position:absolute;right:18px;top:16px;font-size:34px}
-  .finale{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);overflow:hidden;margin-bottom:26px;border-color:var(--ink);color:inherit;text-decoration:none}
-  .finale:hover{transform:translateY(-2px)}
-  .finale .pic{min-height:220px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#ffd1dc,#ffe7a3 55%,#a8e0ff);font-size:110px}
-  .finale .pic img{width:100%;height:100%;min-height:220px;object-fit:cover;display:block}
-  .finale .txt{padding:24px 26px;display:flex;flex-direction:column;gap:8px}
-  .finale .no{font-size:15px;font-weight:800;color:var(--coral)}
-  .finale h3{margin:0;font-size:34px}
-  .finale .desc{color:var(--muted);font-size:15px;line-height:1.55;flex:1;word-break:keep-all}
-  .finale .badge{background:var(--mint);color:#fff}
-  .finale .eps{display:flex;gap:6px;flex-wrap:wrap}
-  .finale .eps span{padding:3px 10px;border-radius:999px;font-size:13px;font-weight:800;background:#efe8d8;color:var(--muted)}
-  .finale .eps span.got{background:#fff0c2;color:#7a5200}
-  .sem-hidden{display:none}
-  @media (max-width:640px){.finale{grid-template-columns:1fr}}
-  footer{text-align:center;color:var(--muted);font-size:13px;padding:40px 0 30px}
-  .tester{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:14px;font-weight:700;color:var(--ink)}
-  .tester input{width:20px;height:20px}
-  body.testing::before{content:'🧪 테스터 모드 켜짐';position:fixed;top:8px;right:8px;z-index:9;background:#ffe9f0;border:2px solid #e05a8a;border-radius:10px;padding:2px 10px;font-size:14px;font-weight:700}
+  /* 시안(1672×941) 그림을 무대로 쓰고, 눌리는 곳만 같은 비율 좌표(%)로 얹어요 */
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #cfe0c8; font-family: Pretendard, "Malgun Gothic", sans-serif; color: #2f2a22; }
+  body::before { content: ''; position: fixed; inset: -40px; background: url(img/ui/hub_cover_blur.webp) center / cover; filter: blur(18px) brightness(.9); }
+  .stage { position: absolute; left: 50%; top: 50%; width: min(100vw, 177.69vh); aspect-ratio: 1672 / 941; transform: translate(-50%, -50%); container-type: inline-size; background: url(img/ui/hub_cover.webp) center / 100% 100% no-repeat; box-shadow: 0 0 50px #0003; }
+  .at { position: absolute; }
+  a.at, button.at { display: block; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; text-decoration: none; }
+  a.at:focus-visible, button.at:focus-visible { outline: .25cqw solid #b3123f; outline-offset: .2cqw; }
+
+  /* 학기 리본: 고른 쪽은 그대로, 안 고른 쪽은 살짝 흐리게 */
+  .sem { top: 2.6%; height: 9.4%; border-radius: .4cqw; transition: background .2s, box-shadow .2s; }
+  .s1 { left: 71.5%; width: 8.7%; } .s2 { left: 81.1%; width: 9.1%; }
+  .sem.off { background: rgba(240,236,220,.55); }
+  .sem.on { box-shadow: 0 0 0 .2cqw #f1c75b, 0 0 1.2cqw rgba(241,199,91,.7); }
+  .sem:hover { box-shadow: 0 0 0 .18cqw #f1c75b; }
+
+  /* 큰 책(영어 탐정 사무소)과 Lesson 책 */
+  .book { left: 11.6%; top: 14.6%; width: 78%; height: 37%; border-radius: 1cqw; }
+  .lesson { top: 55%; height: 38.4%; border-radius: .8cqw; transition: transform .2s, box-shadow .2s; }
+  .book:hover, .lesson:hover { box-shadow: 0 0 0 .2cqw rgba(179,18,63,.35), 0 0 2cqw rgba(255,220,150,.6); }
+  .lesson:hover { transform: translateY(-.6cqw); }
+  .solved { position: absolute; left: 58.6%; top: 46.4%; width: 21.6%; display: flex; justify-content: center; gap: .6cqw; pointer-events: none; }
+  .solved span { font: 800 1cqw/1 Pretendard, sans-serif; padding: .35cqw .8cqw; border-radius: 2cqw; background: #f4e6c8; color: #8a6a2e; }
+  .solved span.got { background: #2f5d3a; color: #fff6dc; }
+
+  /* 1학기: 준비 중 안내 */
+  .soon { left: 3%; top: 14%; width: 94%; height: 82%; display: none; align-items: center; justify-content: center; border-radius: 1.2cqw; background: rgba(247,242,226,.9); backdrop-filter: blur(.4cqw); }
+  .soon.show { display: flex; }
+  .soon div { text-align: center; }
+  .soon b { display: block; font: 800 3.2cqw/1.2 Pretendard, sans-serif; color: #1f4a33; }
+  .soon p { margin: 1cqw 0 0; font-size: 1.5cqw; color: #6b5a40; }
+
+  /* 선생님 점검용 테스터 */
+  .tester { right: .8%; bottom: .6%; display: flex; align-items: center; gap: .4cqw; padding: .3cqw .7cqw; border-radius: 1cqw; background: rgba(255,250,235,.75); font: 700 .85cqw/1.2 Pretendard, sans-serif; color: #5a4630; cursor: pointer; }
+  .tester input { width: 1cqw; height: 1cqw; margin: 0; }
+  body.testing .tester { background: #ffe9f0; outline: .12cqw solid #e05a8a; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
-  <div class="hero">
-    <div class="eyebrow">GRADE 5 · ENGLISH</div>
-    <h1 class="display">5학년 영어 허브</h1>
-    <p>Lesson을 골라 영어 활동을 시작해요</p>
-  </div>
-  <div class="wrap">
-    <div class="tabs">
-      <button class="tab display" data-s="1">1학기</button>
-      <button class="tab display" data-s="2">2학기</button>
-    </div>
-    <a class="card finale" id="finale" href="detective/index.html">
-      <div class="pic" id="finale-pic">🕵️</div>
-      <div class="txt">
-        <span class="no">2학기 마무리 · Lesson 7~12 · 3탄 시리즈</span>
-        <h3 class="display">영어 탐정 사무소: 잃어버린 목소리</h3>
-        <span class="desc">에코 타운 사람들이 영어로 말을 못 하게 됐어요! 견습 탐정과 히로가 영어로 말하고 써서 방을 탈출하고, 사라진 목소리를 되찾아요. 1탄 L7·8 · 2탄 L9·10 · 3탄 L11·12</span>
-        <div class="eps" id="eps"></div>
-        <span class="badge">열기 →</span>
-      </div>
-    </a>
-    <div class="grid" id="grid"></div>
-  </div>
-  <footer>
-    5학년 · 영어 허브 · 기록은 이 기기에만 저장돼요<br>
-    <label class="tester"><input type="checkbox" id="tester"> 🧪 테스터 모드 (선생님 점검용: 모든 탄·방이 열리고 미션을 버튼으로 통과해요)</label>
-  </footer>
+<main class="stage" aria-label="5학년 영어 허브">
+  <h1 class="sr">5학년 영어 허브</h1>
+  <button class="at sem s1" data-s="1" aria-label="1학기"></button>
+  <button class="at sem s2" data-s="2" aria-label="2학기"></button>
+
+  <a class="at book" href="detective/index.html" aria-label="2학기 마무리 영어 탐정 사무소: 잃어버린 목소리 — 사건 시작하기"></a>
+  <div class="solved" id="solved"></div>
+  <div id="lessons"></div>
+
+  <div class="at soon" id="soon"><div><b>1학기 영어는 준비 중이에요</b><p>Lesson 1~6 활동이 곧 열려요. 지금은 2학기를 눌러 주세요.</p></div></div>
+
+  <label class="at tester" title="선생님 점검용: 모든 편·방이 열리고 미션을 버튼으로 통과해요"><input type="checkbox" id="tester"> 🧪 테스터 모드</label>
+</main>
+
 <script type="module">
 import { get, isTester, setTester } from './shared/store.js';
-// Lesson 목록: 준비된 Lesson에 href를 넣으면 카드가 열립니다.
-const UNITS = {
-  1: [1, 2, 3, 4, 5, 6].map(n => ({ n })),
-  2: [
-    { n: 7, title: '지난 일 말하기', en: 'What did you do during the vacation?', desc: '방학에 한 일을 묻고 답해요', href: 's2/l7/index.html', deco: '🏖️' },
-    { n: 8, title: '생김새 말하기', en: 'What does he look like?', desc: '사람의 생김새와 옷차림을 말해요', href: 's2/l8/index.html', deco: '👓' },
-    { n: 9, title: '길 묻고 답하기', en: 'Where is the toy store?', desc: '길을 묻고 안내해요', href: 's2/l9/index.html', deco: '🧭' },
-    { n: 10, title: '물건 값 묻고 사기', en: 'How much are these gloves?', desc: '가격을 묻고 물건을 사요', href: 's2/l10/index.html', deco: '🛍️' },
-    { n: 11, title: '집 안에 있는 것 말하기', en: "What's in the kitchen?", desc: '방에 무엇이 있는지 말해요', href: 's2/l11/index.html', deco: '🏠' },
-    { n: 12, title: '하고 싶은 일 말하기', en: 'What do you want to do?', desc: '하고 싶은 일을 묻고 제안해요', href: 's2/l12/index.html', deco: '⛺' },
-  ],
-};
+// 시안 속 Lesson 책 자리(왼쪽 %, 너비 %)와 연결할 주소
+const LESSONS = [
+  { n: 7, title: '지난 일 말하기', x: 4.7, w: 15.2 },
+  { n: 8, title: '생김새 말하기', x: 20.3, w: 14.7 },
+  { n: 9, title: '길 묻고 답하기', x: 35.4, w: 14.6 },
+  { n: 10, title: '물건 값 묻고 사기', x: 50.4, w: 14.6 },
+  { n: 11, title: '집 안에 있는 것 말하기', x: 65.2, w: 14.8 },
+  { n: 12, title: '하고 싶은 일 말하기', x: 80.3, w: 14.8 },
+];
+document.getElementById('lessons').innerHTML = LESSONS.map(l =>
+  `<a class="at lesson" href="s2/l${l.n}/index.html" style="left:${l.x}%;width:${l.w}%" aria-label="Lesson ${l.n} ${l.title}"></a>`).join('');
+
 let sem = 2;
 try { sem = parseInt(localStorage.getItem('english5-sem')) || 2; } catch (e) {}
 function render() {
-  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', +t.dataset.s === sem));
-  document.getElementById('finale').classList.toggle('sem-hidden', sem !== 2);
-  document.getElementById('grid').innerHTML = UNITS[sem].map(u => u.href ? `
-    <a class="card unit ready" href="${u.href}">
-      <span class="deco">${u.deco || ''}</span>
-      <span class="no">${sem}학기 Lesson ${u.n}</span>
-      <h3 class="display">${u.title}</h3>
-      <span class="en">${u.en}</span>
-      <span class="desc">${u.desc || ''}</span>
-      <span class="badge">열기 →</span>
-    </a>` : `
-    <div class="card unit soon">
-      <span class="no">${sem}학기 Lesson ${u.n}</span>
-      <h3 class="display">${u.title || '준비 중'}</h3>
-      <span class="desc"></span>
-      <span class="badge">준비 중</span>
-    </div>`).join('');
+  document.querySelectorAll('.sem').forEach(t => { const on = +t.dataset.s === sem; t.classList.toggle('on', on); t.classList.toggle('off', !on); t.setAttribute('aria-pressed', on); });
+  document.getElementById('soon').classList.toggle('show', sem === 1);
 }
-document.querySelectorAll('.tab').forEach(t => t.onclick = () => { sem = +t.dataset.s; try { localStorage.setItem('english5-sem', sem); } catch (e) {} render(); });
+document.querySelectorAll('.sem').forEach(t => t.onclick = () => { sem = +t.dataset.s; try { localStorage.setItem('english5-sem', sem); } catch (e) {} render(); });
 render();
-// 표지 그림 (img/ui/cover_1 이 있으면 그 그림)
-(() => { const el = document.getElementById('finale-pic'), ex = ['webp', 'png', 'jpg']; let i = 0;
-  const next = () => { if (i >= ex.length) return; const im = new Image(); im.onload = () => { el.textContent = ''; el.append(im); }; im.onerror = next; im.src = `img/ui/cover_1.${ex[i++]}`; }; next(); })();
+
+// 해결한 사건 표시 (하나라도 해결했을 때만)
 const badges = get('badges', {}), B = { 1: '🥉', 2: '🥈', 3: '🥇' };
-document.getElementById('eps').innerHTML = [1, 2, 3].map(n => `<span class="${badges[n] ? 'got' : ''}">${n}탄 ${badges[n] ? B[badges[n]] + ' 해결' : ''}</span>`).join('');
+if (Object.keys(badges).length) document.getElementById('solved').innerHTML = [1, 2, 3].map(n => `<span class="${badges[n] ? 'got' : ''}">${n}편 ${badges[n] ? B[badges[n]] + ' 해결' : ''}</span>`).join('');
+
 const t = document.getElementById('tester'); t.checked = isTester();
 const paint = () => document.body.classList.toggle('testing', isTester());
 t.onchange = () => { setTester(t.checked); paint(); }; paint();
