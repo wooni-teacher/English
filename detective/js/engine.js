@@ -52,10 +52,10 @@ function fillPic(el, path, emoji = '❔') {
   if (!el) return;
   const list = [].concat(path || []).filter(Boolean), key = list.join('|');
   if (el.dataset.cur === key && el.querySelector('img')) return;
-  el.innerHTML = `<i class="ph">${emoji}</i>`;
-  if (!list.length) return;
+  if (!list.length) { el.innerHTML = `<i class="ph">${emoji}</i>`; return; }
+  el.innerHTML = `<i class="ph loading"></i>`;
   el.dataset.cur = key;
-  (async () => { for (const p of list) { const ext = await probe(p); if (ext) { if (el.dataset.cur === key) el.innerHTML = `<img src="../img/${p}.${ext}" alt="">`; return; } } })();
+  (async () => { for (const p of list) { const ext = await probe(p); if (ext) { if (el.dataset.cur === key) el.innerHTML = `<img src="../img/${p}.${ext}" alt="">`; return; } } if (el.dataset.cur === key) el.innerHTML = `<i class="ph">${emoji}</i>`; })();
 }
 function fillBg(el, bg, onArt) {
   // bg: { img, emoji, label, tone }
@@ -282,6 +282,16 @@ async function roomHint() {
   return hiro(`💡 ${text}${left}`);
 }
 
+/* ---------------- 단색 아이콘 ---------------- */
+const ICON = {
+  play: '<svg class="ic" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg>',
+  sound: '<svg class="ic" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>',
+  mic: '<svg class="ic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>',
+  slow: '<svg class="ic" viewBox="0 0 24 24"><path d="M3 16.5h15a3 3 0 0 0 3-3v-1"/><path d="M6 16.5a6 6 0 0 1 12 0"/><circle cx="20" cy="10" r="1.4"/></svg>',
+  undo: '<svg class="ic" viewBox="0 0 24 24"><path d="M9 7L4.5 11.5 9 16"/><path d="M5 11.5h9a5 5 0 0 1 0 10h-2"/></svg>',
+};
+window.__ICON = ICON;
+
 /* ---------------- 미션 ---------------- */
 const KIND = {
   choose: { icon: '🎧', name: '듣고 고르기' }, speak: { icon: '🎤', name: '말하기 주문' }, order: { icon: '✍️', name: '문장 만들기' },
@@ -293,38 +303,55 @@ function openMission(st) {
   return new Promise(resolve => {
     M = { st, resolve, fails: 0 };
     sfx.page();
-    $('m-kind').textContent = `${KIND[st.type].icon} ${KIND[st.type].name}`;
+    $('m-kind').textContent = `수사 기록  ${String(RI + 1).padStart(2, '0')}-${roomStep() + 1}  /  ${KIND[st.type].name}`;
     $('m-title').textContent = st.title || '';
-    $('m-q').innerHTML = st.q ? esc(st.q) : '';
+    $('m-q').innerHTML = st.q ? `<strong>${esc(st.q)}</strong>` : ''; $('m-foot').innerHTML = '';
     $('mission').classList.remove('hidden');
     $('m-box').className = 'm-box k-' + st.type;
     MISSION[st.type](st);
+    hoistListen();
   });
 }
+// 듣기 버튼은 문제 문장 옆(제목 줄)으로 올려요
+function hoistListen() {
+  const body = $('m-body'), q = $('m-q'); if (!body || !q) return;
+  const ml = body.querySelector('.m-listen');
+  if (!ml) return;
+  q.querySelectorAll('.listen').forEach(b => b.remove());
+  [...ml.children].forEach(c => q.append(c)); ml.remove();
+  q.classList.toggle('has-play', !!q.querySelector('.listen'));
+}
+function status(msg, cls = '') { const el = $('m-status'); if (el) { el.textContent = msg; el.className = 'm-status ' + cls; } }
 function closeMission(ok) { stopVoice(); SPK.listen.stop && SPK.listen.stop(); $('mission').classList.add('hidden'); const r = M && M.resolve; M = null; r && r(ok); }
 function wrong(msg) {
   sfx.wrong(); const b = $('m-box'); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
   if (M) M.fails++;
-  toast(msg || '아깝다! 한 번 더 생각해 봐요. 막히면 💡 힌트!');
+  const t = msg || '아깝다! 한 번 더 생각해 봐요. 막히면 히로 힌트!';
+  status(t, 'no'); toast(t);
 }
 async function pass(msg = '맞았어요!') {
   sfx.unlock(); const b = $('m-box'); b.classList.remove('unlocked'); void b.offsetWidth; b.classList.add('unlocked');
-  toast('✨ ' + msg, 1400);
+  status(msg, 'ok'); toast('✨ ' + msg, 1400);
   await wait(900); closeMission(true);
 }
-function foot(extra = '') {
-  $('m-foot').innerHTML = `${extra}<button class="btn ghost" data-hint>💡 히로 힌트</button>${TESTER ? '<button class="btn ghost" data-tpass>🧪 통과</button>' : ''}`;
+function foot(extra = '', msg = '') {
+  const old = $('m-status'), keep = old && old.textContent && !msg ? [old.textContent, old.className] : null;
+  $('m-foot').innerHTML = `<button class="m-hint" data-hint><img src="../img/cast/hiro.webp" alt="">히로 힌트</button><span class="m-status" id="m-status" aria-live="polite">${esc(msg)}</span>${TESTER ? '<button class="btn ghost" data-tpass>🧪 통과</button>' : ''}<span class="m-acts">${extra}</span>`;
+  if (keep) { $('m-status').textContent = keep[0]; $('m-status').className = keep[1]; }
+  hoistListen(); initPics($('m-body'));
   $('m-foot').querySelector('[data-hint]').onclick = async () => { sfx.tap(); $('mission').classList.add('hidden'); await roomHint(); $('mission').classList.remove('hidden'); };
   const t = $('m-foot').querySelector('[data-tpass]'); if (t) t.onclick = () => pass('테스터 통과');
 }
-function playBtn(refs, label = '🔊 다시 듣기') {
-  return `<button class="btn listen" data-play='${JSON.stringify([].concat(refs))}'>${label}</button>`;
+function playBtn(refs, label = '다시 듣기') {
+  label = label.replace(/^[^\p{L}\p{N}]+/u, '').trim();
+  return `<button class="btn listen" data-play='${JSON.stringify([].concat(refs))}'>${ICON.play}<span class="pl">${label}</span></button>`;
 }
 function bindPlay(root) {
   root.querySelectorAll('[data-play]').forEach(b => b.onclick = async () => {
     unlockAudio(); sfx.tap(); const refs = JSON.parse(b.dataset.play); b.classList.add('playing');
+    const pl = b.querySelector('.pl'); if (pl) { pl.dataset.lab = pl.dataset.lab || pl.textContent; pl.textContent = '재생 중…'; }
     for (const r of refs) { const L = line(r); await voiceLine(L); await wait(250); }
-    b.classList.remove('playing');
+    b.classList.remove('playing'); if (pl) pl.textContent = '다시 듣기';
   });
   root.querySelectorAll('[data-say]').forEach(b => b.onclick = () => { unlockAudio(); sayExpr(b.dataset.say, b.dataset.slow ? 0.6 : 1); });
 }
@@ -341,11 +368,25 @@ const MISSION = {
   choose(st) {
     const opts = st.opts.map((o, i) => ({ ...o, i }));
     const list = st.keep ? opts : shuffle(opts);
-    $('m-body').innerHTML = `${st.pic || ''}${st.play ? `<div class="m-listen">${playBtn(st.play, '🔊 대사 듣기')}</div>` : ''}
-      <div class="opts ${list.length > 4 ? 'many' : ''}">${list.map(o => `<button class="opt" data-i="${o.i}">${o.img ? `<span class="pic photo" data-pic="${o.img}" data-emoji="${o.e || '❔'}"></span>` : o.e ? `<span class="o-emo">${o.e}</span>` : ''}<span class="o-t ${/[a-z]/i.test(o.t) && !/[가-힣]/.test(o.t) ? 'en' : ''}">${esc(o.t)}</span>${o.ko && lv() === 1 ? `<small>${esc(o.ko)}</small>` : ''}</button>`).join('')}</div>`;
-    foot(); bindPlay($('m-body')); initPics($('m-body'));
-    if (st.play && st.autoplay !== false) setTimeout(() => $('m-body').querySelector('[data-play]')?.click(), 350);
-    $('m-body').querySelectorAll('.opt').forEach(b => b.onclick = () => { stopVoice(); if (+b.dataset.i === st.a) { b.classList.add('ok'); pass(st.ok); } else { b.classList.add('no'); setTimeout(() => b.classList.remove('no'), 700); wrong(st.no); } });
+    const allImg = list.every(o => o.img);   // 몇 개만 그림이면 답이 드러나니 모두 글로
+    const isEn = t => /[a-z]/i.test(t) && !/[가-힣]/.test(t);
+    const label = o => { const [a, b] = String(o.t).split(' · '); return `<span class="o-t ${isEn(a) ? 'en' : ''}">${esc(a)}</span>${b ? `<em>${esc(b)}</em>` : ''}`; };
+    $('m-body').innerHTML = `${st.pic || ''}${st.play ? `<div class="m-listen">${playBtn(st.play, '대사 듣기')}</div>` : ''}
+      <div class="opts ${allImg ? 'cards' : 'words'} ${list.length > 4 ? 'many' : ''}">${list.map(o => `<button class="opt" data-i="${o.i}" aria-pressed="false">${allImg ? `<span class="pic photo" data-pic="${o.img}" data-emoji=""></span>` : ''}${label(o)}${o.ko && lv() === 1 ? `<small>${esc(o.ko)}</small>` : ''}</button>`).join('')}</div>`;
+    foot(`<button class="btn teal" data-ok disabled>답 확인</button>`, allImg ? '사진 한 장을 골라 보세요.' : '알맞은 것을 하나 골라 보세요.');
+    bindPlay($('m-body')); initPics($('m-body'));
+    if (st.play && st.autoplay !== false) setTimeout(() => $('m-box').querySelector('[data-play]')?.click(), 350);
+    let sel = null; const ok = $('m-foot').querySelector('[data-ok]');
+    $('m-body').querySelectorAll('.opt').forEach(b => b.onclick = () => {
+      sfx.tap(); sel = b;
+      $('m-body').querySelectorAll('.opt').forEach(a => { a.classList.toggle('chosen', a === b); a.classList.remove('no'); a.setAttribute('aria-pressed', a === b); });
+      ok.disabled = false; status(b.innerText.replace(/\s+/g, ' ').trim());
+    });
+    ok.onclick = () => {
+      if (!sel) return; stopVoice();
+      if (+sel.dataset.i === st.a) { sel.classList.add('ok'); ok.disabled = true; pass(st.ok || '맞았어요!'); }
+      else { sel.classList.remove('chosen'); sel.classList.add('no'); ok.disabled = true; sel = null; wrong(st.no); }
+    };
   },
 
   /* 🎤 말하기 주문 */
@@ -358,15 +399,15 @@ const MISSION = {
       : `<div class="sp-situ">${esc(st.situ || ko)}</div><div class="sp-target en hintline">🔒 문장을 떠올려 말해요</div>`;
     let listens = 0;
     $('m-body').innerHTML = `${shown}
-      <div class="sp-tools">${L === 3 ? `<button class="btn listen" data-once>🔊 한 번 듣기 (1번)</button>` : `<button class="btn listen" data-say="${esc(main)}">🔊 원어민 발음</button><button class="btn listen" data-say="${esc(main)}" data-slow="1">🐢 천천히</button>`}</div>
-      <button class="mic" id="sp-mic"><span class="mic-ic">🎤</span><span class="mic-t">눌러서 말하기</span></button>
+      <div class="sp-tools">${L === 3 ? `<button class="btn listen" data-once>${ICON.sound}<span>한 번 듣기 (1번)</span></button>` : `<button class="btn listen" data-say="${esc(main)}">${ICON.sound}<span>원어민 발음</span></button><button class="btn listen" data-say="${esc(main)}" data-slow="1">${ICON.slow}<span>천천히 듣기</span></button>`}</div>
+      <button class="mic" id="sp-mic"><span class="mic-ic">${ICON.mic}</span><span class="mic-t">눌러서 말하기</span></button>
       <div class="sp-res" id="sp-res"></div>`;
     bindPlay($('m-body'));
     const once = $('m-body').querySelector('[data-once]');
     if (once) once.onclick = () => { if (listens >= 1) { toast('수석 탐정은 한 번만 들을 수 있어요'); return; } listens++; once.disabled = true; sayExpr(main); };
     const teacher = () => `<button class="btn ghost hold" id="sp-teacher">👩‍🏫 선생님 확인 (2초 길게 누르기)</button>`;
     const showTeacher = () => { if ($('sp-teacher')) return; $('m-foot').insertAdjacentHTML('afterbegin', teacher()); bindHold($('sp-teacher'), () => pass('선생님 확인 통과')); };
-    foot();
+    foot('', '마이크를 누르고 영어로 말해요. 50점이면 통과!');
     if (!SPK.SpeechRec) { $('sp-res').innerHTML = helpBox('nosupport'); showTeacher(); }
     const mic = $('sp-mic'); let busy = false;
     mic.onclick = async () => {
@@ -402,7 +443,7 @@ const MISSION = {
       bindPlay($('m-body'));
       $('m-body').querySelectorAll('.tile').forEach(b => b.onclick = () => { if (seq.length >= words.length || seq.includes(+b.dataset.i)) return; seq.push(+b.dataset.i); sfx.key(); draw(); });
       $('m-body').querySelectorAll('.slot.fill').forEach(b => b.onclick = () => { seq.splice(+b.dataset.k, 1); sfx.tap(); draw(); });
-      foot(`<button class="btn ghost" data-reset>↩ 처음부터</button><button class="btn gold big" data-ok ${seq.length === words.length ? '' : 'disabled'}>확인</button>`);
+      foot(`<button class="btn ghost" data-reset>${ICON.undo}처음부터</button><button class="btn teal" data-ok ${seq.length === words.length ? '' : 'disabled'}>확인</button>`);
       $('m-foot').querySelector('[data-reset]').onclick = () => { seq = []; sfx.tap(); draw(); };
       $('m-foot').querySelector('[data-ok]').onclick = () => {
         const got = seq.map(i => cards.find(c => c.i === i).w).join(' ');
@@ -415,7 +456,7 @@ const MISSION = {
       const shownS = words.map(w => clean(w) === clean(st.blank) ? '<u class="bl">____</u>' : esc(w)).join(' ');
       $('m-body').innerHTML = `<div class="sp-situ">순서는 맞았어요! 이제 빈칸의 낱말을 직접 써요.</div><div class="sp-target en">${shownS}</div>
         <input class="type-in en" id="t-in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="낱말 쓰기">`;
-      foot(`<button class="btn gold big" data-ok>확인</button>`);
+      foot(`<button class="btn teal" data-ok>확인</button>`);
       const chk = () => { if (clean($('t-in').value) === clean(st.blank)) { noteLearned(st.words); pass(); } else wrong('철자를 다시 확인해 봐요'); };
       $('m-foot').querySelector('[data-ok]').onclick = chk; $('t-in').onkeydown = e => { if (e.key === 'Enter') chk(); };
       setTimeout(() => $('t-in').focus(), 200);
@@ -426,10 +467,10 @@ const MISSION = {
   /* 🔤 철자 맞추기 */
   spell(st) {
     const L = lv(), word = st.word;
-    const head = `<div class="sp-word"><span class="o-emo">${st.e || ''}</span><span>${esc(st.ko || '')}</span>${playBtnWord(word)}</div>`;
+    const head = `<div class="sp-word">${st.img ? `<span class="pic photo sw" data-pic="${st.img}" data-emoji=""></span>` : ''}<span>${esc(st.ko || '')}</span>${playBtnWord(word)}</div>`;
     if (L === 3) {
       $('m-body').innerHTML = `${head}<input class="type-in en" id="t-in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="영어로 쓰기">`;
-      foot(`<button class="btn gold big" data-ok>확인</button>`); bindPlay($('m-body'));
+      foot(`<button class="btn teal" data-ok>확인</button>`); bindPlay($('m-body'));
       const chk = () => { if (clean($('t-in').value) === clean(word)) pass(); else wrong('철자를 다시 확인해 봐요'); };
       $('m-foot').querySelector('[data-ok]').onclick = chk; $('t-in').onkeydown = e => { if (e.key === 'Enter') chk(); };
       return;
@@ -445,7 +486,7 @@ const MISSION = {
       bindPlay($('m-body'));
       $('m-body').querySelectorAll('.tile').forEach(b => b.onclick = () => { if (seq.length >= letters.length || seq.includes(+b.dataset.i)) return; seq.push(+b.dataset.i); sfx.key(); draw(); });
       $('m-body').querySelectorAll('.slot.fill').forEach(b => b.onclick = () => { seq.splice(+b.dataset.k, 1); sfx.tap(); draw(); });
-      foot(`<button class="btn ghost" data-reset>↩ 처음부터</button><button class="btn gold big" data-ok ${seq.length === letters.length ? '' : 'disabled'}>확인</button>`);
+      foot(`<button class="btn ghost" data-reset>${ICON.undo}처음부터</button><button class="btn teal" data-ok ${seq.length === letters.length ? '' : 'disabled'}>확인</button>`);
       $('m-foot').querySelector('[data-reset]').onclick = () => { seq = []; draw(); };
       $('m-foot').querySelector('[data-ok]').onclick = () => { const got = seq.map(i => tiles.find(t => t.i === i).c).join(''); if (got === word) pass(); else { wrong('철자가 달라요. 소리를 다시 들어 봐요'); } };
     };
@@ -463,7 +504,7 @@ const MISSION = {
     bindPlay($('m-body'));
     const full = () => st.text.replace('___', st.a);
     if (L === 3) {
-      foot(`<button class="btn gold big" data-ok>확인</button>`);
+      foot(`<button class="btn teal" data-ok>확인</button>`);
       const chk = () => { if (clean($('t-in').value) === clean(st.a)) { noteLearned(full()); pass(); } else wrong('철자나 낱말을 다시 생각해 봐요'); };
       $('m-foot').querySelector('[data-ok]').onclick = chk; $('t-in').onkeydown = e => { if (e.key === 'Enter') chk(); };
     } else {
@@ -479,7 +520,7 @@ const MISSION = {
     const color = id => Object.keys(links).indexOf(id);
     const draw = () => {
       $('m-body').innerHTML = `${st.pic || ''}${st.play ? `<div class="m-listen">${playBtn(st.play, '🔊 대사 듣기')}</div>` : ''}<div class="match">
-        <div class="mcol">${st.left.map(it => { const c = links[it.id] ? color(it.id) : -1; return `<button class="mcard ${pickL === it.id ? 'sel' : ''} ${c >= 0 ? 'c' + c : ''}" data-l="${it.id}">${it.img ? `<span class="pic photo sm" data-pic="${it.img}" data-emoji="${it.e || ''}"></span>` : it.e ? `<span class="o-emo">${it.e}</span>` : ''}<span>${esc(it.label || '')}</span>${c >= 0 ? `<b class="num">${c + 1}</b>` : ''}</button>`; }).join('')}</div>
+        <div class="mcol">${st.left.map(it => { const c = links[it.id] ? color(it.id) : -1; return `<button class="mcard ${pickL === it.id ? 'sel' : ''} ${c >= 0 ? 'c' + c : ''}" data-l="${it.id}">${st.left.every(x => x.img) ? `<span class="pic photo sm" data-pic="${it.img}" data-emoji=""></span>` : !it.label && it.e ? `<span class="o-emo">${it.e}</span>` : ''}<span>${esc(it.label || '')}</span>${c >= 0 ? `<b class="num">${c + 1}</b>` : ''}</button>`; }).join('')}</div>
         <div class="mcol">${right.map(it => { const l = Object.keys(links).find(k => links[k] === it.id); const c = l ? color(l) : -1; return `<button class="mcard r ${c >= 0 ? 'c' + c : ''}" data-r="${it.id}">${c >= 0 ? `<b class="num">${c + 1}</b>` : ''}<span class="${/[가-힣]/.test(it.label) ? '' : 'en'}">${esc(it.label)}</span>${it.say ? `<i class="mini-say" data-say="${esc(it.say)}">🔊</i>` : ''}</button>`; }).join('')}</div></div>`;
       initPics($('m-body')); bindPlay($('m-body'));
       $('m-body').querySelectorAll('[data-l]').forEach(b => b.onclick = () => { const id = b.dataset.l; sfx.tap(); if (links[id]) { delete links[id]; pickL = id; } else pickL = pickL === id ? null : id; draw(); });
@@ -490,7 +531,7 @@ const MISSION = {
         links[pickL] = id; pickL = null; sfx.key(); draw();
       });
       const n = Object.keys(links).length;
-      foot(`<button class="btn ghost" data-reset>↩ 다시 잇기</button><button class="btn gold big" data-ok ${n === st.left.length ? '' : 'disabled'}>확인</button>`);
+      foot(`<button class="btn ghost" data-reset>${ICON.undo}다시 잇기</button><button class="btn teal" data-ok ${n === st.left.length ? '' : 'disabled'}>확인</button>`);
       $('m-foot').querySelector('[data-reset]').onclick = () => { for (const k in links) delete links[k]; pickL = null; draw(); };
       $('m-foot').querySelector('[data-ok]').onclick = () => { if (Object.entries(st.answer).every(([l, r]) => links[l] === r)) pass(); else wrong('짝이 틀린 것이 있어요. 다시 들어 봐요'); };
     };
@@ -514,7 +555,7 @@ const MISSION = {
         <div class="mont-parts">${keys.map(k => `<div class="mp"><b>${PARTS[k].name}</b><div class="mp-opts">${PARTS[k].opts.map(([v, en]) => `<button class="mpo en ${cur[k] === v ? 'on' : ''}" data-k="${k}" data-v="${v}">${en}</button>`).join('')}</div></div>`).join('')}</div></div>`;
       bindPlay($('m-body'));
       $('m-body').querySelectorAll('.mpo').forEach(b => b.onclick = () => { cur[b.dataset.k] = b.dataset.v; sfx.key(); draw(); });
-      foot(`<button class="btn gold big" data-ok>이 사람이에요!</button>`);
+      foot(`<button class="btn teal" data-ok>이 사람이에요!</button>`);
       $('m-foot').querySelector('[data-ok]').onclick = async () => {
         const ok = Object.entries(st.answer).every(([k, v]) => cur[k] === v);
         if (ok) { if (st.yes) { $('mission').classList.add('hidden'); await say(st.yes); $('mission').classList.remove('hidden'); } pass('몽타주 완성!'); }
@@ -534,7 +575,7 @@ const MISSION = {
         <div class="r-btns">${Object.entries(CMD).map(([k, c]) => `<button class="btn r-btn" data-c="${k}">${c.ic}<span class="en">${c.en}</span></button>`).join('')}</div></div></div>`;
       bindPlay($('m-body'));
       $('m-body').querySelectorAll('[data-c]').forEach(b => b.onclick = () => { if (seq.length >= 8) return; seq.push(b.dataset.c); sfx.key(); draw(); });
-      foot(`<button class="btn ghost" data-undo ${seq.length ? '' : 'disabled'}>↩ 되돌리기</button><button class="btn gold big" data-ok ${seq.length ? '' : 'disabled'}>🚶 출발!</button>`);
+      foot(`<button class="btn ghost" data-undo ${seq.length ? '' : 'disabled'}>${ICON.undo}되돌리기</button><button class="btn teal" data-ok ${seq.length ? '' : 'disabled'}>출발!</button>`);
       $('m-foot').querySelector('[data-undo]').onclick = () => { seq.pop(); draw(); };
       $('m-foot').querySelector('[data-ok]').onclick = async () => {
         const p = walk(st, seq); draw(p);
@@ -578,13 +619,13 @@ const MISSION = {
       initPics($('m-body')); bindPlay($('m-body'));
       $('m-body').querySelectorAll('[data-m]').forEach(b => b.onclick = () => { S.marks[b.dataset.s] = S.marks[b.dataset.s] === b.dataset.m ? '' : b.dataset.m; save(); sfx.key(); draw(); });
       $('m-body').querySelectorAll('[data-pick]').forEach(b => b.onclick = () => { pick = b.dataset.pick; sfx.tap(); draw(); });
-      foot(`<button class="btn gold big" data-ok ${pick ? '' : 'disabled'}>👉 이 사람이 범인이에요!</button>`);
+      foot(`<button class="btn teal" data-ok ${pick ? '' : 'disabled'}>👉 이 사람이 범인이에요!</button>`);
       $('m-foot').querySelector('[data-ok]').onclick = () => { if (pick === st.answer) pass('범인을 찾았어요!'); else wrong(st.no || '알리바이와 생김새를 다시 확인해 봐요'); };
     };
     draw();
   },
 };
-function playBtnWord(w) { return `<button class="btn listen sm" data-say="${esc(w)}">🔊</button>`; }
+function playBtnWord(w) { return `<button class="btn listen sm" data-say="${esc(w)}" aria-label="듣기">${ICON.sound}</button>`; }
 function helpBox(kind) { const t = SPK.MIC_HELP[kind] || ['🎤 마이크 문제']; return `<div class="help"><b>${t[0]}</b>${t.slice(1).map(x => `<div>${x}</div>`).join('')}</div>`; }
 function bindHold(btn, fn) {
   let t = 0;
@@ -724,6 +765,7 @@ function exploreApi() {
     get S() { return S; }, save, say, sfx, probe, fillPic, getClue, renderPieces, openNotebook, toast, go, enterRoom, talkRoom,
     stopVoice, tester: TESTER, current: () => current, level: () => S.level || 1, muted: () => isMuted(),
     dialogOpen: () => !$('dialog').classList.contains('hidden'),
+    ep: EP, roomId: i => D.rooms[i] && D.rooms[i].id, personName: id => personOf(id).name,
     npcMuted: i => { const r = D.rooms[i]; const k = i < S.room ? r.steps.length : i === S.room ? S.step : 0; return !!r.mute && k < (r.unmuteAt ?? 1); },
     roomStepOf: i => (i < S.room ? D.rooms[i].steps.length : i === S.room ? S.step : 0),
     sayEnglish: t => sayExpr(t),
@@ -769,7 +811,7 @@ async function boot() {
   fillBg($('title-bg'), D.cover, () => { if (D.coverText !== false) $('scr-title').classList.add('has-art'); });
   for (const [k, v] of Object.entries(D.cast || {})) PEOPLE[k] = { ...PEOPLE[k], ...v };
   bind();
-  if (D.explore) { initExplore(exploreApi(), D.explore); $('room-exit').textContent = '← 밖으로'; initPics($('scr-explore')); }
+  if (D.explore) { initExplore(exploreApi(), D.explore); $('room-exit').querySelector('span').textContent = '밖으로'; initPics($('scr-explore')); }
   const saved = load();
   if (saved && saved.prologue && !saved.done) { S = saved; $('btn-continue').classList.remove('hidden'); }
   else if (saved) S = saved;

@@ -284,7 +284,7 @@ export default {
           places: [{ x: 3.5, y: 0.5, e: '🏚️', name: 'gray house', c: '#d0d4dc' }, { x: 2.5, y: 0.5, e: '👟', name: 'shoe store' }, { x: 0.5, y: 1.5, e: '🏪', name: 'market' }, { x: 1.5, y: 3.5, e: '🧸', name: 'toy store' }, { x: 3.5, y: 3.5, e: '👕', name: 'clothes' }],
           hint: '⬆️⬆️ → ➡️ → ⬆️ → ⬅️' },
         { type: 'choose', title: '무엇 옆?', q: '쉿 박사의 집은 무엇 옆에 있나요?', play: [41], hint: 'shoe store = 신발 가게',
-          opts: [{ e: '👟', t: 'the shoe store' }, { e: '🧸', t: 'the toy store' }, { e: '🏪', t: 'the market' }, { e: '🦁', t: 'the zoo' }], a: 0 },
+          opts: [{ e: '👟', img: 'explore/shoe_store', t: 'the shoe store' }, { e: '🧸', img: 'explore/toy_store', t: 'the toy store' }, { e: '🏪', img: 'explore/market', t: 'the market' }, { e: '🦁', img: 'explore/zoo_gate', t: 'the zoo' }], a: 0 },
         { type: 'speak', title: '도착 확인', before: [42], say: "It's next to the shoe store.", situ: '쉿 박사의 집이 신발 가게 옆에 있다고 말해요.', hint: '"It\'s next to the shoe store."', after: [43, 44] },
       ],
       clues: ['house'] },

@@ -321,7 +321,7 @@ export default {
           opts: [{ e: '⭐', img: 'item/camp', t: 'many stars', ko: '별 많이' }, { e: '🚤', img: 'item/boat', t: 'a boat', ko: '보트' }, { e: '🍉', img: 'item/watermelon', t: 'a watermelon', ko: '수박' }, { e: '🎬', img: 'item/movie', t: 'a movie', ko: '영화' }], a: 0 },
         { type: 'fill', title: '과거형 카드', text: 'I ___ camping and saw many stars.', a: 'went', opts: ['go', 'went', 'goed'], ko: '나는 캠핑을 가서 별을 많이 봤어.', hint: 'go(가다)의 과거는 goed가 아니라 went예요.' },
         { type: 'choose', title: '앨범 속 사람', q: '앨범 속 이 사람은 누구이고, 어디에 가면 만날 수 있나요?', play: [17], hint: 'grandma = 할머니, grape farm = 포도밭',
-          opts: [{ e: '👵', t: 'Emma의 할머니 · 포도밭' }, { e: '👮', t: '경찰관 · 경찰서' }, { e: '👦', t: 'Emma의 친구 · 캠핑장' }, { e: '🎩', t: '마술사 · 축제 광장' }], a: 0 },
+          opts: [{ e: '👵', img: 'cards/rose', t: 'Emma의 할머니 · 포도밭' }, { e: '👮', img: 'cards/ben', t: '경찰관 · 경찰서' }, { e: '👦', img: 'cards/tom', t: 'Emma의 친구 · 캠핑장' }, { e: '🎩', img: 'cards/max', t: '마술사 · 축제 광장' }], a: 0 },
       ],
       done: [18], clues: ['album'] },
 
@@ -345,9 +345,9 @@ export default {
           left: [{ id: 'w', e: '🍉', img: 'item/watermelon', label: 'A' }, { id: 'm', e: '🎬', img: 'item/movie', label: 'B' }, { id: 'b', e: '🚤', img: 'item/boat', label: 'C' }, { id: 's', e: '⭐', img: 'item/camp', label: 'D' }, { id: 'sw', e: '🏊', img: 'item/swim', label: 'E' }, { id: 'f', e: '🎪', img: 'item/festival', label: 'F' }],
           right: [{ id: 'w', label: 'I ate a watermelon.', say: 'I ate a watermelon.' }, { id: 'm', label: 'I watched a movie.', say: 'I watched a movie.' }, { id: 'b', label: 'I rode in a boat.', say: 'I rode in a boat.' }, { id: 's', label: 'I saw many stars.', say: 'I went camping and saw many stars.' }, { id: 'sw', label: 'I swam in the sea.', say: 'I swam in the sea.' }, { id: 'f', label: 'I went to a music festival.', say: 'I went to a music festival.' }],
           answer: { w: 'w', m: 'm', b: 'b', s: 's', sw: 'sw', f: 'f' }, hint: 'ate = 먹었다, watched = 봤다(영화), rode = 탔다, saw = 봤다(별)' },
-        { type: 'spell', title: '사진 제목 쓰기', word: 'festival', e: '🎪', ko: '축제', hint: 'f-e-s-t-i-v-a-l, 8글자예요.' },
+        { type: 'spell', title: '사진 제목 쓰기', word: 'festival', e: '🎪', img: 'item/festival', ko: '축제', hint: 'f-e-s-t-i-v-a-l, 8글자예요.' },
         { type: 'choose', title: '흐릿한 사진', q: '흐릿한 사진 속 남자를 본 사람은 또 누구인가요?', before: [37, 38], play: [39], hint: 'Officer = 경찰관',
-          opts: [{ e: '👮', t: 'Officer Ben' }, { e: '👧', t: 'Emma' }, { e: '👵', t: 'Grandma Rose' }, { e: '🎩', t: 'Max' }], a: 0 },
+          opts: [{ e: '👮', img: 'char/ben', t: 'Officer Ben' }, { e: '👧', img: 'char/emma', t: 'Emma' }, { e: '👵', img: 'char/rose', t: 'Grandma Rose' }, { e: '🎩', img: 'char/max', t: 'Max' }], a: 0 },
       ],
       clues: ['photo'] },
 

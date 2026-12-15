@@ -4,6 +4,7 @@
 // 그림 파일이 없으면 임시 장면으로 보이고, 클릭 영역에 이름표가 붙어요.
 
 import { get, set } from '../../shared/store.js';
+import POS from '../data/positions.js';
 
 let A = null;           // 엔진 API
 let X = null;           // 탐험 데이터 (D.explore)
@@ -129,6 +130,7 @@ function layout() {
   pan.x = Math.min(0, Math.max(vw - w, pan.x)); pan.y = Math.min(0, Math.max(vh - h, pan.y));
   st.style.left = pan.x + 'px'; st.style.top = pan.y + 'px';
   $('ex-look').classList.toggle('hidden', w - vw < 30);
+  if (lastNarrow !== null && lastNarrow !== narrow() && cur) renderHots();
 }
 function centerOn(xPct) {
   const v = viewport(), st = $('ex-stage'); if (!v || !st) return;
@@ -147,7 +149,7 @@ async function render(id) {
     + `<div class="ex-tint" style="background:${sc.outdoor ? tintOf() : 'transparent'}"></div>`
     + `<div class="ex-fx">${fxHTML(sc.fx || [])}</div>`
     + `<div class="ex-hots"></div>`;
-  $('ex-name').textContent = '📍 ' + sc.name;
+  $('ex-name').textContent = sc.name;
   $('ex-back').disabled = !history.length;
   pan = { x: 0, y: 0 }; layout(); centerOn(sc.look ?? 50);
   renderHots();
@@ -168,10 +170,70 @@ function fxHTML(list) {
   return h;
 }
 
+/* ---------------- 🧍 인물 배치 (positions.js) ---------------- */
+let talking = null, lastNarrow = null;
+const narrow = () => { const v = viewport(); return !!v && v.clientWidth < v.clientHeight; };
+function placeOf(h) {
+  if (h.type !== 'npc' || h.room == null) return null;
+  const rid = A.roomId(h.room);
+  return POS.rows.find(r => r.ep === A.ep && r.id === rid) || null;
+}
+function npcMode(h) {
+  const p = placeOf(h); if (!p) return 'legacy';
+  if (p.mode === 'full' && narrow()) return 'portrait';   // 세로 화면에서는 잘리지 않게 초상으로
+  return p.mode;
+}
+const castSrc = (who, happy) => `../img/cast/${who}${happy ? '_happy' : ''}.webp`;
+function figHTML(h, p, extraCls = '') {
+  const muted = A.npcMuted(h.room), who = p.person;
+  const name = A.personName(who);
+  const bust = ['lopez', 'lee'].includes(who) ? 'bust' : '';   // 상반신 원화: 아래쪽을 부드럽게 흐려요
+  return `<button class="hot k-npc ex-fig ${bust} ${muted ? 'mute' : ''} ${extraCls}" data-id="${h.id}" style="left:${p.x}%;top:${p.y}%;height:${p.h}%" aria-label="${esc(name)}에게 말 걸기">
+    <img src="${castSrc(who, !muted)}" alt="" draggable="false" onerror="this.onerror=null;this.src='${castSrc(who, false)}'">
+    <span class="fig-tag"><b>${esc(name)}</b>${muted ? '<small>목소리를 잃었어요</small>' : ''}</span></button>`;
+}
+function duoHTML() {   // 다락방 화해 장면: 대화하는 동안만 Sam과 Emma가 둥근 창 아래에 함께 서요
+  return `<div class="ex-fig duo" style="left:45%;top:72%;height:46%"><img src="${castSrc('sam')}" alt=""></div>
+    <div class="ex-fig duo" style="left:58%;top:72%;height:39%"><img src="${castSrc('emma')}" alt=""></div>`;
+}
+function renderTalk(list) {
+  const box = $('ex-talk'); if (!box) return;
+  box.innerHTML = list.map(h => {
+    const p = placeOf(h), who = p ? p.person : (h.pic || '').replace('char/', ''), muted = A.npcMuted(h.room);
+    return `<button class="talk-btn ${muted ? 'mute' : ''}" data-id="${h.id}"><span class="pic tp" data-pic="char/${who}"></span><span class="tt"><b>${esc(A.personName(who))}에게 말 걸기</b>${muted ? '<small>목소리를 잃었어요</small>' : ''}</span></button>`;
+  }).join('');
+  box.querySelectorAll('.tp').forEach(el => A.fillPic(el, el.closest('.mute') ? el.dataset.pic : [el.dataset.pic + '_happy', el.dataset.pic], ''));
+  const sc = scene(cur);
+  box.querySelectorAll('.talk-btn').forEach(b => b.onclick = () => { poke(); act(sc.hots.find(h => h.id === b.dataset.id), b); });
+}
+function tuckFigures() {   // 대화창이 발을 가리면 대화하는 동안만 전신을 접어요 (대화창의 초상으로 대신)
+  const dlg = document.getElementById('dialog'), on = dlg && !dlg.classList.contains('hidden');
+  const top = on ? dlg.getBoundingClientRect().top : Infinity;
+  document.querySelectorAll('#ex-stage .ex-fig').forEach(f => f.classList.toggle('tuck', on && f.getBoundingClientRect().bottom > top + 6));
+}
+async function talk(i) {
+  talking = i; renderHots();
+  try { await A.talkRoom(i); } finally { talking = null; if (A.current() === 'scr-explore') renderHots(); }
+}
+function autoTalk() {   // 인물을 숨긴 장면(다락방)은 들어오면 대화가 바로 시작돼요
+  if (talking != null || A.current() !== 'scr-explore') return;
+  const h = scene(cur).hots.find(x => x.type === 'npc' && x.room === A.S.room && npcMode(x) === 'hide');
+  if (h) talk(h.room);
+}
+
 function renderHots() {
   const sc = scene(cur), layer = $('ex-stage').querySelector('.ex-hots');
   const ph = imgKey === 'placeholder', edit = editing;
-  layer.innerHTML = sc.hots.filter(h => !h.show || cond(h.show)).map(h => {
+  lastNarrow = narrow();
+  const vis = sc.hots.filter(h => !h.show || cond(h.show)), talkList = [];
+  let figs = '';
+  layer.innerHTML = vis.map(h => {
+    if (h.type === 'npc' && !editing) {
+      const m = npcMode(h), p = placeOf(h);
+      if (m === 'hide') { if (talking === h.room) figs += duoHTML(); return ''; }
+      if (m === 'portrait') { talkList.push(h); return ''; }
+      if (m === 'full') { figs += figHTML(h, p); return ''; }
+    }
     const r = rectOf(sc, h), locked = h.lock && !cond(h.lock.open);
     const kind = h.type === 'exit' ? 'exit' : h.type === 'npc' ? 'npc' : 'obj';
     const done = h.type !== 'exit' && h.type !== 'npc' && (A.S.flags || {})['seen:' + cur + ':' + h.id];
@@ -180,9 +242,11 @@ function renderHots() {
     if (h.type === 'npc') { inner = `<span class="ex-npc ${muted ? 'muted' : ''}" data-pic="${h.pic || ''}" data-emoji="${h.emoji || '🙂'}"></span>`; }
     if (locked && h.lock.sign) inner += `<span class="ex-sign s-${h.lock.style || 'board'}"><b class="en">${esc(h.lock.sign)}</b>${h.lock.ko ? `<small>${esc(h.lock.ko)}</small>` : ''}</span>`;
     if (h.overlay && cond(h.overlay.when)) inner += `<img class="ex-over" src="../img/${h.overlay.img}.webp" alt="" onerror="this.remove()">`;
-    const label = (ph || edit || h.alwaysLabel) ? `<span class="ex-tag">${h.type === 'exit' ? '➜ ' : h.type === 'npc' ? '💬 ' : '🔍 '}${esc(h.label)}</span>` : '';
+    const arrow = /^[←→↑↓➜]|[←→↑↓]$/.test(h.label) ? '' : '→ ';
+    const label = (ph || edit || h.alwaysLabel) ? `<span class="ex-tag">${h.type === 'exit' ? arrow : ''}${esc(h.label)}</span>` : '';
     return `<button class="hot k-${kind} ${locked ? 'locked' : ''} ${done ? 'seen' : ''} ${edit ? 'edit' : ''}" style="${box(r)}" data-id="${h.id}" aria-label="${esc(h.label)}">${inner}${label}${kind !== 'npc' && !locked ? '<i class="glint"></i>' : ''}${edit ? '<i class="handle"></i>' : ''}</button>`;
-  }).join('');
+  }).join('') + figs;
+  renderTalk(editing ? [] : talkList);
   layer.querySelectorAll('.ex-npc').forEach(el => A.fillPic(el, el.dataset.pic ? (el.classList.contains('muted') ? el.dataset.pic : [el.dataset.pic + '_happy', el.dataset.pic]) : '', el.dataset.emoji));
   layer.querySelectorAll('.hot').forEach(b => {
     if (editing) return bindEdit(b);
@@ -228,6 +292,7 @@ async function walkTo(id, fromEl, back = false) {
   const sc = scene(id);
   if (first && sc.arrive) await A.say(sc.arrive);
   if (sc.onEnter) await sc.onEnter(api2());
+  autoTalk();
 }
 function back() { if (!history.length || busy) return; A.sfx.tap(); walkTo(history[history.length - 1], null, true); }
 
@@ -254,7 +319,7 @@ async function act(h, el) {
     if (h.after) await A.say(h.after);
     return;
   }
-  if (h.type === 'npc') { A.sfx.tap(); return h.room != null ? A.talkRoom(h.room) : A.say(h.say || []); }
+  if (h.type === 'npc') { A.sfx.tap(); return h.room != null ? talk(h.room) : A.say(h.say || []); }
   // 조사할 사물
   const seenKey = 'seen:' + cur + ':' + h.id; const firstSeen = !(A.S.flags || {})[seenKey]; setFlag(seenKey); el.classList.add('seen');
   if (h.type === 'drawer') { SND.drawer(); }
@@ -304,15 +369,19 @@ function nextHotToward(target) {
   return null;
 }
 function pulse(hotId) {
+  const tb = document.querySelector(`#ex-talk [data-id="${hotId}"]`);
+  if (tb) { tb.classList.remove('guide'); void tb.offsetWidth; tb.classList.add('guide'); setTimeout(() => tb.classList.remove('guide'), 5200); return true; }
   const el = $('ex-stage').querySelector(`.hot[data-id="${hotId}"]`); if (!el) return false;
   el.classList.remove('guide'); void el.offsetWidth; el.classList.add('guide');
-  const r = rectOf(scene(cur), scene(cur).hots.find(h => h.id === hotId)); centerOn(r[0] + r[2] / 2);
+  const hh = scene(cur).hots.find(h => h.id === hotId), p = el.classList.contains('ex-fig') ? placeOf(hh) : null;
+  if (p) centerOn(p.x); else { const r = rectOf(scene(cur), hh); centerOn(r[0] + r[2] / 2); }
   setTimeout(() => el.classList.remove('guide'), 5200);
   return true;
 }
 async function hint() {
   const g = goal(); const id = nextHotToward(g);
   const h = id && scene(cur).hots.find(x => x.id === id);
+  if (h && h.type === 'npc' && npcMode(h) === 'hide') { await A.say([{ who: 'hiro', text: `💡 ${g.msg || '이야기를 들어 봐요!'}` }]); return talk(h.room); }
   if (!h) return A.say([{ who: 'hiro', text: '주변을 끌어서 둘러보고 반짝이는 곳을 눌러 봐요!' }]);
   pulse(id);
   return A.say([{ who: 'hiro', text: g.msg && g.scene === cur && id === g.hot ? `💡 ${g.msg}` : `💡 ${h.type === 'exit' ? `"${h.label}" 쪽으로 가 봐요! 반짝이는 곳이에요.` : `"${h.label}"을(를) 눌러 봐요!`}` }]);
@@ -375,6 +444,8 @@ export function initExplore(api, data) {
   $('ex-edit').onclick = toggleEdit; $('ex-copy').onclick = copyRects;
   if (A.tester) $('ex-edit').classList.remove('hidden');
   bindDrag(); idleLoop();
+  const dlg = document.getElementById('dialog');
+  if (dlg) new MutationObserver(() => requestAnimationFrame(tuckFigures)).observe(dlg, { attributes: true, attributeFilter: ['class'] });
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopAmb(); else if (A.current() === 'scr-explore' && cur) playAmb(scene(cur).amb); });
 }
 export async function showExplore(id) {
@@ -384,6 +455,7 @@ export async function showExplore(id) {
   const sc = scene(id);
   if (!A.S.exploreIntro) { A.S.exploreIntro = true; A.save(); await A.say(X.intro || []); }
   else if (sc.arriveAgain) await A.say(sc.arriveAgain);
+  autoTalk();
 }
 export function leaveExplore() { stopAmb(); }
 export function exploreHint() { return hint(); }
