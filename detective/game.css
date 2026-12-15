@@ -565,3 +565,9 @@ body { font-family: Pretendard, "Malgun Gothic", system-ui, sans-serif; }
 @media (max-width: 680px) { #tester { font-size: 11px; } #tester button { padding: 2px 6px; } }
 .nb-tabs { padding: 0 clamp(16px, 3vw, 32px); }
 .nb-body { background: rgba(255,252,244,.7); border: 1px solid #d1b692; border-radius: 8px; margin: 6px clamp(16px, 3vw, 32px) clamp(16px, 2.4vw, 24px); }
+/* 왼쪽 아래 뒤로·설정: 오른쪽 동그란 버튼과 같은 모양(아이콘 위, 글 아래), 글씨는 한 줄 */
+.room-btns { left: 14px; bottom: 14px; flex-direction: column !important; align-items: flex-start; gap: 10px; }
+.room-btns .btn { flex-direction: column; justify-content: center; width: 72px; min-height: 66px; padding: 6px 4px; gap: 3px; border-radius: 20px; font-size: 13px; line-height: 1.2; white-space: nowrap; }
+.room-btns .btn .ic { width: 24px; height: 24px; }
+.room-btns .btn:disabled { opacity: .45; }
+@media (max-width: 680px) { .room-btns .btn { width: 62px; min-height: 58px; font-size: 12px; } .room-btns .btn .ic { width: 21px; height: 21px; } }

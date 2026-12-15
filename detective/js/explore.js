@@ -3,8 +3,8 @@
 // 좌표는 그림 원본 기준 비율(%) [x, y, w, h] — 화면 크기가 달라도 그림과 같이 움직여요.
 // 그림 파일이 없으면 임시 장면으로 보이고, 클릭 영역에 이름표가 붙어요.
 
-import { get, set } from '../../shared/store.js';
-import POS from '../data/positions.js';
+import { get, set } from '../../shared/store.js?v=202612151211';
+import POS from '../data/positions.js?v=202612151211';
 
 let A = null;           // 엔진 API
 let X = null;           // 탐험 데이터 (D.explore)
@@ -188,13 +188,13 @@ function figHTML(h, p, extraCls = '') {
   const muted = A.npcMuted(h.room), who = p.person;
   const name = A.personName(who);
   const bust = ['lopez', 'lee'].includes(who) ? 'bust' : '';   // 상반신 원화: 아래쪽을 부드럽게 흐려요
-  return `<button class="hot k-npc ex-fig ${bust} ${muted ? 'mute' : ''} ${extraCls}" data-id="${h.id}" style="left:${p.x}%;top:${p.y}%;height:${p.h}%" aria-label="${esc(name)}에게 말 걸기">
+  return `<button class="hot k-npc ex-fig ${bust} ${muted ? 'mute' : ''} ${extraCls}" data-id="${h.id}" style="position:absolute;left:${p.x}%;top:${p.y}%;height:${p.h}%;transform:translate(-50%,-100%)" aria-label="${esc(name)}에게 말 걸기">
     <img src="${castSrc(who, !muted)}" alt="" draggable="false" onerror="this.onerror=null;this.src='${castSrc(who, false)}'">
     <span class="fig-tag"><b>${esc(name)}</b>${muted ? '<small>목소리를 잃었어요</small>' : ''}</span></button>`;
 }
 function duoHTML() {   // 다락방 화해 장면: 대화하는 동안만 Sam과 Emma가 둥근 창 아래에 함께 서요
-  return `<div class="ex-fig duo" style="left:45%;top:72%;height:46%"><img src="${castSrc('sam')}" alt=""></div>
-    <div class="ex-fig duo" style="left:58%;top:72%;height:39%"><img src="${castSrc('emma')}" alt=""></div>`;
+  return `<div class="ex-fig duo" style="position:absolute;transform:translate(-50%,-100%);left:45%;top:72%;height:46%"><img src="${castSrc('sam')}" alt=""></div>
+    <div class="ex-fig duo" style="position:absolute;transform:translate(-50%,-100%);left:58%;top:72%;height:39%"><img src="${castSrc('emma')}" alt=""></div>`;
 }
 function renderTalk(list) {
   const box = $('ex-talk'); if (!box) return;

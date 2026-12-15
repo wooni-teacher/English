@@ -1,10 +1,10 @@
 // 영어 탐정 사무소 — 방탈출 공통 엔진 (1~3탄이 같은 화면을 써요)
-import { sfx, unlockAudio, isMuted, setMuted } from '../../shared/sfx.js';
-import { play, stop as stopVoice } from '../../shared/voice.js';
-import * as SPK from '../../shared/speak.js';
-import { get, set, isTester } from '../../shared/store.js';
-import { SCRIPT, EXPR } from '../data/script.js';
-import { initExplore, showExplore, leaveExplore, exploreHint, refreshExplore } from './explore.js';
+import { sfx, unlockAudio, isMuted, setMuted } from '../../shared/sfx.js?v=202612151211';
+import { play, stop as stopVoice } from '../../shared/voice.js?v=202612151211';
+import * as SPK from '../../shared/speak.js?v=202612151211';
+import { get, set, isTester } from '../../shared/store.js?v=202612151211';
+import { SCRIPT, EXPR } from '../data/script.js?v=202612151211';
+import { initExplore, showExplore, leaveExplore, exploreHint, refreshExplore } from './explore.js?v=202612151211';
 
 const $ = id => document.getElementById(id);
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -284,11 +284,11 @@ async function roomHint() {
 
 /* ---------------- 단색 아이콘 ---------------- */
 const ICON = {
-  play: '<svg class="ic" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg>',
-  sound: '<svg class="ic" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>',
-  mic: '<svg class="ic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>',
-  slow: '<svg class="ic" viewBox="0 0 24 24"><path d="M3 16.5h15a3 3 0 0 0 3-3v-1"/><path d="M6 16.5a6 6 0 0 1 12 0"/><circle cx="20" cy="10" r="1.4"/></svg>',
-  undo: '<svg class="ic" viewBox="0 0 24 24"><path d="M9 7L4.5 11.5 9 16"/><path d="M5 11.5h9a5 5 0 0 1 0 10h-2"/></svg>',
+  play: '<svg class="ic" width="20" height="20" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg>',
+  sound: '<svg class="ic" width="20" height="20" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>',
+  mic: '<svg class="ic" width="20" height="20" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>',
+  slow: '<svg class="ic" width="20" height="20" viewBox="0 0 24 24"><path d="M3 16.5h15a3 3 0 0 0 3-3v-1"/><path d="M6 16.5a6 6 0 0 1 12 0"/><circle cx="20" cy="10" r="1.4"/></svg>',
+  undo: '<svg class="ic" width="20" height="20" viewBox="0 0 24 24"><path d="M9 7L4.5 11.5 9 16"/><path d="M5 11.5h9a5 5 0 0 1 0 10h-2"/></svg>',
 };
 window.__ICON = ICON;
 
@@ -803,7 +803,7 @@ function bind() {
 }
 
 async function boot() {
-  const mod = await import(`../data/ep${EP}.js`);
+  const mod = await import(`../data/ep${EP}.js?v=202612151211`);
   D = mod.default;
   document.title = `영어 탐정 사무소 ${EP}탄 · ${D.title}`;
   $('title-ep').textContent = `영어 탐정 사무소 · ${EP}탄`;
