@@ -1,10 +1,10 @@
 // 영어 탐정 사무소 — 방탈출 공통 엔진 (1~3탄이 같은 화면을 써요)
-import { sfx, unlockAudio, isMuted, setMuted } from '../../shared/sfx.js?v=202612151211';
-import { play, stop as stopVoice } from '../../shared/voice.js?v=202612151211';
-import * as SPK from '../../shared/speak.js?v=202612151211';
-import { get, set, isTester } from '../../shared/store.js?v=202612151211';
-import { SCRIPT, EXPR } from '../data/script.js?v=202612151211';
-import { initExplore, showExplore, leaveExplore, exploreHint, refreshExplore } from './explore.js?v=202612151211';
+import { sfx, unlockAudio, isMuted, setMuted } from '../../shared/sfx.js?v=202612151300';
+import { play, stop as stopVoice } from '../../shared/voice.js?v=202612151300';
+import * as SPK from '../../shared/speak.js?v=202612151300';
+import { get, set, isTester } from '../../shared/store.js?v=202612151300';
+import { SCRIPT, EXPR } from '../data/script.js?v=202612151300';
+import { initExplore, showExplore, leaveExplore, exploreHint, refreshExplore } from './explore.js?v=202612151300';
 
 const $ = id => document.getElementById(id);
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -320,6 +320,7 @@ function hoistListen() {
   q.querySelectorAll('.listen').forEach(b => b.remove());
   [...ml.children].forEach(c => q.append(c)); ml.remove();
   q.classList.toggle('has-play', !!q.querySelector('.listen'));
+  bindPlay(q);   // 옮긴 버튼에도 재생 기능을 붙여요
 }
 function status(msg, cls = '') { const el = $('m-status'); if (el) { el.textContent = msg; el.className = 'm-status ' + cls; } }
 function closeMission(ok) { stopVoice(); SPK.listen.stop && SPK.listen.stop(); $('mission').classList.add('hidden'); const r = M && M.resolve; M = null; r && r(ok); }
@@ -803,7 +804,7 @@ function bind() {
 }
 
 async function boot() {
-  const mod = await import(`../data/ep${EP}.js?v=202612151211`);
+  const mod = await import(`../data/ep${EP}.js?v=202612151300`);
   D = mod.default;
   document.title = `영어 탐정 사무소 ${EP}탄 · ${D.title}`;
   $('title-ep').textContent = `영어 탐정 사무소 · ${EP}탄`;
