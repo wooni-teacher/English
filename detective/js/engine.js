@@ -1,10 +1,10 @@
 // 영어 탐정 사무소 — 방탈출 공통 엔진 (1~3탄이 같은 화면을 써요)
-import { sfx, unlockAudio, isMuted, setMuted } from '../../shared/sfx.js?v=202612151300';
-import { play, stop as stopVoice } from '../../shared/voice.js?v=202612151300';
-import * as SPK from '../../shared/speak.js?v=202612151300';
-import { get, set, isTester } from '../../shared/store.js?v=202612151300';
-import { SCRIPT, EXPR } from '../data/script.js?v=202612151300';
-import { initExplore, showExplore, leaveExplore, exploreHint, refreshExplore } from './explore.js?v=202612151300';
+import { sfx, unlockAudio, isMuted, setMuted } from '../../shared/sfx.js?v=202612151443';
+import { play, stop as stopVoice } from '../../shared/voice.js?v=202612151443';
+import * as SPK from '../../shared/speak.js?v=202612151443';
+import { get, set, isTester } from '../../shared/store.js?v=202612151443';
+import { SCRIPT, EXPR } from '../data/script.js?v=202612151443';
+import { initExplore, showExplore, leaveExplore, exploreHint, refreshExplore } from './explore.js?v=202612151443';
 
 const $ = id => document.getElementById(id);
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -356,6 +356,17 @@ function bindPlay(root) {
   });
   root.querySelectorAll('[data-say]').forEach(b => b.onclick = () => { unlockAudio(); sayExpr(b.dataset.say, b.dataset.slow ? 0.6 : 1); });
 }
+// 대본에 녹음된 같은 문장이 있으면 그 인물 목소리로 (예: Emma의 대사)
+const LINE_BY_TEXT = {};
+for (const [k, list] of Object.entries(SCRIPT)) for (const L of list || []) if (L.file && L.text && !/[가-힣]/.test(L.text)) LINE_BY_TEXT[L.text.trim()] = { ...L, folder: k === 'common' ? 'common' : `ep${k}` };
+function sayLine(text) {
+  const L = LINE_BY_TEXT[String(text).trim()];
+  if (L) { const p = personOf(L.who); return play(audioOf(L), L.text, { lang: 'en', pitch: p.pitch || 1, rate: p.rate || 1 }); }
+  if (EXPR[text]) return sayExpr(text);
+  // 탐험 중 표지판·사물 문장: audio/explore/<문장 이름>.mp3 가 있으면 그 녹음, 없으면 기계 음성
+  return play(`../audio/explore/${slugOf(text)}.mp3`, text, { lang: 'en' });
+}
+function slugOf(t) { return String(t).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60); }
 function sayExpr(text, rate = 1) {
   const e = EXPR[text];
   return play(e ? `../audio/expr/${e.file}.mp3` : null, text, { lang: 'en', rate });
@@ -769,7 +780,7 @@ function exploreApi() {
     ep: EP, roomId: i => D.rooms[i] && D.rooms[i].id, personName: id => personOf(id).name,
     npcMuted: i => { const r = D.rooms[i]; const k = i < S.room ? r.steps.length : i === S.room ? S.step : 0; return !!r.mute && k < (r.unmuteAt ?? 1); },
     roomStepOf: i => (i < S.room ? D.rooms[i].steps.length : i === S.room ? S.step : 0),
-    sayEnglish: t => sayExpr(t),
+    sayEnglish: t => sayLine(t),
   };
 }
 
@@ -804,7 +815,7 @@ function bind() {
 }
 
 async function boot() {
-  const mod = await import(`../data/ep${EP}.js?v=202612151300`);
+  const mod = await import(`../data/ep${EP}.js?v=202612151443`);
   D = mod.default;
   document.title = `영어 탐정 사무소 ${EP}탄 · ${D.title}`;
   $('title-ep').textContent = `영어 탐정 사무소 · ${EP}탄`;

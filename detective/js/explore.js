@@ -3,8 +3,8 @@
 // 좌표는 그림 원본 기준 비율(%) [x, y, w, h] — 화면 크기가 달라도 그림과 같이 움직여요.
 // 그림 파일이 없으면 임시 장면으로 보이고, 클릭 영역에 이름표가 붙어요.
 
-import { get, set } from '../../shared/store.js?v=202612151300';
-import POS from '../data/positions.js?v=202612151300';
+import { get, set } from '../../shared/store.js?v=202612151443';
+import POS from '../data/positions.js?v=202612151443';
 
 let A = null;           // 엔진 API
 let X = null;           // 탐험 데이터 (D.explore)

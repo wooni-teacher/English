@@ -42,7 +42,7 @@ const explore = {
       arrive: [{ who: 'hiro', text: '초록 대문 집이에요! 문을 눌러 열어 봐요.' }],
       hots: [
         { id: 'knock', type: 'toggle', flag: 'emmaDoor', sound: 'door', show: '!flag:emmaDoor', label: '문 두드리기', at: [31, 9, 32, 79],
-          after: [{ who: 'emma', text: 'Come in, detectives!', sub: '들어와요, 탐정님들!', voice: true }] },
+          after: [10] },
         { id: 'enter', type: 'exit', to: 'lounge', show: 'flag:emmaDoor', label: '거실로 들어가기', at: [32, 10, 30, 82] },
         { id: 'flowers', type: 'zoom', label: '흰 꽃 화분', img: I('flowers'), title: '흰 꽃 화분', text: '꽃이 활짝 피었어요. Emma가 매일 물을 주나 봐요.', at: [65, 36, 21, 52] },
         { id: 'lamp', type: 'zoom', label: '문패', emoji: '🏠', title: '문 옆 문패', en: "Emma's House", enKo: 'Emma의 집', at: [66, 4, 14, 26] },
@@ -54,7 +54,7 @@ const explore = {
       hots: [
         { id: 'emma', type: 'npc', room: 0, pic: 'char/emma', label: 'Emma', at: [54, 14, 17, 76] },
         { id: 'album', type: 'photo', label: '방학 앨범', img: 'item/camp', title: 'Emma의 방학 앨범', back: 'I went camping and saw many stars.', backKo: '나는 캠핑을 가서 별을 많이 봤어.', at: [18, 52, 34, 44] },
-        { id: 'grape', type: 'zoom', label: '포도밭 사진', emoji: '🍇', title: '앨범 속 포도밭 사진', en: 'I visited my grandma. She has a grape farm.', enKo: '할머니 댁에 갔어. 할머니는 포도밭이 있어.', at: [74, 58, 22, 30] },
+        { id: 'grape', type: 'zoom', label: '포도밭 사진', emoji: '🍇', title: '앨범 속 포도밭 사진', en: 'This is my grandma. She has a grape farm.', enKo: '우리 할머니예요. 할머니는 포도밭이 있어요.', at: [74, 58, 22, 30] },
         { id: 'tea', type: 'zoom', label: '찻잔', emoji: '🍵', title: '따뜻한 찻잔', text: '아직 따뜻해요. Emma가 방금까지 차를 마시고 있었나 봐요.', at: [0, 62, 14, 22] },
         { id: 'turnL', type: 'exit', to: 'exit_view', label: '← 현관 쪽 보기', at: [0, 4, 12, 56], alwaysLabel: true },
         { id: 'turnR', type: 'exit', to: 'bookshelf', label: '책장 쪽 보기 →', at: [88, 4, 12, 50], alwaysLabel: true },
@@ -66,7 +66,7 @@ const explore = {
         { id: 'diary', type: 'photo', label: '빨간 일기장', img: I('diary'), backImg: I('pages'), title: 'Emma의 일기장', back: 'I visited Grandma Rose yesterday. She lost her voice, too!', backKo: '어제 Rose 할머니 댁에 갔어. 할머니도 목소리를 잃어버렸어!', at: [36, 22, 16, 22] },
         { id: 'books', type: 'zoom', label: '책장', emoji: '📚', title: '책장', text: '여행 책이 가득해요. "Summer in Echo Town"이라는 책이 눈에 띄어요.', en: 'Summer in Echo Town', at: [6, 0, 28, 70] },
         { id: 'desk', type: 'drawer', label: '책상 서랍', img: I('lens'), title: '책상 서랍', text: '서랍 속에 돋보기가 있어요. 탐정에게 꼭 필요한 물건이에요!', at: [44, 58, 30, 22], flag: 'lens' },
-        { id: 'window', type: 'zoom', label: '창밖', emoji: '🪟', title: '창밖 풍경', text: '창밖으로 등대가 보여요.', en: 'I can see the lighthouse.', at: [56, 0, 24, 40] },
+        { id: 'window', type: 'zoom', label: '창밖', emoji: '🪟', title: '창밖 풍경', text: '창밖으로 등대가 보여요. 에코 타운의 바다가 반짝여요.', at: [56, 0, 24, 40] },
         { id: 'turn', type: 'exit', to: 'lounge', label: '← 거실로', at: [84, 0, 16, 96], alwaysLabel: true },
       ],
     },
@@ -74,7 +74,7 @@ const explore = {
       id: 'exit_view', name: '거실 현관', img: [E('exit'), E('glass_door')], amb: 'indoor', next: ['arrival', 'lounge'],
       hots: [
         { id: 'out', type: 'exit', to: 'arrival', sound: 'door', label: '밖으로 나가기', at: [25, 3, 40, 90] },
-        { id: 'hat', type: 'zoom', label: '모자걸이', emoji: '👒', title: '모자걸이', en: 'This is my straw hat.', enKo: '이건 내 밀짚모자야.', at: [5, 8, 16, 40] },
+        { id: 'hat', type: 'zoom', label: '모자걸이', emoji: '👒', title: '모자걸이', text: 'Emma가 여름마다 쓰는 밀짚모자가 걸려 있어요.', at: [5, 8, 16, 40] },
         { id: 'sofa', type: 'exit', to: 'lounge', label: '거실 안쪽으로 →', at: [73, 20, 27, 80], alwaysLabel: true },
       ],
     },
