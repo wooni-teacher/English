@@ -3,8 +3,8 @@
 // 좌표는 그림 원본 기준 비율(%) [x, y, w, h] — 화면 크기가 달라도 그림과 같이 움직여요.
 // 그림 파일이 없으면 임시 장면으로 보이고, 클릭 영역에 이름표가 붙어요.
 
-import { get, set } from '../../shared/store.js?v=202612151443';
-import POS from '../data/positions.js?v=202612151443';
+import { get, set } from '../../shared/store.js?v=202612151447';
+import POS from '../data/positions.js?v=202612151447';
 
 let A = null;           // 엔진 API
 let X = null;           // 탐험 데이터 (D.explore)
@@ -341,15 +341,15 @@ function inspect(h, firstSeen) {
     else body = imgHtml;
     ov.innerHTML = `<div class="ins-box"><div class="ins-title">${esc(h.title || h.label)}</div>${body}
       ${h.text ? `<div class="ins-text">${esc(h.text)}</div>` : ''}
-      ${h.en ? `<div class="ins-en en">${esc(h.en)}</div>${h.enKo && A.level() === 1 ? `<div class="ins-text">${esc(h.enKo)}</div>` : ''}` : ''}
+      ${h.en ? `<div class="ins-en en">${esc(h.en)}</div>${h.en2 ? `<div class="ins-en en">${esc(h.en2)}</div>` : ''}${h.enKo && A.level() === 1 ? `<div class="ins-text">${esc(h.enKo)}</div>` : ''}` : ''}
       <div class="ins-btns">${isSign || h.en ? '<button class="btn listen" data-read>🔊 읽어 주기</button>' : ''}<button class="btn gold" data-close>닫기</button></div></div>`;
     ov.classList.remove('hidden'); ov.classList.add('pop');
     ov.querySelectorAll('[data-pic]').forEach(el => A.fillPic(el, el.dataset.pic, el.dataset.emoji));
     const flip = $('ins-flip'); if (flip) flip.onclick = () => { SND.paper(); flip.classList.toggle('flipped'); };
     const dr = $('ins-drawer'); if (dr && firstSeen) setTimeout(() => dr.classList.add('opened'), 250);
-    const rd = ov.querySelector('[data-read]'); if (rd) rd.onclick = async () => { const texts = isSign ? (h.lines || []).map(l => l.en) : [h.en]; for (const t of texts) await A.sayEnglish(t); };
+    const rd = ov.querySelector('[data-read]'); if (rd) rd.onclick = async () => { const texts = isSign ? (h.lines || []).map(l => l.en) : [h.en, h.en2].filter(Boolean); for (const t of texts) await A.sayEnglish(t); };
     ov.querySelector('[data-close]').onclick = () => { A.sfx.tap(); A.stopVoice(); ov.classList.add('hidden'); res(); };
-    if (h.en && firstSeen) setTimeout(() => A.sayEnglish(h.en), 400);
+    if (h.en && firstSeen) setTimeout(async () => { await A.sayEnglish(h.en); if (h.en2) await A.sayEnglish(h.en2); }, 400);
   });
 }
 

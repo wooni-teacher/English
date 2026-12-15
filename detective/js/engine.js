@@ -1,10 +1,10 @@
 // 영어 탐정 사무소 — 방탈출 공통 엔진 (1~3탄이 같은 화면을 써요)
-import { sfx, unlockAudio, isMuted, setMuted } from '../../shared/sfx.js?v=202612151443';
-import { play, stop as stopVoice } from '../../shared/voice.js?v=202612151443';
-import * as SPK from '../../shared/speak.js?v=202612151443';
-import { get, set, isTester } from '../../shared/store.js?v=202612151443';
-import { SCRIPT, EXPR } from '../data/script.js?v=202612151443';
-import { initExplore, showExplore, leaveExplore, exploreHint, refreshExplore } from './explore.js?v=202612151443';
+import { sfx, unlockAudio, isMuted, setMuted } from '../../shared/sfx.js?v=202612151447';
+import { play, stop as stopVoice } from '../../shared/voice.js?v=202612151447';
+import * as SPK from '../../shared/speak.js?v=202612151447';
+import { get, set, isTester } from '../../shared/store.js?v=202612151447';
+import { SCRIPT, EXPR } from '../data/script.js?v=202612151447';
+import { initExplore, showExplore, leaveExplore, exploreHint, refreshExplore } from './explore.js?v=202612151447';
 
 const $ = id => document.getElementById(id);
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -815,7 +815,7 @@ function bind() {
 }
 
 async function boot() {
-  const mod = await import(`../data/ep${EP}.js?v=202612151443`);
+  const mod = await import(`../data/ep${EP}.js?v=202612151447`);
   D = mod.default;
   document.title = `영어 탐정 사무소 ${EP}탄 · ${D.title}`;
   $('title-ep').textContent = `영어 탐정 사무소 · ${EP}탄`;
