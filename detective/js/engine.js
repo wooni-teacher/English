@@ -378,7 +378,7 @@ const MISSION = {
       const tw = tokens(B.target);
       $('sp-res').innerHTML = `<div class="sp-words">${tw.map((w, i) => `<span class="${B.ok[i] ? 'g' : 'r'}">${esc(w)}</span>`).join(' ')}</div>
         <div class="sp-score ${okk ? 'ok' : ''}">${pct}점 ${okk ? '· 통과! 🎉' : '· 50점이면 통과예요'}</div><div class="sp-heard">컴퓨터가 들은 말: “${esc(B.heard)}”</div>`;
-      if (okk) { noteLearned(B.target); say(['c3']).then(() => pass('목소리 조각이 반짝여요!')); }
+      if (okk) { noteLearned(B.target); mic.disabled = true; voiceLine(line('c3')).then(() => pass('목소리 조각이 반짝여요!')); }
       else { M.fails++; sfx.wrong(); if (M.fails >= 3) toast('🐢 천천히 버튼으로 한 번 더 들어 봐요'); if (M.fails >= 2) showTeacher(); }
     };
   },
