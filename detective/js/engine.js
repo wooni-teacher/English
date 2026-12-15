@@ -90,6 +90,7 @@ function personOf(who) {
 }
 function voiceLine(L, rate = 1) {
   const p = personOf(L.who);
+  if (p.lang !== 'en') return Promise.resolve();   // 한국어 대사는 자막만 (음성 없음)
   if (!L.file && !L.voice) return Promise.resolve();
   return play(audioOf(L), L.text, { lang: p.lang || 'ko', pitch: p.pitch || 1, rate: (p.rate || 1) * rate });
 }
@@ -109,7 +110,7 @@ function showLine(L) {
     $('dlg-sub').textContent = sub;
     $('dlg-sub').classList.toggle('hidden', !sub || lv !== 1);
     $('dlg-ko').classList.toggle('hidden', !sub || lv !== 2);
-    $('dlg-say').classList.toggle('hidden', !L.file && !L.voice);
+    $('dlg-say').classList.toggle('hidden', !en || (!L.file && !L.voice));
     $('dialog').classList.remove('hidden');
     $('dialog').classList.remove('pop'); void $('dialog').offsetWidth; $('dialog').classList.add('pop');
     dlgLine = L; dlgResolve = resolve;

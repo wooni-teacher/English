@@ -42,7 +42,7 @@ const explore = {
       arrive: [{ who: 'hiro', text: '초록 대문 집이에요! 문을 눌러 열어 봐요.' }],
       hots: [
         { id: 'knock', type: 'toggle', flag: 'emmaDoor', sound: 'door', show: '!flag:emmaDoor', label: '문 두드리기', at: [31, 9, 32, 79],
-          after: [{ who: 'emma', text: 'Come in, detectives!', ko: '들어와요, 탐정님들!' }] },
+          after: [{ who: 'emma', text: 'Come in, detectives!', sub: '들어와요, 탐정님들!', voice: true }] },
         { id: 'enter', type: 'exit', to: 'lounge', show: 'flag:emmaDoor', label: '거실로 들어가기', at: [32, 10, 30, 82] },
         { id: 'flowers', type: 'zoom', label: '흰 꽃 화분', img: I('flowers'), title: '흰 꽃 화분', text: '꽃이 활짝 피었어요. Emma가 매일 물을 주나 봐요.', at: [65, 36, 21, 52] },
         { id: 'lamp', type: 'zoom', label: '문패', emoji: '🏠', title: '문 옆 문패', en: "Emma's House", enKo: 'Emma의 집', at: [66, 4, 14, 26] },
