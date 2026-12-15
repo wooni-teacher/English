@@ -1,10 +1,10 @@
 // 영어 탐정 사무소 — 방탈출 공통 엔진 (1~3탄이 같은 화면을 써요)
-import { sfx, unlockAudio, isMuted, setMuted } from '../../shared/sfx.js?v=202612151447';
-import { play, stop as stopVoice } from '../../shared/voice.js?v=202612151447';
-import * as SPK from '../../shared/speak.js?v=202612151447';
-import { get, set, isTester } from '../../shared/store.js?v=202612151447';
-import { SCRIPT, EXPR } from '../data/script.js?v=202612151447';
-import { initExplore, showExplore, leaveExplore, exploreHint, refreshExplore } from './explore.js?v=202612151447';
+import { sfx, unlockAudio, isMuted, setMuted } from '../../shared/sfx.js?v=202612151457';
+import { play, stop as stopVoice } from '../../shared/voice.js?v=202612151457';
+import * as SPK from '../../shared/speak.js?v=202612151457';
+import { get, set, isTester } from '../../shared/store.js?v=202612151457';
+import { SCRIPT, EXPR } from '../data/script.js?v=202612151457';
+import { initExplore, showExplore, leaveExplore, exploreHint, refreshExplore } from './explore.js?v=202612151457';
 
 const $ = id => document.getElementById(id);
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -363,8 +363,8 @@ function sayLine(text) {
   const L = LINE_BY_TEXT[String(text).trim()];
   if (L) { const p = personOf(L.who); return play(audioOf(L), L.text, { lang: 'en', pitch: p.pitch || 1, rate: p.rate || 1 }); }
   if (EXPR[text]) return sayExpr(text);
-  // 탐험 중 표지판·사물 문장: audio/explore/<문장 이름>.mp3 가 있으면 그 녹음, 없으면 기계 음성
-  return play(`../audio/explore/${slugOf(text)}.mp3`, text, { lang: 'en' });
+  // 녹음이 없는 문장은 기계 음성으로 읽지 않아요 (목소리가 섞이지 않게)
+  return Promise.resolve(false);
 }
 function slugOf(t) { return String(t).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60); }
 function sayExpr(text, rate = 1) {
@@ -781,6 +781,8 @@ function exploreApi() {
     npcMuted: i => { const r = D.rooms[i]; const k = i < S.room ? r.steps.length : i === S.room ? S.step : 0; return !!r.mute && k < (r.unmuteAt ?? 1); },
     roomStepOf: i => (i < S.room ? D.rooms[i].steps.length : i === S.room ? S.step : 0),
     sayEnglish: t => sayLine(t),
+    hasVoice: t => !!(LINE_BY_TEXT[String(t).trim()] || EXPR[t]),
+    koOf: t => { const L = LINE_BY_TEXT[String(t).trim()]; return (L && L.sub) || (EXPR[t] && EXPR[t].ko) || ''; },
   };
 }
 
@@ -815,7 +817,7 @@ function bind() {
 }
 
 async function boot() {
-  const mod = await import(`../data/ep${EP}.js?v=202612151447`);
+  const mod = await import(`../data/ep${EP}.js?v=202612151457`);
   D = mod.default;
   document.title = `영어 탐정 사무소 ${EP}탄 · ${D.title}`;
   $('title-ep').textContent = `영어 탐정 사무소 · ${EP}탄`;

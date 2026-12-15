@@ -83,7 +83,7 @@ const explore = {
       id: 'stairs', name: '돌계단', img: E('stairs'), amb: 'town', outdoor: true, fx: ['petals'], shimmer: [[55, 30, 45, 18]], next: ['plaza'],
       hots: [
         { id: 'down', type: 'exit', to: 'plaza', label: '분수 광장', at: [25, 34, 55, 52] },
-        { id: 'pot', type: 'zoom', label: '빨간 꽃 화분', emoji: '🌺', title: '화분에 끼워진 쪽지', en: 'Grandma Rose lives on the grape farm.', enKo: 'Rose 할머니는 포도밭에 살아요.', at: [84, 50, 16, 34] },
+        { id: 'pot', type: 'zoom', label: '빨간 꽃 화분', emoji: '🌺', title: '화분에 끼워진 쪽지', en: 'This is my grandma. She has a grape farm.', enKo: 'Rose 할머니는 포도밭에 살아요.', at: [84, 50, 16, 34] },
         back('arrival', '마을 입구로', [0, 86, 26, 14]),
       ],
     },
@@ -123,7 +123,7 @@ const explore = {
       id: 'vineyard', name: '포도밭 길', img: E('vineyard_path'), amb: 'garden', outdoor: true, fx: ['leaves'], next: ['gate'],
       hots: [
         { id: 'go', type: 'exit', to: 'gate', label: '포도밭 대문', at: [26, 9, 44, 60] },
-        { id: 'grapes', type: 'zoom', label: '포도송이', emoji: '🍇', title: '탐스러운 포도', en: 'I picked grapes.', enKo: '나는 포도를 땄어.', at: [0, 40, 18, 40] },
+        { id: 'grapes', type: 'zoom', label: '포도송이', emoji: '🍇', title: '탐스러운 포도', en: 'I picked some grapes with my grandma.', enKo: '나는 포도를 땄어.', at: [0, 40, 18, 40] },
         back('junction', '삼거리로'),
       ],
     },
@@ -159,7 +159,7 @@ const explore = {
       id: 'coast', name: '해안 산책로', img: E('coast'), amb: 'sea', outdoor: true, fx: ['petals'], shimmer: [[62, 30, 38, 30]], next: ['camp'],
       hots: [
         { id: 'go', type: 'exit', to: 'camp', label: '캠핑장 가는 길', at: [40, 30, 32, 54] },
-        { id: 'sunset', type: 'zoom', label: '노을 지는 바다', emoji: '🌅', title: '노을', en: 'I saw the sunset.', enKo: '나는 노을을 봤어.', at: [74, 10, 26, 30] },
+        { id: 'sunset', type: 'zoom', label: '노을 지는 바다', emoji: '🌅', title: '노을', en: 'I swam in the sea.', enKo: '나는 노을을 봤어.', at: [74, 10, 26, 30] },
         back('pier', '선착장으로'),
       ],
     },
@@ -168,7 +168,7 @@ const explore = {
       hots: [
         { id: 'enter', type: 'exit', to: 'camp_in', label: '캠핑장 안으로', at: [24, 18, 50, 66],
           lock: { open: 'room>=2', sign: 'Campers only', ko: '관리인이 잠시 자리를 비웠어요', style: 'note', msg: '"잠시 외출 중" 안내판이 걸려 있어요. 포도밭 사건부터 해결해요!' } },
-        { id: 'lantern', type: 'zoom', label: '랜턴', emoji: '🏮', title: '아치의 랜턴', en: 'I saw many stars at night.', enKo: '밤에 별을 많이 봤어.', at: [52, 10, 10, 22] },
+        { id: 'lantern', type: 'zoom', label: '랜턴', emoji: '🏮', title: '아치의 랜턴', en: 'I went camping and saw many stars.', enKo: '밤에 별을 많이 봤어.', at: [52, 10, 10, 22] },
         back('coast', '해안 산책로로'),
       ],
     },
@@ -188,9 +188,9 @@ const explore = {
       arrive: [{ who: 'hiro', text: 'Rose 할머니가 계세요! 눌러서 말을 걸어 봐요.' }],
       hots: [
         { id: 'rose', type: 'npc', room: 1, pic: 'char/rose', label: 'Rose 할머니', at: [50, 22, 15, 64] },
-        { id: 'basket', type: 'zoom', label: '포도 바구니', emoji: '🧺', title: '포도가 가득한 바구니', en: 'I picked grapes.', enKo: '나는 포도를 땄어.', at: [6, 36, 22, 30] },
+        { id: 'basket', type: 'zoom', label: '포도 바구니', emoji: '🧺', title: '포도가 가득한 바구니', en: 'I picked some grapes with my grandma.', enKo: '나는 포도를 땄어.', at: [6, 36, 22, 30] },
         { id: 'house', type: 'zoom', label: '할머니 집', emoji: '🏡', title: '언덕 위 할머니 집', en: "This is Grandma Rose's house.", enKo: '여기는 Rose 할머니의 집이에요.', at: [26, 14, 16, 14] },
-        { id: 'bench', type: 'zoom', label: '나무 벤치', emoji: '🪑', title: '나무 벤치', text: '벤치 위에 축제 프로그램 종이가 떨어져 있어요.', en: 'Echo Music Festival · Last Saturday', at: [80, 36, 18, 28] },
+        { id: 'bench', type: 'zoom', label: '나무 벤치', emoji: '🪑', title: '나무 벤치', text: '벤치 위에 축제 프로그램 종이가 떨어져 있어요.', en: 'I went to a music festival.', at: [80, 36, 18, 28] },
         back('gate', '대문 밖으로', [34, 88, 30, 12]),
       ],
     },
@@ -199,7 +199,7 @@ const explore = {
       arrive: [{ who: 'hiro', text: '모닥불 옆에 Tom이 있어요! 말을 걸어 봐요.' }],
       hots: [
         { id: 'tom', type: 'npc', room: 2, pic: 'char/tom', label: 'Tom', at: [52, 24, 14, 64] },
-        { id: 'tent', type: 'zoom', label: '텐트', emoji: '⛺', title: '텐트 안', en: 'I slept in a tent.', enKo: '나는 텐트에서 잤어.', at: [8, 14, 28, 42] },
+        { id: 'tent', type: 'zoom', label: '텐트', emoji: '⛺', title: '텐트 안', en: 'I went camping with my dad.', enKo: '나는 텐트에서 잤어.', at: [8, 14, 28, 42] },
         { id: 'fire', type: 'zoom', label: '모닥불', emoji: '🔥', title: '모닥불', en: 'We sang songs by the campfire.', enKo: '우리는 모닥불 옆에서 노래를 불렀어.', at: [27, 52, 21, 20] },
         { id: 'boat', type: 'zoom', label: '작은 보트', img: 'item/boat', title: '바닷가의 작은 보트', en: 'I rode in a boat.', enKo: '나는 보트를 탔어.', at: [74, 42, 13, 12] },
         { id: 'stars', type: 'zoom', label: '밤하늘', emoji: '✨', title: '별이 가득한 밤하늘', en: 'I saw many stars.', enKo: '나는 별을 많이 봤어.', at: [46, 0, 40, 26] },
@@ -211,7 +211,7 @@ const explore = {
       arrive: [{ who: 'hiro', text: 'Ben 경찰관이에요. 목격자를 찾고 있대요!' }],
       hots: [
         { id: 'ben', type: 'npc', room: 3, pic: 'char/ben', label: 'Ben 경찰관', at: [60, 24, 15, 66] },
-        { id: 'board', type: 'zoom', label: '게시판', emoji: '📌', title: '사진 게시판', text: '몽타주를 붙일 빈자리가 가운데에 있어요.', en: 'Have you seen this man?', enKo: '이 남자를 본 적 있나요?', at: [13, 2, 35, 42] },
+        { id: 'board', type: 'zoom', label: '게시판', emoji: '📌', title: '사진 게시판', text: '몽타주를 붙일 빈자리가 가운데에 있어요.', en: 'What does he look like?', enKo: '이 남자를 본 적 있나요?', at: [13, 2, 35, 42] },
         { id: 'hat', type: 'zoom', label: '경찰 모자', emoji: '👮', title: '책상 위 경찰 모자', en: 'This is my police hat.', enKo: '이건 내 경찰 모자야.', at: [13, 46, 13, 14] },
         { id: 'drawer', type: 'drawer', label: '책상 서랍', img: I('lens'), title: '책상 서랍', text: '서랍 속에 돋보기와 수첩이 있어요. 몽타주를 그릴 준비 완료!', at: [40, 64, 9, 28] },
         { id: 'window', type: 'zoom', label: '창밖 골목', emoji: '🪟', title: '창밖 골목', text: '창밖으로 꽃골목이 보여요.', at: [74, 2, 24, 44] },
@@ -224,8 +224,8 @@ const explore = {
       hots: [
         { id: 'emma', type: 'npc', room: 4, pic: 'char/emma', label: 'Emma', at: [52, 24, 13, 60] },
         { id: 'mic', type: 'zoom', label: '마이크', emoji: '🎤', title: '무대 마이크', text: '마이크가 조용해요. 축제 날 무슨 일이 있었을까요?', at: [30, 26, 7, 38] },
-        { id: 'guitar', type: 'zoom', label: '기타', emoji: '🎸', title: '무대 위 기타', en: 'I played the guitar.', enKo: '나는 기타를 쳤어.', at: [10, 32, 7, 26] },
-        { id: 'drum', type: 'zoom', label: '드럼', emoji: '🥁', title: '드럼', en: 'I played the drums.', enKo: '나는 드럼을 쳤어.', at: [17, 36, 12, 22] },
+        { id: 'guitar', type: 'zoom', label: '기타', emoji: '🎸', title: '무대 위 기타', en: 'I went to a music festival.', enKo: '나는 기타를 쳤어.', at: [10, 32, 7, 26] },
+        { id: 'drum', type: 'zoom', label: '드럼', emoji: '🥁', title: '드럼', en: 'It was fun.', enKo: '나는 드럼을 쳤어.', at: [17, 36, 12, 22] },
         back('festival', '축제장으로', [34, 88, 30, 12]),
       ],
     },
@@ -278,7 +278,7 @@ const explore = {
       id: 'office', name: '탐정 사무소', img: E('office'), amb: 'town', outdoor: true, next: ['alley'],
       hots: [
         { id: 'door', type: 'zoom', label: '사무소 문', img: I('lens'), title: '우리 탐정 사무소', text: '사건을 해결하고 돌아올 우리 사무소예요. 지금은 수사 중!', en: 'Detective Office', at: [34, 3, 31, 92] },
-        { id: 'mail', type: 'zoom', label: '우편함', img: I('letter'), title: '우편함 속 편지', en: 'Dear Detectives, please find our voices.', enKo: '탐정님들께, 우리 목소리를 찾아 주세요.', at: [65, 40, 10, 23] },
+        { id: 'mail', type: 'zoom', label: '우편함', img: I('letter'), title: '우편함 속 편지', en: 'Help! People in Echo Town can\'t talk.', enKo: '탐정님들께, 우리 목소리를 찾아 주세요.', at: [65, 40, 10, 23] },
         back('alley', '꽃골목으로', [0, 88, 30, 12]),
       ],
     },

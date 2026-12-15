@@ -77,7 +77,7 @@ const explore = {
       hots: [
         { id: 'window', type: 'sign', label: '진열창 가격표', title: '장난감 가게 진열창', at: [8, 32, 30, 30],
           lines: [{ en: 'Ball — 3,000 won', ko: '공 — 3,000원' }, { en: 'Doll — 9,000 won', ko: '인형 — 9,000원' }, { en: 'Toy boat — 12,000 won', ko: '장난감 배 — 12,000원' }] },
-        { id: 'door', type: 'zoom', label: '빨간 문', emoji: '🚪', title: '문에 붙은 쪽지', en: 'The toy store is next to the bakery.', enKo: '장난감 가게는 빵집 옆에 있어요.', at: [43, 30, 10, 48] },
+        { id: 'door', type: 'zoom', label: '빨간 문', emoji: '🚪', title: '문에 붙은 쪽지', en: 'The toy store? It is next to the market.', enKo: '장난감 가게는 빵집 옆에 있어요.', at: [43, 30, 10, 48] },
         { id: 'ball', type: 'zoom', label: '비치볼', img: I('ball'), title: '진열창 속 공', en: 'How much is this ball?', en2: 'It\'s three thousand won.', enKo: '이 공은 얼마예요? 3,000원이에요.', at: [6, 46, 10, 16] },
         back('corner_a', '갈림길로'),
       ],
@@ -86,7 +86,7 @@ const explore = {
       id: 'park', name: '공원', img: E('park'), amb: 'garden', outdoor: true, fx: ['leaves'], next: ['corner_a'],
       hots: [
         { id: 'sign', type: 'zoom', label: 'PARK 표지판', emoji: '🌳', title: '공원 표지판', en: 'Echo Park — Open every day', enKo: '에코 공원 — 매일 열어요', at: [8, 30, 14, 22] },
-        { id: 'bench', type: 'zoom', label: '벤치', emoji: '🪑', title: '벤치 위 쪽지', text: '누군가 급히 쓴 쪽지가 있어요.', en: 'Go straight and turn right at the shoe store.', enKo: '곧장 가다가 신발 가게에서 오른쪽으로 돌아요.', at: [36, 46, 14, 16] },
+        { id: 'bench', type: 'zoom', label: '벤치', emoji: '🪑', title: '벤치 위 쪽지', text: '누군가 급히 쓴 쪽지가 있어요.', en: 'Go straight and turn right.', enKo: '곧장 가다가 신발 가게에서 오른쪽으로 돌아요.', at: [36, 46, 14, 16] },
         { id: 'path', type: 'zoom', label: '공원 산책길', emoji: '🌸', title: '공원 산책길', text: '바다가 보이는 산책길이에요. 쉿 박사는 여기 없어요.', at: [46, 44, 34, 30] },
         back('corner_a', '갈림길로'),
       ],
@@ -105,7 +105,7 @@ const explore = {
       hots: [
         { id: 'window', type: 'sign', label: '진열창 가격표', title: '신발 가게 진열창', at: [24, 21, 30, 46],
           lines: [{ en: 'Sneakers — 25,000 won', ko: '운동화 — 25,000원' }, { en: 'Boots — 40,000 won', ko: '부츠 — 40,000원' }] },
-        { id: 'door', type: 'zoom', label: '가게 문', emoji: '👟', title: '신발 가게 문', en: 'The gray house is next to the shoe store.', enKo: '회색 집은 신발 가게 옆에 있어요.', at: [54, 26, 14, 52] },
+        { id: 'door', type: 'zoom', label: '가게 문', emoji: '👟', title: '신발 가게 문', en: 'It\'s next to the shoe store.', enKo: '회색 집은 신발 가게 옆에 있어요.', at: [54, 26, 14, 52] },
         { id: 'gray', type: 'exit', label: '옆집 골목', at: [86, 20, 14, 60],
           lock: { open: 'flag:never', sign: 'Quiet, please.', ko: '조용히 해 주세요', style: 'note', msg: '옆 골목에 "Quiet, please." 쪽지가 붙어 있어요. 쉿 박사의 집이 가까운가 봐요! 단서를 더 모아요.' } },
         back('corner_b', '계단 아래로'),
@@ -146,10 +146,10 @@ const explore = {
       arrive: [{ who: 'hiro', text: '가격표를 잘 읽어 봐요. 쉿 박사가 여기서 변장 물건을 샀대요!' }],
       hots: [
         { id: 'lopez', type: 'npc', room: 2, pic: 'char/lopez', label: 'Ms. Lopez', at: [30, 18, 17, 30] },
-        { id: 'tshirt', type: 'zoom', label: '티셔츠', img: I('tshirt'), title: '빨간 티셔츠', en: 'How much is this T-shirt?', en2: 'It\'s ten thousand won.', enKo: '이 티셔츠는 얼마예요? 10,000원이에요.', at: [1, 7, 17, 32] },
-        { id: 'cap', type: 'zoom', label: '모자', img: I('cap'), title: '파란 모자', en: 'How much is this cap?', en2: 'It\'s five thousand won.', enKo: '이 모자는 얼마예요? 5,000원이에요.', at: [18, 18, 10, 18] },
+        { id: 'tshirt', type: 'zoom', label: '티셔츠', img: I('tshirt'), title: '빨간 티셔츠', en: 'Can I help you?', en2: 'Yes, please.', enKo: '이 티셔츠는 얼마예요? 10,000원이에요.', at: [1, 7, 17, 32] },
+        { id: 'cap', type: 'zoom', label: '모자', img: I('cap'), title: '파란 모자', en: 'How much is this cap?', enKo: '이 모자는 얼마예요? 5,000원이에요.', at: [18, 18, 10, 18] },
         { id: 'socks', type: 'zoom', label: '양말', img: I('socks'), title: '줄무늬 양말', en: 'How much are these socks?', en2: 'They\'re two thousand won.', enKo: '이 양말은 얼마예요? 2,000원이에요.', at: [16, 42, 14, 18] },
-        { id: 'shoes', type: 'zoom', label: '운동화', emoji: '👟', title: '흰 운동화', en: 'How much are these sneakers?', en2: 'They\'re twenty thousand won.', enKo: '이 운동화는 얼마예요? 20,000원이에요.', at: [10, 60, 18, 20] },
+        { id: 'shoes', type: 'zoom', label: '운동화', emoji: '👟', title: '흰 운동화', en: 'Oh, they\'re expensive.', en2: 'Great! I\'ll take them.', enKo: '이 운동화는 얼마예요? 20,000원이에요.', at: [10, 60, 18, 20] },
         { id: 'mirror', type: 'zoom', label: '거울', emoji: '🪞', title: '큰 거울', text: '거울 앞에 초록 티셔츠 단추 하나가 떨어져 있어요.', at: [84, 14, 13, 62] },
         back('boutique', '밖으로'),
       ],
@@ -170,7 +170,7 @@ const explore = {
         { id: 'lee', type: 'npc', room: 3, pic: 'char/lee', label: 'Mr. Lee', at: [47, 16, 18, 29] },
         { id: 'shelf', type: 'sign', label: '선반 가격표', title: '잡화점 선반', at: [0, 18, 30, 56],
           lines: [{ en: 'Oranges — 2,000 won', ko: '오렌지 — 2,000원' }, { en: 'Bread — 3,000 won', ko: '빵 — 3,000원' }, { en: 'Milk — 1,000 won', ko: '우유 — 1,000원' }] },
-        { id: 'basket', type: 'zoom', label: '장바구니', img: I('shopping_bag'), title: '계산대 옆 쇼핑백', en: 'Here you are. Thank you!', enKo: '여기 있어요. 고마워요!', at: [0, 74, 16, 26] },
+        { id: 'basket', type: 'zoom', label: '장바구니', img: I('shopping_bag'), title: '계산대 옆 쇼핑백', en: 'Great! I\'ll take them.', enKo: '여기 있어요. 고마워요!', at: [0, 74, 16, 26] },
         { id: 'counter', type: 'zoom', label: '계산대', img: I('receipt'), title: '계산대 위 영수증', text: '누군가 두고 간 영수증이에요. 합계 숫자가 지워져 있어요. Mr. Lee에게 물어봐요!', en: 'RECEIPT — Echo Market', at: [40, 39, 16, 22] },
         back('store', '밖으로', [64, 88, 30, 12]),
       ],
@@ -198,7 +198,7 @@ const explore = {
       id: 'wh_in', name: '배달 창고 안', img: E('warehouse_inside'), amb: 'sea', fx: ['dust'], look: 50, next: ['warehouse'],
       hots: [
         { id: 'jake2', type: 'npc', room: 4, pic: 'char/jake', label: 'Jake', at: [40, 30, 16, 64] },
-        { id: 'radio', type: 'zoom', label: '무전기', img: I('radio'), title: '상자 위 무전기', en: 'Turn left at the shoe store.', enKo: '신발 가게에서 왼쪽으로 돌아요.', at: [15, 42, 24, 30] },
+        { id: 'radio', type: 'zoom', label: '무전기', img: I('radio'), title: '상자 위 무전기', en: 'Then go straight and turn left.', enKo: '신발 가게에서 왼쪽으로 돌아요.', at: [15, 42, 24, 30] },
         { id: 'map', type: 'zoom', label: '지도 조각', img: I('map_piece'), title: '벽에 꽂힌 지도 조각', text: '회색 지붕 집에 동그라미가 그려져 있어요!', at: [0, 10, 14, 30] },
         back('warehouse', '밖으로', [64, 88, 30, 12]),
       ],
