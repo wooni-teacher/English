@@ -2,80 +2,90 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Lesson 11 집 안에 있는 것 말하기 · 5학년 영어 허브</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
-<link rel="stylesheet" href="../../assets/style.css">
 <style>
-  h1{font-size:40px;margin:26px 0 4px}
-  .lead{color:var(--muted);margin:0 0 24px;font-size:17px}
-  h2.sec{font-size:26px;margin:30px 0 12px}
-  .acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
-  .act{padding:26px;display:flex;flex-direction:column;gap:10px;min-height:220px}
-  .act .step{font-weight:800;font-size:14px;color:var(--coral)}
-  .act h2{margin:0;font-size:30px}
-  .act p{margin:0;color:var(--muted);flex:1;line-height:1.5}
-  .act .ic{font-size:44px}
-  .act.soon{opacity:.5}
-  .exs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
-  .ex{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:14px 16px;border-radius:14px;background:var(--card);border:2px solid var(--line)}
-  .ex .en{font-weight:800;font-size:18px;color:var(--ink)}
-  .ex .ko{color:var(--muted);font-size:14px}
-  .ex.playing{border-color:var(--sky)}
+  /* 선생님 속지 그림(1672×941)을 무대로 쓰고, 누르는 곳만 같은 비율 좌표(%)로 얹어요 */
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #8a5a35; font-family: Pretendard, "Malgun Gothic", sans-serif; color: #2f2a22; }
+  body::before { content: ''; position: fixed; inset: -40px; background: url(../../img/ui/lesson_11_blur.webp) center / cover; filter: blur(18px) brightness(.85); }
+  .stage { position: absolute; left: 50%; top: 50%; width: min(100vw, 177.69vh); aspect-ratio: 1672 / 941; transform: translate(-50%, -50%); container-type: inline-size; background: url(../../img/ui/lesson_11.webp) center / 100% 100% no-repeat; box-shadow: 0 0 50px #0004; }
+  .at { position: absolute; display: block; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; text-decoration: none; border-radius: 1.2cqw; transition: box-shadow .2s, background .2s; }
+  .at:focus-visible { outline: .25cqw solid #b3123f; outline-offset: .2cqw; }
+  .at:hover { box-shadow: 0 0 0 .18cqw rgba(179,18,63,.35), 0 0 1.6cqw rgba(255,210,140,.7); }
+  .go { border-radius: 4cqw; }
+  .ex.playing { box-shadow: 0 0 0 .25cqw #3aa0d8, 0 0 1.8cqw rgba(58,160,216,.6); background: rgba(58,160,216,.08); }
+
+  /* 전체 보기 */
+  dialog { width: min(720px, 94vw); max-height: 88vh; color: #30241c; padding: 24px 26px 20px; border: 1px solid #b9975d; border-radius: 14px; background: linear-gradient(95deg, #edddbd, #fff6de 7%, #fff9ea 84%, #f4e7ca); box-shadow: inset 0 0 0 6px #fff9eb, inset 0 0 0 7px #cdb28a, 0 20px 80px #100c0860; }
+  dialog::backdrop { background: #2a1a0ccc; backdrop-filter: blur(3px); }
+  dialog small.k { font-weight: 800; letter-spacing: 2px; color: #775230; font-size: 13px; }
+  dialog h2 { margin: 2px 0 12px; font-size: 24px; }
+  dialog .x { position: absolute; right: 14px; top: 10px; width: 46px; height: 46px; border: 0; background: none; font: 34px/1 Georgia, serif; cursor: pointer; color: #30241c; }
+  .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 8px; max-height: calc(88vh - 120px); overflow: auto; padding: 2px; }
+  .row { display: flex; align-items: center; gap: 12px; text-align: left; padding: 10px 14px; min-height: 56px; border-radius: 10px; border: 2px solid #e2ccaa; background: #fffcf4; cursor: pointer; font: inherit; color: inherit; }
+  .row b { display: block; font-size: 17px; color: #1d3b2c; }
+  .row small { color: #6b5a40; font-size: 14px; }
+  .row:hover, .row.playing { border-color: #17635f; background: #e6f2e9; }
+  .spk { flex: none; width: 34px; height: 34px; border-radius: 50%; background: #164746 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff7df' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5h3.5L12 6v12l-4.5-3.5H4z'/%3E%3Cpath d='M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11'/%3E%3C/svg%3E") center / 20px no-repeat; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
-  <div class="topbar">
-    <a class="back" href="../../index.html">← 영어 허브</a>
-    <span class="sp"></span>
-    <span class="title display">2학기 Lesson 11 · 집 안에 있는 것 말하기</span>
+<main class="stage" aria-label="Lesson 11 집 안에 있는 것 말하기">
+  <h1 class="sr">2학기 Lesson 11 · 집 안에 있는 것 말하기</h1>
+  <a class="at back" style="left:2.15%;top:0.85%;width:12.20%;height:5.74%" href="../../index.html" aria-label="영어 허브로 돌아가기"></a>
+  <a class="at go" style="left:54.49%;top:40.70%;width:37.92%;height:9.99%" href="../../detective/game.html?ep=3" aria-label="영어 탐정 사무소 3탄 시작하기"></a>
+  <button class="at all" style="left:85.17%;top:66.52%;width:10.17%;height:5.31%" id="all" aria-label="핵심 표현 전체 보기"></button>
+  <button class="at ex" style="left:4.72%;top:74.18%;width:30.08%;height:9.99%" data-file="expr_ep3_05" data-en="What&#x27;s in the kitchen?" aria-label="What&#x27;s in the kitchen? 듣기"></button>
+  <button class="at ex" style="left:35.59%;top:74.18%;width:28.77%;height:9.99%" data-file="expr_ep3_06" data-en="There is a pot in the kitchen." aria-label="There is a pot in the kitchen. 듣기"></button>
+  <button class="at ex" style="left:65.13%;top:74.18%;width:30.44%;height:9.99%" data-file="expr_ep3_07" data-en="There are two spoons in the kitchen." aria-label="There are two spoons in the kitchen. 듣기"></button>
+  <button class="at ex" style="left:4.72%;top:85.33%;width:30.08%;height:9.99%" data-file="expr_ep3_08" data-en="What&#x27;s in the living room?" aria-label="What&#x27;s in the living room? 듣기"></button>
+  <button class="at ex" style="left:35.59%;top:85.33%;width:28.77%;height:9.99%" data-file="expr_ep3_09" data-en="There is a vase in the living room." aria-label="There is a vase in the living room. 듣기"></button>
+  <button class="at ex" style="left:65.13%;top:85.33%;width:30.44%;height:9.99%" data-file="expr_ep3_10" data-en="There is a clock." aria-label="There is a clock. 듣기"></button>
+</main>
+
+<dialog id="allbox" aria-labelledby="all-t">
+  <button class="x" aria-label="닫기">×</button>
+  <small class="k">Lesson 11 · 핵심 표현</small>
+  <h2 id="all-t">전체 듣기</h2>
+  <div class="list">
+      <button class="row" data-file="expr_ep3_01" data-en="What&#x27;s in the garden?"><span class="spk" aria-hidden="true"></span><span><b>What&#x27;s in the garden?</b><small>정원에는 무엇이 있니?</small></span></button>
+      <button class="row" data-file="expr_ep3_02" data-en="There are many flowers in the garden."><span class="spk" aria-hidden="true"></span><span><b>There are many flowers in the garden.</b><small>정원에 꽃이 많이 있어.</small></span></button>
+      <button class="row" data-file="expr_ep3_03" data-en="There is a cat in the garden."><span class="spk" aria-hidden="true"></span><span><b>There is a cat in the garden.</b><small>정원에 고양이가 한 마리 있어.</small></span></button>
+      <button class="row" data-file="expr_ep3_04" data-en="Can you see me?"><span class="spk" aria-hidden="true"></span><span><b>Can you see me?</b><small>내가 보이니?</small></span></button>
+      <button class="row" data-file="expr_ep3_05" data-en="What&#x27;s in the kitchen?"><span class="spk" aria-hidden="true"></span><span><b>What&#x27;s in the kitchen?</b><small>부엌에는 무엇이 있니?</small></span></button>
+      <button class="row" data-file="expr_ep3_06" data-en="There is a pot in the kitchen."><span class="spk" aria-hidden="true"></span><span><b>There is a pot in the kitchen.</b><small>부엌에 냄비가 하나 있어.</small></span></button>
+      <button class="row" data-file="expr_ep3_07" data-en="There are two spoons in the kitchen."><span class="spk" aria-hidden="true"></span><span><b>There are two spoons in the kitchen.</b><small>부엌에 숟가락이 두 개 있어.</small></span></button>
+      <button class="row" data-file="expr_ep3_08" data-en="What&#x27;s in the living room?"><span class="spk" aria-hidden="true"></span><span><b>What&#x27;s in the living room?</b><small>거실에는 무엇이 있니?</small></span></button>
+      <button class="row" data-file="expr_ep3_09" data-en="There is a vase in the living room."><span class="spk" aria-hidden="true"></span><span><b>There is a vase in the living room.</b><small>거실에 꽃병이 하나 있어.</small></span></button>
+      <button class="row" data-file="expr_ep3_10" data-en="There is a clock."><span class="spk" aria-hidden="true"></span><span><b>There is a clock.</b><small>시계가 하나 있어.</small></span></button>
+      <button class="row" data-file="expr_ep3_11" data-en="There is a sofa."><span class="spk" aria-hidden="true"></span><span><b>There is a sofa.</b><small>소파가 하나 있어.</small></span></button>
+      <button class="row" data-file="expr_ep3_12" data-en="What&#x27;s in the bedroom?"><span class="spk" aria-hidden="true"></span><span><b>What&#x27;s in the bedroom?</b><small>침실에는 무엇이 있니?</small></span></button>
+      <button class="row" data-file="expr_ep3_13" data-en="There is a bed."><span class="spk" aria-hidden="true"></span><span><b>There is a bed.</b><small>침대가 하나 있어.</small></span></button>
+      <button class="row" data-file="expr_ep3_14" data-en="There are many books in the bedroom."><span class="spk" aria-hidden="true"></span><span><b>There are many books in the bedroom.</b><small>침실에 책이 많이 있어.</small></span></button>
+      <button class="row" data-file="expr_ep3_15" data-en="What&#x27;s in the bathroom?"><span class="spk" aria-hidden="true"></span><span><b>What&#x27;s in the bathroom?</b><small>욕실에는 무엇이 있니?</small></span></button>
+      <button class="row" data-file="expr_ep3_16" data-en="There is a hairdryer."><span class="spk" aria-hidden="true"></span><span><b>There is a hairdryer.</b><small>헤어드라이어가 하나 있어.</small></span></button>
+      <button class="row" data-file="expr_ep3_17" data-en="There are toothbrushes in the bathroom."><span class="spk" aria-hidden="true"></span><span><b>There are toothbrushes in the bathroom.</b><small>욕실에 칫솔이 여러 개 있어.</small></span></button>
   </div>
-  <div class="wrap">
-    <h1 class="display">집 안에 있는 것 말하기 🏠</h1>
-    <p class="lead">방에 무엇이 있는지 묻고 There is / There are로 답해요.</p>
-    <div class="acts">
-      <a class="card act" href="../../detective/game.html?ep=3">
-        <span class="ic">🕵️</span>
-        <span class="step">활동 · 혼자 · Lesson 11·12</span>
-        <h2 class="display">영어 탐정 사무소 3탄</h2>
-        <p>「조용한 집의 비밀」 사라진 목소리를 찾아 방을 탈출해요. 영어로 말하고 써서 자물쇠를 열어요.</p>
-      </a>
-      <div class="card act soon">
-        <span class="ic">➕</span>
-        <span class="step">준비 중</span>
-        <h2 class="display">다음 활동</h2>
-        <p>이 Lesson의 새 활동이 생기면 여기에 추가돼요.</p>
-      </div>
-    </div>
-    <h2 class="sec display">핵심 표현 듣기</h2>
-    <div class="exs">
-      <button class="ex" data-file="expr_ep3_01" data-en="What&#x27;s in the garden?"><span class="en">🔊 What&#x27;s in the garden?</span><span class="ko">정원에는 무엇이 있니?</span></button>
-      <button class="ex" data-file="expr_ep3_02" data-en="There are many flowers in the garden."><span class="en">🔊 There are many flowers in the garden.</span><span class="ko">정원에 꽃이 많이 있어.</span></button>
-      <button class="ex" data-file="expr_ep3_03" data-en="There is a cat in the garden."><span class="en">🔊 There is a cat in the garden.</span><span class="ko">정원에 고양이가 한 마리 있어.</span></button>
-      <button class="ex" data-file="expr_ep3_04" data-en="Can you see me?"><span class="en">🔊 Can you see me?</span><span class="ko">내가 보이니?</span></button>
-      <button class="ex" data-file="expr_ep3_05" data-en="What&#x27;s in the kitchen?"><span class="en">🔊 What&#x27;s in the kitchen?</span><span class="ko">부엌에는 무엇이 있니?</span></button>
-      <button class="ex" data-file="expr_ep3_06" data-en="There is a pot in the kitchen."><span class="en">🔊 There is a pot in the kitchen.</span><span class="ko">부엌에 냄비가 하나 있어.</span></button>
-      <button class="ex" data-file="expr_ep3_07" data-en="There are two spoons in the kitchen."><span class="en">🔊 There are two spoons in the kitchen.</span><span class="ko">부엌에 숟가락이 두 개 있어.</span></button>
-      <button class="ex" data-file="expr_ep3_08" data-en="What&#x27;s in the living room?"><span class="en">🔊 What&#x27;s in the living room?</span><span class="ko">거실에는 무엇이 있니?</span></button>
-      <button class="ex" data-file="expr_ep3_09" data-en="There is a vase in the living room."><span class="en">🔊 There is a vase in the living room.</span><span class="ko">거실에 꽃병이 하나 있어.</span></button>
-      <button class="ex" data-file="expr_ep3_10" data-en="There is a clock."><span class="en">🔊 There is a clock.</span><span class="ko">시계가 하나 있어.</span></button>
-      <button class="ex" data-file="expr_ep3_11" data-en="There is a sofa."><span class="en">🔊 There is a sofa.</span><span class="ko">소파가 하나 있어.</span></button>
-      <button class="ex" data-file="expr_ep3_12" data-en="What&#x27;s in the bedroom?"><span class="en">🔊 What&#x27;s in the bedroom?</span><span class="ko">침실에는 무엇이 있니?</span></button>
-      <button class="ex" data-file="expr_ep3_13" data-en="There is a bed."><span class="en">🔊 There is a bed.</span><span class="ko">침대가 하나 있어.</span></button>
-      <button class="ex" data-file="expr_ep3_14" data-en="There are many books in the bedroom."><span class="en">🔊 There are many books in the bedroom.</span><span class="ko">침실에 책이 많이 있어.</span></button>
-      <button class="ex" data-file="expr_ep3_15" data-en="What&#x27;s in the bathroom?"><span class="en">🔊 What&#x27;s in the bathroom?</span><span class="ko">욕실에는 무엇이 있니?</span></button>
-      <button class="ex" data-file="expr_ep3_16" data-en="There is a hairdryer."><span class="en">🔊 There is a hairdryer.</span><span class="ko">헤어드라이어가 하나 있어.</span></button>
-      <button class="ex" data-file="expr_ep3_17" data-en="There are toothbrushes in the bathroom."><span class="en">🔊 There are toothbrushes in the bathroom.</span><span class="ko">욕실에 칫솔이 여러 개 있어.</span></button>
-    </div>
-  </div>
+</dialog>
+
 <script type="module">
-import { play } from '../../shared/voice.js';
-document.querySelectorAll('.ex').forEach(b => b.onclick = async () => {
-  document.querySelectorAll('.ex').forEach(x => x.classList.remove('playing')); b.classList.add('playing');
-  await play(`../../audio/expr/${b.dataset.file}.mp3`, b.dataset.en, { lang: 'en' });
-  b.classList.remove('playing');
-});
+import { play, stop } from '../../shared/voice.js';
+let cur = null;
+async function say(b) {
+  stop(); if (cur) cur.classList.remove('playing');
+  cur = b; b.classList.add('playing');
+  await play(b.dataset.file ? `../../audio/expr/${b.dataset.file}.mp3` : null, b.dataset.en, { lang: 'en' });
+  if (cur === b) { b.classList.remove('playing'); cur = null; }
+}
+document.querySelectorAll('[data-en]').forEach(b => b.onclick = () => say(b));
+const dlg = document.getElementById('allbox');
+document.getElementById('all').onclick = () => dlg.showModal();
+dlg.querySelector('.x').onclick = () => dlg.close();
+dlg.addEventListener('close', () => stop());
 </script>
 </body>
 </html>
