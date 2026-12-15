@@ -1,85 +1,12 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Lesson 8 생김새 말하기 · 5학년 영어 허브</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<style>
-  /* 선생님 속지 그림(1672×941)을 무대로 쓰고, 누르는 곳만 같은 비율 좌표(%)로 얹어요 */
-  * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #8a5a35; font-family: Pretendard, "Malgun Gothic", sans-serif; color: #2f2a22; }
-  body::before { content: ''; position: fixed; inset: -40px; background: url(../../img/ui/lesson_8_blur.webp) center / cover; filter: blur(18px) brightness(.85); }
-  .stage { position: absolute; left: 50%; top: 50%; width: min(100vw, 177.69vh); aspect-ratio: 1672 / 941; transform: translate(-50%, -50%); container-type: inline-size; background: url(../../img/ui/lesson_8.webp) center / 100% 100% no-repeat; box-shadow: 0 0 50px #0004; }
-  .at { position: absolute; display: block; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; text-decoration: none; border-radius: 1.2cqw; transition: box-shadow .2s, background .2s; }
-  .at:focus-visible { outline: .25cqw solid #b3123f; outline-offset: .2cqw; }
-  .at:hover { box-shadow: 0 0 0 .18cqw rgba(179,18,63,.35), 0 0 1.6cqw rgba(255,210,140,.7); }
-  .go { border-radius: 4cqw; }
-  .ex.playing { box-shadow: 0 0 0 .25cqw #3aa0d8, 0 0 1.8cqw rgba(58,160,216,.6); background: rgba(58,160,216,.08); }
-
-  /* 전체 보기 */
-  dialog { width: min(720px, 94vw); max-height: 88vh; color: #30241c; padding: 24px 26px 20px; border: 1px solid #b9975d; border-radius: 14px; background: linear-gradient(95deg, #edddbd, #fff6de 7%, #fff9ea 84%, #f4e7ca); box-shadow: inset 0 0 0 6px #fff9eb, inset 0 0 0 7px #cdb28a, 0 20px 80px #100c0860; }
-  dialog::backdrop { background: #2a1a0ccc; backdrop-filter: blur(3px); }
-  dialog small.k { font-weight: 800; letter-spacing: 2px; color: #775230; font-size: 13px; }
-  dialog h2 { margin: 2px 0 12px; font-size: 24px; }
-  dialog .x { position: absolute; right: 14px; top: 10px; width: 46px; height: 46px; border: 0; background: none; font: 34px/1 Georgia, serif; cursor: pointer; color: #30241c; }
-  .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 8px; max-height: calc(88vh - 120px); overflow: auto; padding: 2px; }
-  .row { display: flex; align-items: center; gap: 12px; text-align: left; padding: 10px 14px; min-height: 56px; border-radius: 10px; border: 2px solid #e2ccaa; background: #fffcf4; cursor: pointer; font: inherit; color: inherit; }
-  .row b { display: block; font-size: 17px; color: #1d3b2c; }
-  .row small { color: #6b5a40; font-size: 14px; }
-  .row:hover, .row.playing { border-color: #17635f; background: #e6f2e9; }
-  .spk { flex: none; width: 34px; height: 34px; border-radius: 50%; background: #164746 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff7df' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5h3.5L12 6v12l-4.5-3.5H4z'/%3E%3Cpath d='M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11'/%3E%3C/svg%3E") center / 20px no-repeat; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-</style>
-</head>
-<body>
-<main class="stage" aria-label="Lesson 8 생김새 말하기">
-  <h1 class="sr">2학기 Lesson 8 · 생김새 말하기</h1>
-  <a class="at back" style="left:2.15%;top:0.85%;width:12.20%;height:5.74%" href="../../index.html" aria-label="영어 허브로 돌아가기"></a>
-  <a class="at go" style="left:54.31%;top:40.81%;width:38.10%;height:9.88%" href="../../detective/game.html?ep=1" aria-label="영어 탐정 사무소 1탄 시작하기"></a>
-  <button class="at all" style="left:85.17%;top:66.52%;width:10.17%;height:5.31%" id="all" aria-label="핵심 표현 전체 보기"></button>
-  <button class="at ex" style="left:4.72%;top:74.18%;width:30.02%;height:9.99%" data-file="expr_ep1_17" data-en="What does he look like?" aria-label="What does he look like? 듣기"></button>
-  <button class="at ex" style="left:35.47%;top:74.18%;width:28.83%;height:9.99%" data-file="expr_ep1_18" data-en="What does she look like?" aria-label="What does she look like? 듣기"></button>
-  <button class="at ex" style="left:65.01%;top:74.18%;width:30.50%;height:9.99%" data-file="expr_ep1_20" data-en="He has short curly hair." aria-label="He has short curly hair. 듣기"></button>
-  <button class="at ex" style="left:4.72%;top:85.33%;width:30.02%;height:9.99%" data-file="expr_ep1_22" data-en="She has long straight hair." aria-label="She has long straight hair. 듣기"></button>
-  <button class="at ex" style="left:35.47%;top:85.33%;width:28.83%;height:9.99%" data-file="expr_ep1_25" data-en="He is wearing yellow glasses." aria-label="He is wearing yellow glasses. 듣기"></button>
-  <button class="at ex" style="left:65.01%;top:85.33%;width:30.50%;height:9.99%" data-file="expr_ep1_26" data-en="She is wearing an orange dress." aria-label="She is wearing an orange dress. 듣기"></button>
-</main>
-
-<dialog id="allbox" aria-labelledby="all-t">
-  <button class="x" aria-label="닫기">×</button>
-  <small class="k">Lesson 8 · 핵심 표현</small>
-  <h2 id="all-t">전체 듣기</h2>
-  <div class="list">
-      <button class="row" data-file="expr_ep1_17" data-en="What does he look like?"><span class="spk" aria-hidden="true"></span><span><b>What does he look like?</b><small>그는 어떻게 생겼니?</small></span></button>
-      <button class="row" data-file="expr_ep1_18" data-en="What does she look like?"><span class="spk" aria-hidden="true"></span><span><b>What does she look like?</b><small>그녀는 어떻게 생겼니?</small></span></button>
-      <button class="row" data-file="expr_ep1_19" data-en="He has short straight hair."><span class="spk" aria-hidden="true"></span><span><b>He has short straight hair.</b><small>그는 짧은 생머리야.</small></span></button>
-      <button class="row" data-file="expr_ep1_20" data-en="He has short curly hair."><span class="spk" aria-hidden="true"></span><span><b>He has short curly hair.</b><small>그는 짧은 곱슬머리야.</small></span></button>
-      <button class="row" data-file="expr_ep1_21" data-en="She has long curly hair."><span class="spk" aria-hidden="true"></span><span><b>She has long curly hair.</b><small>그녀는 긴 곱슬머리야.</small></span></button>
-      <button class="row" data-file="expr_ep1_22" data-en="She has long straight hair."><span class="spk" aria-hidden="true"></span><span><b>She has long straight hair.</b><small>그녀는 긴 생머리야.</small></span></button>
-      <button class="row" data-file="expr_ep1_23" data-en="He has blue eyes."><span class="spk" aria-hidden="true"></span><span><b>He has blue eyes.</b><small>그는 눈이 파란색이야.</small></span></button>
-      <button class="row" data-file="expr_ep1_24" data-en="He&#x27;s wearing a green T-shirt."><span class="spk" aria-hidden="true"></span><span><b>He&#x27;s wearing a green T-shirt.</b><small>그는 초록색 티셔츠를 입고 있어.</small></span></button>
-      <button class="row" data-file="expr_ep1_25" data-en="He is wearing yellow glasses."><span class="spk" aria-hidden="true"></span><span><b>He is wearing yellow glasses.</b><small>그는 노란 안경을 쓰고 있어.</small></span></button>
-      <button class="row" data-file="expr_ep1_26" data-en="She is wearing an orange dress."><span class="spk" aria-hidden="true"></span><span><b>She is wearing an orange dress.</b><small>그녀는 주황색 원피스를 입고 있어.</small></span></button>
-      <button class="row" data-file="expr_ep1_27" data-en="He&#x27;s wearing a cap."><span class="spk" aria-hidden="true"></span><span><b>He&#x27;s wearing a cap.</b><small>그는 모자를 쓰고 있어.</small></span></button>
-  </div>
-</dialog>
-
-<script type="module">
-import { play, stop } from '../../shared/voice.js';
-let cur = null;
-async function say(b) {
-  stop(); if (cur) cur.classList.remove('playing');
-  cur = b; b.classList.add('playing');
-  await play(b.dataset.file ? `../../audio/expr/${b.dataset.file}.mp3` : null, b.dataset.en, { lang: 'en' });
-  if (cur === b) { b.classList.remove('playing'); cur = null; }
-}
-document.querySelectorAll('[data-en]').forEach(b => b.onclick = () => say(b));
-const dlg = document.getElementById('allbox');
-document.getElementById('all').onclick = () => dlg.showModal();
-dlg.querySelector('.x').onclick = () => dlg.close();
-dlg.addEventListener('close', () => stop());
-</script>
-</body>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5학년 영어 허브 · Lesson 8</title>
+<link rel="preload" as="image" href="../../img/ui/lesson_8.webp">
+<link rel="stylesheet" href="../../library/style.css">
+<main></main>
+<dialog></dialog>
+<div id="notice" role="status"></div>
+<script type="module" src="../../library/app.js"></script>
 </html>

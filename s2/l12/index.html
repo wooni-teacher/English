@@ -1,88 +1,12 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Lesson 12 하고 싶은 일 말하기 · 5학년 영어 허브</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<style>
-  /* 선생님 속지 그림(1672×941)을 무대로 쓰고, 누르는 곳만 같은 비율 좌표(%)로 얹어요 */
-  * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #8a5a35; font-family: Pretendard, "Malgun Gothic", sans-serif; color: #2f2a22; }
-  body::before { content: ''; position: fixed; inset: -40px; background: url(../../img/ui/lesson_12_blur.webp) center / cover; filter: blur(18px) brightness(.85); }
-  .stage { position: absolute; left: 50%; top: 50%; width: min(100vw, 177.69vh); aspect-ratio: 1672 / 941; transform: translate(-50%, -50%); container-type: inline-size; background: url(../../img/ui/lesson_12.webp) center / 100% 100% no-repeat; box-shadow: 0 0 50px #0004; }
-  .at { position: absolute; display: block; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; text-decoration: none; border-radius: 1.2cqw; transition: box-shadow .2s, background .2s; }
-  .at:focus-visible { outline: .25cqw solid #b3123f; outline-offset: .2cqw; }
-  .at:hover { box-shadow: 0 0 0 .18cqw rgba(179,18,63,.35), 0 0 1.6cqw rgba(255,210,140,.7); }
-  .go { border-radius: 4cqw; }
-  .ex.playing { box-shadow: 0 0 0 .25cqw #3aa0d8, 0 0 1.8cqw rgba(58,160,216,.6); background: rgba(58,160,216,.08); }
-
-  /* 전체 보기 */
-  dialog { width: min(720px, 94vw); max-height: 88vh; color: #30241c; padding: 24px 26px 20px; border: 1px solid #b9975d; border-radius: 14px; background: linear-gradient(95deg, #edddbd, #fff6de 7%, #fff9ea 84%, #f4e7ca); box-shadow: inset 0 0 0 6px #fff9eb, inset 0 0 0 7px #cdb28a, 0 20px 80px #100c0860; }
-  dialog::backdrop { background: #2a1a0ccc; backdrop-filter: blur(3px); }
-  dialog small.k { font-weight: 800; letter-spacing: 2px; color: #775230; font-size: 13px; }
-  dialog h2 { margin: 2px 0 12px; font-size: 24px; }
-  dialog .x { position: absolute; right: 14px; top: 10px; width: 46px; height: 46px; border: 0; background: none; font: 34px/1 Georgia, serif; cursor: pointer; color: #30241c; }
-  .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 8px; max-height: calc(88vh - 120px); overflow: auto; padding: 2px; }
-  .row { display: flex; align-items: center; gap: 12px; text-align: left; padding: 10px 14px; min-height: 56px; border-radius: 10px; border: 2px solid #e2ccaa; background: #fffcf4; cursor: pointer; font: inherit; color: inherit; }
-  .row b { display: block; font-size: 17px; color: #1d3b2c; }
-  .row small { color: #6b5a40; font-size: 14px; }
-  .row:hover, .row.playing { border-color: #17635f; background: #e6f2e9; }
-  .spk { flex: none; width: 34px; height: 34px; border-radius: 50%; background: #164746 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff7df' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5h3.5L12 6v12l-4.5-3.5H4z'/%3E%3Cpath d='M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11'/%3E%3C/svg%3E") center / 20px no-repeat; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-</style>
-</head>
-<body>
-<main class="stage" aria-label="Lesson 12 하고 싶은 일 말하기">
-  <h1 class="sr">2학기 Lesson 12 · 하고 싶은 일 말하기</h1>
-  <a class="at back" style="left:0.96%;top:0.43%;width:11.12%;height:5.74%" href="../../index.html" aria-label="영어 허브로 돌아가기"></a>
-  <a class="at go" style="left:53.41%;top:37.19%;width:35.41%;height:9.46%" href="../../detective/game.html?ep=3" aria-label="영어 탐정 사무소 3탄 시작하기"></a>
-  <button class="at all" style="left:83.61%;top:63.34%;width:10.29%;height:5.53%" id="all" aria-label="핵심 표현 전체 보기"></button>
-  <button class="at ex" style="left:4.84%;top:71.31%;width:29.96%;height:10.41%" data-file="expr_ep3_18" data-en="What do you want to do?" aria-label="What do you want to do? 듣기"></button>
-  <button class="at ex" style="left:35.71%;top:71.31%;width:28.71%;height:10.41%" data-file="expr_ep3_20" data-en="I want to go camping." aria-label="I want to go camping. 듣기"></button>
-  <button class="at ex" style="left:65.37%;top:71.31%;width:30.02%;height:10.41%" data-file="expr_ep3_21" data-en="I want to go fishing." aria-label="I want to go fishing. 듣기"></button>
-  <button class="at ex" style="left:4.84%;top:83.10%;width:29.96%;height:10.41%" data-file="expr_ep3_23" data-en="I want to learn the guitar." aria-label="I want to learn the guitar. 듣기"></button>
-  <button class="at ex" style="left:35.71%;top:83.10%;width:28.71%;height:10.41%" data-file="expr_ep3_27" data-en="Let&#x27;s go camping." aria-label="Let&#x27;s go camping. 듣기"></button>
-  <button class="at ex" style="left:65.37%;top:83.10%;width:30.02%;height:10.41%" data-file="expr_ep3_30" data-en="That&#x27;s a good idea." aria-label="That&#x27;s a good idea. 듣기"></button>
-</main>
-
-<dialog id="allbox" aria-labelledby="all-t">
-  <button class="x" aria-label="닫기">×</button>
-  <small class="k">Lesson 12 · 핵심 표현</small>
-  <h2 id="all-t">전체 듣기</h2>
-  <div class="list">
-      <button class="row" data-file="expr_ep3_18" data-en="What do you want to do?"><span class="spk" aria-hidden="true"></span><span><b>What do you want to do?</b><small>너는 무엇을 하고 싶니?</small></span></button>
-      <button class="row" data-file="expr_ep3_19" data-en="I want to go hiking."><span class="spk" aria-hidden="true"></span><span><b>I want to go hiking.</b><small>나는 하이킹하러 가고 싶어.</small></span></button>
-      <button class="row" data-file="expr_ep3_20" data-en="I want to go camping."><span class="spk" aria-hidden="true"></span><span><b>I want to go camping.</b><small>나는 캠핑하러 가고 싶어.</small></span></button>
-      <button class="row" data-file="expr_ep3_21" data-en="I want to go fishing."><span class="spk" aria-hidden="true"></span><span><b>I want to go fishing.</b><small>나는 낚시하러 가고 싶어.</small></span></button>
-      <button class="row" data-file="expr_ep3_22" data-en="I want to go ice-skating."><span class="spk" aria-hidden="true"></span><span><b>I want to go ice-skating.</b><small>나는 스케이트 타러 가고 싶어.</small></span></button>
-      <button class="row" data-file="expr_ep3_23" data-en="I want to learn the guitar."><span class="spk" aria-hidden="true"></span><span><b>I want to learn the guitar.</b><small>나는 기타를 배우고 싶어.</small></span></button>
-      <button class="row" data-file="expr_ep3_24" data-en="I want to make a video."><span class="spk" aria-hidden="true"></span><span><b>I want to make a video.</b><small>나는 영상을 만들고 싶어.</small></span></button>
-      <button class="row" data-file="expr_ep3_25" data-en="I want to take a walk."><span class="spk" aria-hidden="true"></span><span><b>I want to take a walk.</b><small>나는 산책하고 싶어.</small></span></button>
-      <button class="row" data-file="expr_ep3_26" data-en="I want to make friends."><span class="spk" aria-hidden="true"></span><span><b>I want to make friends.</b><small>나는 친구를 사귀고 싶어.</small></span></button>
-      <button class="row" data-file="expr_ep3_27" data-en="Let&#x27;s go camping."><span class="spk" aria-hidden="true"></span><span><b>Let&#x27;s go camping.</b><small>캠핑하러 가자.</small></span></button>
-      <button class="row" data-file="expr_ep3_28" data-en="Let&#x27;s go fishing."><span class="spk" aria-hidden="true"></span><span><b>Let&#x27;s go fishing.</b><small>낚시하러 가자.</small></span></button>
-      <button class="row" data-file="expr_ep3_29" data-en="Let&#x27;s take a walk."><span class="spk" aria-hidden="true"></span><span><b>Let&#x27;s take a walk.</b><small>산책하자.</small></span></button>
-      <button class="row" data-file="expr_ep3_30" data-en="That&#x27;s a good idea."><span class="spk" aria-hidden="true"></span><span><b>That&#x27;s a good idea.</b><small>좋은 생각이야.</small></span></button>
-      <button class="row" data-file="expr_ep3_31" data-en="Let&#x27;s do it together."><span class="spk" aria-hidden="true"></span><span><b>Let&#x27;s do it together.</b><small>함께 하자.</small></span></button>
-  </div>
-</dialog>
-
-<script type="module">
-import { play, stop } from '../../shared/voice.js';
-let cur = null;
-async function say(b) {
-  stop(); if (cur) cur.classList.remove('playing');
-  cur = b; b.classList.add('playing');
-  await play(b.dataset.file ? `../../audio/expr/${b.dataset.file}.mp3` : null, b.dataset.en, { lang: 'en' });
-  if (cur === b) { b.classList.remove('playing'); cur = null; }
-}
-document.querySelectorAll('[data-en]').forEach(b => b.onclick = () => say(b));
-const dlg = document.getElementById('allbox');
-document.getElementById('all').onclick = () => dlg.showModal();
-dlg.querySelector('.x').onclick = () => dlg.close();
-dlg.addEventListener('close', () => stop());
-</script>
-</body>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5학년 영어 허브 · Lesson 12</title>
+<link rel="preload" as="image" href="../../img/ui/lesson_12.webp">
+<link rel="stylesheet" href="../../library/style.css">
+<main></main>
+<dialog></dialog>
+<div id="notice" role="status"></div>
+<script type="module" src="../../library/app.js"></script>
 </html>

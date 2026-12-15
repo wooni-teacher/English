@@ -1,85 +1,12 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Lesson 9 길 묻고 답하기 · 5학년 영어 허브</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<style>
-  /* 선생님 속지 그림(1672×941)을 무대로 쓰고, 누르는 곳만 같은 비율 좌표(%)로 얹어요 */
-  * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #8a5a35; font-family: Pretendard, "Malgun Gothic", sans-serif; color: #2f2a22; }
-  body::before { content: ''; position: fixed; inset: -40px; background: url(../../img/ui/lesson_9_blur.webp) center / cover; filter: blur(18px) brightness(.85); }
-  .stage { position: absolute; left: 50%; top: 50%; width: min(100vw, 177.69vh); aspect-ratio: 1672 / 941; transform: translate(-50%, -50%); container-type: inline-size; background: url(../../img/ui/lesson_9.webp) center / 100% 100% no-repeat; box-shadow: 0 0 50px #0004; }
-  .at { position: absolute; display: block; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; text-decoration: none; border-radius: 1.2cqw; transition: box-shadow .2s, background .2s; }
-  .at:focus-visible { outline: .25cqw solid #b3123f; outline-offset: .2cqw; }
-  .at:hover { box-shadow: 0 0 0 .18cqw rgba(179,18,63,.35), 0 0 1.6cqw rgba(255,210,140,.7); }
-  .go { border-radius: 4cqw; }
-  .ex.playing { box-shadow: 0 0 0 .25cqw #3aa0d8, 0 0 1.8cqw rgba(58,160,216,.6); background: rgba(58,160,216,.08); }
-
-  /* 전체 보기 */
-  dialog { width: min(720px, 94vw); max-height: 88vh; color: #30241c; padding: 24px 26px 20px; border: 1px solid #b9975d; border-radius: 14px; background: linear-gradient(95deg, #edddbd, #fff6de 7%, #fff9ea 84%, #f4e7ca); box-shadow: inset 0 0 0 6px #fff9eb, inset 0 0 0 7px #cdb28a, 0 20px 80px #100c0860; }
-  dialog::backdrop { background: #2a1a0ccc; backdrop-filter: blur(3px); }
-  dialog small.k { font-weight: 800; letter-spacing: 2px; color: #775230; font-size: 13px; }
-  dialog h2 { margin: 2px 0 12px; font-size: 24px; }
-  dialog .x { position: absolute; right: 14px; top: 10px; width: 46px; height: 46px; border: 0; background: none; font: 34px/1 Georgia, serif; cursor: pointer; color: #30241c; }
-  .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 8px; max-height: calc(88vh - 120px); overflow: auto; padding: 2px; }
-  .row { display: flex; align-items: center; gap: 12px; text-align: left; padding: 10px 14px; min-height: 56px; border-radius: 10px; border: 2px solid #e2ccaa; background: #fffcf4; cursor: pointer; font: inherit; color: inherit; }
-  .row b { display: block; font-size: 17px; color: #1d3b2c; }
-  .row small { color: #6b5a40; font-size: 14px; }
-  .row:hover, .row.playing { border-color: #17635f; background: #e6f2e9; }
-  .spk { flex: none; width: 34px; height: 34px; border-radius: 50%; background: #164746 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff7df' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5h3.5L12 6v12l-4.5-3.5H4z'/%3E%3Cpath d='M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11'/%3E%3C/svg%3E") center / 20px no-repeat; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-</style>
-</head>
-<body>
-<main class="stage" aria-label="Lesson 9 길 묻고 답하기">
-  <h1 class="sr">2학기 Lesson 9 · 길 묻고 답하기</h1>
-  <a class="at back" style="left:1.20%;top:0.85%;width:11.18%;height:5.31%" href="../../index.html" aria-label="영어 허브로 돌아가기"></a>
-  <a class="at go" style="left:53.29%;top:40.70%;width:33.43%;height:8.18%" href="../../detective/game.html?ep=2" aria-label="영어 탐정 사무소 2탄 시작하기"></a>
-  <button class="at all" style="left:86.00%;top:65.04%;width:10.17%;height:5.10%" id="all" aria-label="핵심 표현 전체 보기"></button>
-  <button class="at ex" style="left:3.83%;top:72.48%;width:30.26%;height:9.56%" data-file="expr_ep2_02" data-en="Where is the toy store?" aria-label="Where is the toy store? 듣기"></button>
-  <button class="at ex" style="left:35.23%;top:72.48%;width:29.61%;height:9.56%" data-file="expr_ep2_03" data-en="Where is the baseball park?" aria-label="Where is the baseball park? 듣기"></button>
-  <button class="at ex" style="left:66.03%;top:72.48%;width:30.32%;height:9.56%" data-file="expr_ep2_04" data-en="Where is the shoe store?" aria-label="Where is the shoe store? 듣기"></button>
-  <button class="at ex" style="left:3.83%;top:83.95%;width:30.26%;height:10.31%" data-file="expr_ep2_05" data-en="Go straight and turn right." aria-label="Go straight and turn right. 듣기"></button>
-  <button class="at ex" style="left:35.23%;top:83.95%;width:29.61%;height:10.31%" data-file="expr_ep2_06" data-en="Go straight two blocks and turn left." aria-label="Go straight two blocks and turn left. 듣기"></button>
-  <button class="at ex" style="left:66.03%;top:83.95%;width:30.32%;height:10.31%" data-file="expr_ep2_08" data-en="It&#x27;s on your left." aria-label="It&#x27;s on your left. 듣기"></button>
-</main>
-
-<dialog id="allbox" aria-labelledby="all-t">
-  <button class="x" aria-label="닫기">×</button>
-  <small class="k">Lesson 9 · 핵심 표현</small>
-  <h2 id="all-t">전체 듣기</h2>
-  <div class="list">
-      <button class="row" data-file="expr_ep2_01" data-en="Excuse me."><span class="spk" aria-hidden="true"></span><span><b>Excuse me.</b><small>실례합니다.</small></span></button>
-      <button class="row" data-file="expr_ep2_02" data-en="Where is the toy store?"><span class="spk" aria-hidden="true"></span><span><b>Where is the toy store?</b><small>장난감 가게는 어디에 있나요?</small></span></button>
-      <button class="row" data-file="expr_ep2_03" data-en="Where is the baseball park?"><span class="spk" aria-hidden="true"></span><span><b>Where is the baseball park?</b><small>야구장은 어디에 있나요?</small></span></button>
-      <button class="row" data-file="expr_ep2_04" data-en="Where is the shoe store?"><span class="spk" aria-hidden="true"></span><span><b>Where is the shoe store?</b><small>신발 가게는 어디에 있나요?</small></span></button>
-      <button class="row" data-file="expr_ep2_05" data-en="Go straight and turn right."><span class="spk" aria-hidden="true"></span><span><b>Go straight and turn right.</b><small>직진해서 오른쪽으로 도세요.</small></span></button>
-      <button class="row" data-file="expr_ep2_06" data-en="Go straight two blocks and turn left."><span class="spk" aria-hidden="true"></span><span><b>Go straight two blocks and turn left.</b><small>두 블록 직진해서 왼쪽으로 도세요.</small></span></button>
-      <button class="row" data-file="expr_ep2_07" data-en="Go straight two blocks and turn right."><span class="spk" aria-hidden="true"></span><span><b>Go straight two blocks and turn right.</b><small>두 블록 직진해서 오른쪽으로 도세요.</small></span></button>
-      <button class="row" data-file="expr_ep2_08" data-en="It&#x27;s on your left."><span class="spk" aria-hidden="true"></span><span><b>It&#x27;s on your left.</b><small>왼편에 있어요.</small></span></button>
-      <button class="row" data-file="expr_ep2_09" data-en="It&#x27;s on your right."><span class="spk" aria-hidden="true"></span><span><b>It&#x27;s on your right.</b><small>오른편에 있어요.</small></span></button>
-      <button class="row" data-file="expr_ep2_10" data-en="It&#x27;s next to the toy store."><span class="spk" aria-hidden="true"></span><span><b>It&#x27;s next to the toy store.</b><small>장난감 가게 옆에 있어요.</small></span></button>
-      <button class="row" data-file="expr_ep2_11" data-en="It&#x27;s next to the shoe store."><span class="spk" aria-hidden="true"></span><span><b>It&#x27;s next to the shoe store.</b><small>신발 가게 옆에 있어요.</small></span></button>
-  </div>
-</dialog>
-
-<script type="module">
-import { play, stop } from '../../shared/voice.js';
-let cur = null;
-async function say(b) {
-  stop(); if (cur) cur.classList.remove('playing');
-  cur = b; b.classList.add('playing');
-  await play(b.dataset.file ? `../../audio/expr/${b.dataset.file}.mp3` : null, b.dataset.en, { lang: 'en' });
-  if (cur === b) { b.classList.remove('playing'); cur = null; }
-}
-document.querySelectorAll('[data-en]').forEach(b => b.onclick = () => say(b));
-const dlg = document.getElementById('allbox');
-document.getElementById('all').onclick = () => dlg.showModal();
-dlg.querySelector('.x').onclick = () => dlg.close();
-dlg.addEventListener('close', () => stop());
-</script>
-</body>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5학년 영어 허브 · Lesson 9</title>
+<link rel="preload" as="image" href="../../img/ui/lesson_9.webp">
+<link rel="stylesheet" href="../../library/style.css">
+<main></main>
+<dialog></dialog>
+<div id="notice" role="status"></div>
+<script type="module" src="../../library/app.js"></script>
 </html>
