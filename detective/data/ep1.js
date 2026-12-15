@@ -252,7 +252,7 @@ const explore = {
     boutique: {
       id: 'boutique', name: '옷가게', img: E('boutique'), amb: 'town', outdoor: true, next: ['market'],
       hots: [
-        { id: 'dress', type: 'sign', label: '진열장 가격표', title: '옷가게 가격표', at: [28, 22, 14, 56], lines: [{ en: 'Dress — 20 dollars', ko: '원피스 — 20달러' }, { en: 'Sun hat — 8 dollars', ko: '햇빛 모자 — 8달러' }] },
+        { id: 'dress', type: 'sign', label: '진열장 가격표', title: '옷가게 가격표', at: [28, 22, 14, 56], lines: [{ en: 'Dress — 20,000 won', ko: '원피스 — 20,000원' }, { en: 'Sun hat — 8,000 won', ko: '햇빛 모자 — 8,000원' }] },
         { id: 'open', type: 'zoom', label: '가게 문', emoji: '🚪', title: '가게 문 팻말', en: "Sorry, we're closed today.", enKo: '오늘은 문을 닫았어요.', at: [52, 22, 16, 56] },
         back('market', '거리로 돌아가기'),
       ],
@@ -260,7 +260,7 @@ const explore = {
     store: {
       id: 'store', name: '잡화점', img: E('store'), amb: 'town', outdoor: true, next: ['market'],
       hots: [
-        { id: 'fruit', type: 'sign', label: '과일 가격표', title: '과일 상자 가격표', at: [0, 58, 40, 36], lines: [{ en: 'Oranges — 2 dollars', ko: '오렌지 — 2달러' }, { en: 'Tomatoes — 3 dollars', ko: '토마토 — 3달러' }] },
+        { id: 'fruit', type: 'sign', label: '과일 가격표', title: '과일 상자 가격표', at: [0, 58, 40, 36], lines: [{ en: 'Oranges — 2,000 won', ko: '오렌지 — 2,000원' }, { en: 'Tomatoes — 3,000 won', ko: '토마토 — 3,000원' }] },
         { id: 'door', type: 'zoom', label: '가게 안', emoji: '🛒', title: '잡화점 안', text: '선반에 병조림이 가득해요. 주인은 축제 준비로 바쁜가 봐요.', at: [37, 20, 26, 60] },
         back('market', '거리로 돌아가기'),
       ],

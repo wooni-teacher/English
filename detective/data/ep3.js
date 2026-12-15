@@ -2,7 +2,152 @@
 // 숫자 = 음성 대본 시트 '3편 대본'의 번호
 const bg = (img, emoji, label, tone) => ({ img, emoji, label, tone });
 
+// 🧭 1인칭 탐험 — 3편: Sam의 회색 집 (선생님 그림 EchoWalk)
+// 방마다 on / in / under / next to 로 말할 수 있는 물건을 숨겨 두었어요.
+const E = n => 'explore/' + n, I = n => 'explore/items/' + n;
+const back = (to, label, at = [36, 88, 28, 12]) => ({ id: 'back', type: 'exit', to, label, at, alwaysLabel: true });
+const where = (id, label, img, title, en, enKo, at) => ({ id, type: 'zoom', label, img, title, en, enKo, at });
+const explore = {
+  start: 'door',
+  intro: [
+    { who: 'hiro', text: '드디어 회색 집이에요. 문에 "Quiet, please."라고 쓰여 있어요.' },
+    { who: 'hiro', text: '집 안 물건이 어디에 있는지 영어로 살펴보며, 방마다 숨은 목소리를 찾아요!' },
+  ],
+  goal(S) {
+    return [
+      { scene: 'garden', hot: 'emma', msg: '뒷마당 정원에서 Emma를 눌러요!' },
+      { scene: 'kitchen', hot: 'emma', msg: '부엌에서 Emma를 눌러요!' },
+      { scene: 'living', hot: 'emma', msg: '거실에서 Emma를 눌러요!' },
+      { scene: 'bedroom', hot: 'emma', msg: '침실에서 Emma를 눌러요!' },
+      { scene: 'attic', hot: 'sam', msg: '다락방의 Sam을 눌러요!' },
+    ][Math.min(S.room, 4)];
+  },
+  scenes: {
+    door: {
+      id: 'door', name: '회색 집 앞', img: E('gray_closed'), states: [{ when: 'flag:grayDoor', img: E('gray_open') }], amb: 'sea', outdoor: true, next: ['hall'],
+      hots: [
+        { id: 'knock', type: 'toggle', flag: 'grayDoor', sound: 'door', show: '!flag:grayDoor', label: '문 열기', at: [35, 29, 21, 56],
+          after: [{ who: 'hiro', text: '문이 스르르 열렸어요… 조용히 들어가 봐요.' }] },
+        { id: 'enter', type: 'exit', to: 'hall', show: 'flag:grayDoor', label: '집 안으로', at: [35, 29, 21, 57] },
+        { id: 'sign', type: 'zoom', label: '문패', emoji: '🤫', title: '문에 걸린 팻말', en: 'Quiet, please.', enKo: '조용히 해 주세요.', at: [40, 36, 12, 14] },
+        { id: 'shoe', type: 'zoom', label: '옆집 신발 가게', emoji: '👢', title: '옆집 신발 가게', en: 'The gray house is next to the shoe store.', enKo: '회색 집은 신발 가게 옆에 있어요.', at: [70, 20, 26, 56] },
+      ],
+    },
+    hall: {
+      id: 'hall', name: '현관 복도', img: E('sam_hall'), amb: 'indoor', fx: ['dust'], look: 50, next: ['garden', 'kitchen', 'living', 'upstairs'],
+      arrive: [{ who: 'hiro', text: '복도예요. 정면 문은 뒷마당, 왼쪽은 부엌, 오른쪽은 거실, 계단은 2층이에요.' }],
+      hots: [
+        { id: 'garden', type: 'exit', to: 'garden', label: '뒷마당 문', at: [47, 10, 12, 52] },
+        { id: 'kitchen', type: 'exit', to: 'kitchen', label: '부엌', at: [0, 10, 20, 70],
+          lock: { open: 'room>=1', sign: 'Quiet, please.', ko: '문이 잠겼어요', style: 'note', msg: '부엌 문이 잠겨 있어요. 열쇠가 어딘가에 있을 거예요. 뒷마당부터 가 봐요!' } },
+        { id: 'living', type: 'exit', to: 'living', label: '거실', at: [78, 0, 22, 90],
+          lock: { open: 'room>=2', sign: 'Quiet, please.', ko: '문이 잠겼어요', style: 'note', msg: '거실 문이 잠겨 있어요. 부엌을 먼저 살펴봐요!' } },
+        { id: 'stairs', type: 'exit', to: 'upstairs', label: '2층 계단', at: [26, 0, 16, 72],
+          lock: { open: 'room>=3', sign: 'Quiet, please.', ko: '올라갈 수 없어요', style: 'rope', msg: '계단에 줄이 쳐져 있어요. 거실을 먼저 살펴봐요!' } },
+        where('ball', '빨간 공', I('ball'), '탁자 아래 공', 'The ball is under the table.', '공은 탁자 아래에 있어요.', [66, 70, 8, 14]),
+        where('vase', '꽃병', null, '탁자 위 꽃병', 'The vase is on the table.', '꽃병은 탁자 위에 있어요.', [62, 44, 16, 18]),
+        { id: 'out', type: 'exit', to: 'door', label: '현관 밖으로', at: [40, 88, 22, 12], alwaysLabel: true },
+      ],
+    },
+    garden: {
+      id: 'garden', name: '뒷마당 정원', img: E('sam_garden'), amb: 'garden', outdoor: true, fx: ['petals'], look: 45, next: ['hall'],
+      hots: [
+        { id: 'emma', type: 'npc', room: 0, pic: 'char/emma', label: 'Emma', at: [62, 30, 12, 60] },
+        where('hat', '밀짚모자', I('hat'), '벤치 위 밀짚모자', 'The hat is on the bench.', '모자는 벤치 위에 있어요.', [27, 48, 11, 16]),
+        where('can', '물뿌리개', null, '화분 옆 물뿌리개', 'The watering can is next to the flower pot.', '물뿌리개는 화분 옆에 있어요.', [44, 52, 10, 18]),
+        { id: 'cat', type: 'zoom', label: '고양이 집', emoji: '🐈', title: '고양이 집', text: '고양이가 쌕쌕 자고 있어요. 목소리를 잃었나 봐요.', en: 'The cat is in the cat house.', enKo: '고양이는 고양이 집 안에 있어요.', at: [80, 52, 16, 24] },
+        { id: 'line', type: 'zoom', label: '빨랫줄', emoji: '👕', title: '빨랫줄', text: '빨래가 바닷바람에 펄럭여요.', at: [56, 8, 30, 22] },
+        back('hall', '복도로'),
+      ],
+    },
+    kitchen: {
+      id: 'kitchen', name: '부엌', img: E('sam_kitchen'), amb: 'indoor', look: 40, next: ['hall'],
+      hots: [
+        { id: 'emma', type: 'npc', room: 1, pic: 'char/emma', label: 'Emma', at: [58, 30, 12, 60] },
+        where('cup', '빨간 컵', I('cup'), '식탁 위 컵', 'The cup is on the table.', '컵은 식탁 위에 있어요.', [27, 48, 7, 12]),
+        where('ball', '파란 공', I('ball'), '식탁 아래 공', 'The ball is under the table.', '공은 식탁 아래에 있어요.', [22, 74, 9, 16]),
+        { id: 'fridge', type: 'zoom', label: '냉장고', emoji: '🧊', title: '냉장고', text: '냉장고 문에 쪽지가 붙어 있어요.', en: 'There is a bottle in the cupboard.', enKo: '찬장 안에 병이 하나 있어요.', at: [29, 6, 14, 32] },
+        { id: 'cupboard', type: 'zoom', label: '찬장', emoji: '🗄️', title: '찬장', text: '찬장 안이 반짝반짝 빛나요!', at: [62, 6, 20, 24] },
+        back('hall', '복도로'),
+      ],
+    },
+    living: {
+      id: 'living', name: '거실', img: E('sam_living'), amb: 'indoor', fx: ['dust'], look: 40, next: ['hall'],
+      hots: [
+        { id: 'emma', type: 'npc', room: 2, pic: 'char/emma', label: 'Emma', at: [62, 30, 12, 60] },
+        where('glasses', '안경', I('glasses'), '탁자 위 안경', 'The glasses are on the table.', '안경은 탁자 위에 있어요.', [36, 56, 10, 10]),
+        where('ball', '빨간 공', I('ball'), '탁자 아래 공', 'The ball is under the table.', '공은 탁자 아래에 있어요.', [34, 72, 8, 14]),
+        where('hat', '파란 모자', I('cap'), '바구니 안 모자', 'The hat is in the basket.', '모자는 바구니 안에 있어요.', [2, 66, 14, 20]),
+        { id: 'photo', type: 'photo', label: '가족 사진 액자', img: I('photo_sam'), title: '벽에 걸린 오래된 사진', back: 'Sam, 10 years old. He loved singing.', backKo: '10살의 Sam. 노래하는 걸 좋아했어요.', at: [10, 12, 18, 28] },
+        back('hall', '복도로'),
+      ],
+    },
+    upstairs: {
+      id: 'upstairs', name: '2층 복도', img: E('sam_upstairs'), amb: 'indoor', fx: ['dust'], look: 50, next: ['bedroom', 'bathroom', 'attic_door'],
+      arrive: [{ who: 'hiro', text: '2층이에요! 왼쪽은 침실, 오른쪽은 욕실, 사다리 위는 다락방이에요.' }],
+      hots: [
+        { id: 'bedroom', type: 'exit', to: 'bedroom', label: '침실', at: [0, 10, 20, 64] },
+        { id: 'bathroom', type: 'exit', to: 'bathroom', label: '욕실', at: [84, 14, 16, 64] },
+        { id: 'ladder', type: 'exit', to: 'attic_door', label: '다락 사다리', at: [50, 6, 12, 62] },
+        where('ball', '빨간 공', I('ball'), '의자 아래 공', 'The ball is under the stool.', '공은 의자 아래에 있어요.', [40, 58, 8, 14]),
+        { id: 'down', type: 'exit', to: 'hall', label: '아래층으로', at: [6, 80, 30, 20], alwaysLabel: true },
+      ],
+    },
+    bedroom: {
+      id: 'bedroom', name: '침실', img: E('sam_bedroom'), amb: 'indoor', fx: ['dust'], look: 50, next: ['desk'],
+      hots: [
+        { id: 'emma', type: 'npc', room: 3, pic: 'char/emma', label: 'Emma', at: [4, 30, 11, 60] },
+        where('ball', '공', I('ball'), '침대 아래 공', 'The ball is under the bed.', '공은 침대 아래에 있어요.', [30, 66, 8, 14]),
+        where('hat', '밀짚모자', I('hat'), '가방 위 모자', 'The hat is on the suitcase.', '모자는 가방 위에 있어요.', [12, 68, 14, 16]),
+        { id: 'closet', type: 'zoom', label: '옷장', emoji: '🚪', title: '옷장', text: '옷장 안에 작은 무대 의상이 걸려 있어요.', en: 'The clothes are in the closet.', enKo: '옷은 옷장 안에 있어요.', at: [30, 8, 20, 40] },
+        { id: 'desk', type: 'exit', to: 'desk', label: '책상 가까이 보기', at: [60, 25, 36, 43] },
+        back('upstairs', '2층 복도로'),
+      ],
+    },
+    desk: {
+      id: 'desk', name: 'Sam의 책상', img: E('desk_closed'), states: [{ when: 'flag:samDesk', img: E('desk_open') }], amb: 'indoor', fx: ['dust'], next: ['bedroom'],
+      hots: [
+        { id: 'drawer', type: 'toggle', flag: 'samDesk', sound: 'drawer', show: '!flag:samDesk', label: '서랍 열기', at: [8, 69, 84, 29],
+          after: [{ who: 'hiro', text: '서랍 안에 빛나는 병과 편지가 있어요!' }] },
+        { id: 'diary', type: 'photo', label: '일기장', img: I('diary'), backImg: I('pages'), title: 'Sam의 일기장', back: 'I want to sing again. But I am afraid.', backKo: '다시 노래하고 싶어. 하지만 무서워.', at: [38, 37, 26, 27] },
+        { id: 'bottle', type: 'zoom', label: '목소리 병', img: I('bottle'), show: 'flag:samDesk', title: '서랍 속 목소리 병', text: '병 속에서 작은 노랫소리가 들려요.', en: 'The bottle is in the drawer.', enKo: '병은 서랍 안에 있어요.', at: [26, 69, 33, 24] },
+        { id: 'letter', type: 'zoom', label: '편지', img: I('letter'), show: 'flag:samDesk', title: '서랍 속 편지', en: 'Dear Echo Town, I\'m sorry.', enKo: '에코 타운에게, 미안해요.', at: [61, 68, 24, 23] },
+        back('bedroom', '침실로', [0, 0, 20, 12]),
+      ],
+    },
+    bathroom: {
+      id: 'bathroom', name: '욕실', img: E('sam_bathroom'), amb: 'indoor', look: 50, next: ['upstairs'],
+      hots: [
+        where('towel', '파란 수건', null, '욕조 위 수건', 'The towel is on the bathtub.', '수건은 욕조 위에 있어요.', [14, 56, 18, 16]),
+        where('cup', '빨간 컵', I('cup'), '세면대 위 컵', 'The cup is on the sink.', '컵은 세면대 위에 있어요.', [56, 38, 8, 12]),
+        { id: 'mirror', type: 'zoom', label: '거울', emoji: '🪞', title: '김이 서린 거울', text: '거울에 손가락으로 쓴 글씨가 보여요.', en: 'I want to sing.', enKo: '나는 노래하고 싶어.', at: [46, 8, 16, 26] },
+        back('upstairs', '2층 복도로'),
+      ],
+    },
+    attic_door: {
+      id: 'attic_door', name: '다락 문', img: E('attic_closed'), states: [{ when: 'room>=4', img: E('attic_open') }], amb: 'indoor', fx: ['dust'], next: ['attic'],
+      hots: [
+        { id: 'hatch', type: 'exit', to: 'attic', label: '다락방으로', at: [28, 0, 50, 58],
+          lock: { open: 'room>=4', say: [{ who: 'hiro', text: '다락 문에 자물쇠가 걸려 있어요. 침실에서 마지막 단서를 찾아요!' }] } },
+        { id: 'lamp', type: 'zoom', label: '벽등', emoji: '🏮', title: '벽등', text: '다락 쪽에서 작은 노랫소리가 새어 나와요.', at: [80, 20, 14, 26] },
+        back('upstairs', '2층 복도로'),
+      ],
+    },
+    attic: {
+      id: 'attic', name: '다락방', img: E('sam_attic'), amb: 'indoor', fx: ['dust'], look: 50, next: [],
+      arrive: [{ who: 'hiro', text: '목소리 병이 가득해요… 그리고 누군가 있어요.' }],
+      hots: [
+        { id: 'sam', type: 'npc', room: 4, pic: 'char/shush_cap', label: 'Sam', at: [42, 26, 16, 68] },
+        { id: 'bottles', type: 'zoom', label: '목소리 병 선반', img: I('bottle'), title: '선반 위 목소리 병들', en: 'The bottles are on the shelf.', enKo: '병들은 선반 위에 있어요.', at: [0, 4, 22, 44] },
+        where('train', '장난감 기차', null, '상자 위 장난감 기차', 'The toy train is on the box.', '장난감 기차는 상자 위에 있어요.', [6, 58, 22, 26]),
+        { id: 'boat', type: 'zoom', label: '장난감 배', emoji: '⛵', title: '책장 옆 장난감 배', text: '어린 Sam이 갖고 놀던 배 같아요.', en: 'The boat is next to the bookshelf.', enKo: '배는 책장 옆에 있어요.', at: [82, 58, 16, 26] },
+      ],
+    },
+  },
+};
+
 export default {
+  explore,
   no: 3, title: '조용한 집의 비밀', sub: 'Lesson 11 집 안 물건 말하기 · Lesson 12 하고 싶은 일 말하기',
   cover: bg('ui/title_ep3', '🏚️', '3탄 표지', 'gray'), coverText: false,
   cast: { shush: { name: 'Sam (Dr. Shush)', pic: 'char/sam' } },
