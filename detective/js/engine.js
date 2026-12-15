@@ -4,7 +4,7 @@ import { play, stop as stopVoice } from '../../shared/voice.js';
 import * as SPK from '../../shared/speak.js';
 import { get, set, isTester } from '../../shared/store.js';
 import { SCRIPT, EXPR } from '../data/script.js';
-import { initExplore, showExplore, leaveExplore, exploreHint } from './explore.js';
+import { initExplore, showExplore, leaveExplore, exploreHint, refreshExplore } from './explore.js';
 
 const $ = id => document.getElementById(id);
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -230,7 +230,7 @@ async function runCurrent() {
   const ok = await openMission(st);
   if (!ok) return;
   if (st.type === 'speak') S.speakOk++;
-  S.step = k + 1; save(); renderSteps();
+  S.step = k + 1; save(); renderSteps(); refreshExplore();
   if (st.after) await say(st.after);
   if (S.step >= r.steps.length) await solveRoom();
 }
@@ -724,6 +724,7 @@ function exploreApi() {
     get S() { return S; }, save, say, sfx, probe, fillPic, getClue, renderPieces, openNotebook, toast, go, enterRoom, talkRoom,
     stopVoice, tester: TESTER, current: () => current, level: () => S.level || 1, muted: () => isMuted(),
     dialogOpen: () => !$('dialog').classList.contains('hidden'),
+    npcMuted: i => { const r = D.rooms[i]; const k = i < S.room ? r.steps.length : i === S.room ? S.step : 0; return !!r.mute && k < (r.unmuteAt ?? 1); },
     roomStepOf: i => (i < S.room ? D.rooms[i].steps.length : i === S.room ? S.step : 0),
     sayEnglish: t => sayExpr(t),
   };

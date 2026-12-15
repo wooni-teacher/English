@@ -423,3 +423,4 @@ button { font: inherit; cursor: pointer; border: 0; color: inherit; }
 .hot .glint { width: 22px; height: 22px; margin: -11px; }
 .ins-pic.pic.half { height: 38%; }
 .flip .backside { overflow: auto; }
+.ex-npc.muted img { filter: grayscale(.85) brightness(.95) drop-shadow(0 8px 12px rgba(0,0,0,.35)); }

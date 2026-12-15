@@ -176,13 +176,14 @@ function renderHots() {
     const kind = h.type === 'exit' ? 'exit' : h.type === 'npc' ? 'npc' : 'obj';
     const done = h.type !== 'exit' && h.type !== 'npc' && (A.S.flags || {})['seen:' + cur + ':' + h.id];
     let inner = '';
-    if (h.type === 'npc') { inner = `<span class="ex-npc" data-pic="${h.pic || ''}" data-emoji="${h.emoji || '🙂'}"></span>`; }
+    const muted = h.type === 'npc' && h.room != null && A.npcMuted(h.room);
+    if (h.type === 'npc') { inner = `<span class="ex-npc ${muted ? 'muted' : ''}" data-pic="${h.pic || ''}" data-emoji="${h.emoji || '🙂'}"></span>`; }
     if (locked && h.lock.sign) inner += `<span class="ex-sign s-${h.lock.style || 'board'}"><b class="en">${esc(h.lock.sign)}</b>${h.lock.ko ? `<small>${esc(h.lock.ko)}</small>` : ''}</span>`;
     if (h.overlay && cond(h.overlay.when)) inner += `<img class="ex-over" src="../img/${h.overlay.img}.webp" alt="" onerror="this.remove()">`;
     const label = (ph || edit || h.alwaysLabel) ? `<span class="ex-tag">${h.type === 'exit' ? '➜ ' : h.type === 'npc' ? '💬 ' : '🔍 '}${esc(h.label)}</span>` : '';
     return `<button class="hot k-${kind} ${locked ? 'locked' : ''} ${done ? 'seen' : ''} ${edit ? 'edit' : ''}" style="${box(r)}" data-id="${h.id}" aria-label="${esc(h.label)}">${inner}${label}${kind !== 'npc' && !locked ? '<i class="glint"></i>' : ''}${edit ? '<i class="handle"></i>' : ''}</button>`;
   }).join('');
-  layer.querySelectorAll('.ex-npc').forEach(el => A.fillPic(el, el.dataset.pic ? [el.dataset.pic + '_happy', el.dataset.pic] : '', el.dataset.emoji));
+  layer.querySelectorAll('.ex-npc').forEach(el => A.fillPic(el, el.dataset.pic ? (el.classList.contains('muted') ? el.dataset.pic : [el.dataset.pic + '_happy', el.dataset.pic]) : '', el.dataset.emoji));
   layer.querySelectorAll('.hot').forEach(b => {
     if (editing) return bindEdit(b);
     b.onclick = e => { if (dragMoved) return; e.stopPropagation(); poke(); act(sc.hots.find(h => h.id === b.dataset.id), b); };
