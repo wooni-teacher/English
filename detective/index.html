@@ -2,67 +2,117 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>영어 탐정 사무소 · 5학년 영어 허브</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>영어 탐정 사무소 · 잃어버린 목소리</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
-<link rel="stylesheet" href="../assets/style.css">
 <style>
-  h1{font-size:40px;margin:26px 0 4px}
-  .lead{color:var(--muted);margin:0 0 18px;font-size:17px;word-break:keep-all}
-  .av{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:22px;font-weight:700}
-  .av button{padding:8px 16px;border-radius:999px;background:var(--card);border:2px solid var(--line);font-weight:700}
-  .av button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-  .eps{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
-  .ep{overflow:hidden;display:flex;flex-direction:column}
-  .ep:hover{transform:translateY(-2px)}
-  .ep .pic{height:180px;display:flex;align-items:center;justify-content:center;font-size:84px;background:linear-gradient(160deg,#ffd1dc,#ffe7a3 55%,#a8e0ff)}
-  .ep .pic img{width:100%;height:100%;object-fit:cover;display:block}
-  .ep .txt{padding:18px 22px 22px;display:flex;flex-direction:column;gap:6px}
-  .ep .step{font-weight:800;font-size:14px;color:var(--coral)}
-  .ep h2{margin:0;font-size:28px}
-  .ep .state{font-weight:800;color:var(--muted)}
-  .ep .state.done{color:var(--mint)}
-  .how{padding:20px 24px;margin:26px 0 40px}
-  .how h2{margin:0 0 6px;font-size:24px}
-  .how ul{margin:0;padding-left:20px;line-height:1.8}
+  /* 시안(1672×941) 그림을 무대로 쓰고, 눌리는 곳·진행 상황만 같은 비율 좌표(%)로 얹어요 */
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #071a2e; overflow: hidden; font-family: Pretendard, "Malgun Gothic", sans-serif; color: #fff3d6; }
+  body::before { content: ''; position: fixed; inset: -40px; background: url(../img/ui/detective_cover_blur.webp) center / cover; filter: blur(18px) brightness(.55); }
+  .stage { position: absolute; left: 50%; top: 50%; width: min(100vw, 177.69vh); aspect-ratio: 1672 / 941; transform: translate(-50%, -50%); container-type: inline-size; background: url(../img/ui/detective_cover.webp) center / 100% 100% no-repeat; box-shadow: 0 0 60px #0009; }
+  .at { position: absolute; }
+  a.at, button.at { display: block; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; text-decoration: none; border-radius: 1.2cqw; }
+  a.at:focus-visible, button.at:focus-visible { outline: .25cqw solid #f6c75e; outline-offset: .2cqw; }
+  .back { left: 1.2%; top: 1%; width: 8.4%; height: 3.8%; }
+  .back:hover { background: rgba(255,231,168,.12); }
+
+  /* 나의 탐정: 고른 쪽은 금빛 테, 안 고른 쪽은 살짝 어둡게 */
+  .av { top: 24.6%; height: 6.2%; border-radius: 3.2cqw !important; transition: box-shadow .2s, background .2s; }
+  .av.m { left: 35.1%; width: 15.2%; }
+  .av.f { left: 52.1%; width: 16%; }
+  .av.off { background: rgba(5,18,34,.55) !important; }
+  .av.on { box-shadow: 0 0 0 .22cqw #ffd77a, 0 0 1.4cqw .3cqw rgba(255,200,90,.75); }
+  .av:hover { box-shadow: 0 0 0 .18cqw #f3ce82; }
+  .av .chk { position: absolute; right: -.4cqw; top: -.6cqw; width: 1.9cqw; height: 1.9cqw; border-radius: 50%; background: #ffd77a; color: #2b1d08; font: 800 1.2cqw/1.9cqw Pretendard, sans-serif; text-align: center; display: none; }
+  .av.on .chk { display: block; }
+
+  /* 사건 카드 */
+  .card { top: 33.2%; height: 50%; border-radius: 1.4cqw !important; transition: transform .2s, box-shadow .2s; }
+  .card:hover { box-shadow: 0 0 0 .15cqw rgba(255,215,122,.6), 0 0 2.4cqw rgba(255,200,90,.35); }
+  .c1 { left: 10.8%; width: 25.4%; } .c2 { left: 37.5%; width: 25.4%; } .c3 { left: 64.1%; width: 25.4%; }
+  .row { top: 74.2%; height: 6.6%; display: flex; align-items: center; justify-content: center; gap: 1.2cqw; pointer-events: none; }
+  .r1 { left: 12%; width: 23%; } .r2 { left: 38.7%; width: 23%; } .r3 { left: 65.3%; width: 23%; }
+  .go { pointer-events: auto; display: inline-flex; align-items: center; justify-content: center; height: 100%; min-width: 11.5cqw; padding: 0 2.2cqw; border-radius: 3cqw; font: 800 1.75cqw/1 Pretendard, sans-serif; letter-spacing: .08cqw; text-decoration: none; white-space: nowrap; transition: filter .15s; }
+  .go:hover { filter: brightness(1.15); }
+  .go.gold { color: #ffe7a8; background: linear-gradient(#21302f, #0d1a1b); border: .16cqw solid #e9bd5c; box-shadow: inset 0 0 0 .22cqw #0c1617, inset 0 0 0 .34cqw rgba(233,189,92,.55), 0 0 1.2cqw rgba(255,190,80,.55); text-shadow: 0 0 .6cqw rgba(255,190,80,.7); }
+  .go.teal { color: #c9fbff; background: linear-gradient(#123437, #0a2224); border: .16cqw solid #6ff0f0; box-shadow: inset 0 0 0 .22cqw #0a1d1f, inset 0 0 0 .34cqw rgba(111,240,240,.5), 0 0 1.2cqw rgba(90,230,240,.6); text-shadow: 0 0 .6cqw rgba(110,240,250,.8); min-width: 10cqw; }
+  .prog { display: flex; flex-direction: column; align-items: flex-start; gap: .5cqw; padding-left: 1.2cqw; border-left: .08cqw solid rgba(255,255,255,.25); font: 700 1.05cqw/1 Pretendard, sans-serif; color: #f4ead6; white-space: nowrap; }
+  .dots { display: flex; gap: .45cqw; }
+  .dots i { width: 1.05cqw; height: 1.05cqw; border-radius: 50%; background: rgba(160,170,180,.55); }
+  .dots i.on { background: #8ff4ff; box-shadow: 0 0 .6cqw #6ff0f0; }
+  .badge { display: flex; align-items: center; gap: .5cqw; font: 800 1.1cqw/1.2 Pretendard, sans-serif; color: #ffe7a8; white-space: nowrap; }
+  .badge img { width: 2.6cqw; height: 2.6cqw; object-fit: contain; }
+
+  .how { left: 43.2%; top: 86.6%; width: 13.6%; height: 5.6%; border-radius: 3cqw !important; }
+  .how:hover { box-shadow: 0 0 1.2cqw rgba(255,200,90,.5); }
+
+  /* 게임 방법 */
+  dialog { width: min(640px, 92vw); color: #30241c; padding: 26px 28px 22px; border: 1px solid #b9975d; border-radius: 14px; background: linear-gradient(95deg, #edddbd, #fff6de 7%, #fff9ea 84%, #f4e7ca); box-shadow: inset 0 0 0 6px #fff9eb, inset 0 0 0 7px #cdb28a, 0 20px 80px #100c0860; }
+  dialog::backdrop { background: #071a2ecc; backdrop-filter: blur(3px); }
+  dialog small { font-weight: 800; letter-spacing: 2px; color: #775230; font-size: 13px; }
+  dialog h2 { margin: 2px 0 10px; font-size: 24px; }
+  dialog ul { margin: 0; padding-left: 20px; line-height: 1.75; font-size: 17px; word-break: keep-all; }
+  dialog .x { position: absolute; right: 16px; top: 12px; width: 46px; height: 46px; border: 0; background: none; font: 34px/1 Georgia, serif; cursor: pointer; color: #30241c; }
+  dialog .ok { margin-top: 16px; float: right; min-height: 46px; padding: 0 22px; border-radius: 24px; border: 1px solid #d9b57c; background: #164746; color: #fff7df; font: 700 17px Pretendard, sans-serif; cursor: pointer; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
-  <div class="topbar">
-    <a class="back" href="../index.html">← 영어 허브</a>
-    <span class="sp"></span>
-    <span class="title display">2학기 마무리 · Lesson 7~12</span>
-  </div>
-  <div class="wrap">
-    <h1 class="display">영어 탐정 사무소: 잃어버린 목소리 🕵️</h1>
-    <p class="lead">에코 타운 사람들이 영어로 말을 못 하게 됐어요. 견습 탐정과 히로가 영어로 말하고 써서 방을 탈출하고, 사라진 목소리를 되찾아요.</p>
-    <div class="av"><span>나의 탐정</span><button data-av="m">🧒 견습 탐정 (남)</button><button data-av="f">👧 견습 탐정 (여)</button></div>
-    <div class="eps" id="eps"></div>
-    <div class="card how">
-      <h2 class="display">이렇게 해요</h2>
-      <ul>
-        <li>탄을 시작할 때 <b>견습 · 정식 · 수석</b> 탐정 등급을 골라요. 이야기는 같고, 말하기·쓰기 방법과 힌트 수가 달라요.</li>
-        <li>🎤 말하기 주문은 <b>50점</b>이면 통과! 틀리게 말해도 괜찮아요. 크롬(Chrome)에서 해요.</li>
-        <li>방마다 목소리 조각을 하나씩 찾아요. 5개를 모으면 사건 해결!</li>
-      </ul>
-    </div>
-  </div>
+<main class="stage" aria-label="영어 탐정 사무소: 잃어버린 목소리">
+  <h1 class="sr">영어 탐정 사무소 · 잃어버린 목소리 (2학기 마무리 · Lesson 7~12)</h1>
+  <a class="at back" href="../index.html" aria-label="영어 허브로 돌아가기"></a>
+  <button class="at av m" data-av="m" aria-label="나의 탐정: 견습 탐정 (남)"><span class="chk">✓</span></button>
+  <button class="at av f" data-av="f" aria-label="나의 탐정: 견습 탐정 (여)"><span class="chk">✓</span></button>
+  <a class="at card c1" href="game.html?ep=1" aria-label="1편 축제 뒤에 사라진 목소리"></a>
+  <a class="at card c2" href="game.html?ep=2" aria-label="2편 쉿 박사를 쫓아라"></a>
+  <a class="at card c3" href="game.html?ep=3" aria-label="3편 조용한 집의 비밀"></a>
+  <div class="at row r1" id="r1"></div>
+  <div class="at row r2" id="r2"></div>
+  <div class="at row r3" id="r3"></div>
+  <button class="at how" id="how" aria-label="게임 방법 보기"></button>
+</main>
+
+<dialog id="howbox" aria-labelledby="how-t">
+  <button class="x" aria-label="닫기">×</button>
+  <small>수사 안내</small>
+  <h2 id="how-t">게임 방법</h2>
+  <ul>
+    <li>편을 시작할 때 <b>견습 · 정식 · 수석</b> 탐정 등급을 골라요. 이야기는 같고, 말하기·쓰기 방법과 힌트 수가 달라요.</li>
+    <li>그림 속 반짝이는 곳을 눌러 마을을 걸어 다니고, 사물을 조사하고, 인물에게 말을 걸어요. 화면을 끌면 옆을 둘러볼 수 있어요.</li>
+    <li>말하기 주문은 <b>50점</b>이면 통과! 틀리게 말해도 괜찮아요. 크롬(Chrome)에서 해요.</li>
+    <li>장소마다 목소리 조각을 하나씩 찾아요. 5개를 모으면 사건 해결! 길을 모르겠으면 히로 힌트를 눌러요.</li>
+    <li>기록은 이 기기에 저장돼서 다음 시간에 이어서 할 수 있어요.</li>
+  </ul>
+  <button class="ok">알겠어요</button>
+</dialog>
+
 <script type="module">
 import { get, set } from '../shared/store.js';
-import { TITLES } from './data/script.js';
-const LESS = { 1: 'Lesson 7 · 8', 2: 'Lesson 9 · 10', 3: 'Lesson 11 · 12' }, EMO = { 1: '🎪', 2: '🧭', 3: '🏚️' }, B = { 1: '🥉 견습', 2: '🥈 정식', 3: '🥇 수석' };
+const BADGE = { 1: '견습', 2: '정식', 3: '수석' };
 const badges = get('badges', {});
-function stateOf(n) { try { const s = JSON.parse(localStorage.getItem(`english-detective-ep${n}-v1`)); if (s && s.prologue && !s.done) return `▶ 이어하기 · 목소리 조각 ${s.pieces || 0}/5`; } catch (e) {} return ''; }
-document.getElementById('eps').innerHTML = [1, 2, 3].map(n => `<a class="card ep" href="game.html?ep=${n}">
-  <div class="pic" data-pic="../img/ui/title_ep${n}">${EMO[n]}</div>
-  <div class="txt"><span class="step">${n}탄 · ${LESS[n]}</span><h2 class="display">${TITLES[n]}</h2>
-  <span class="state ${badges[n] ? 'done' : ''}">${badges[n] ? `✅ 해결 · ${B[badges[n]]} 배지` : stateOf(n) || '🔍 사건 시작하기'}</span></div></a>`).join('');
-document.querySelectorAll('[data-pic]').forEach(el => { const ex = ['webp', 'png', 'jpg']; let i = 0;
-  const next = () => { if (i >= ex.length) return; const im = new Image(); im.onload = () => { el.textContent = ''; el.append(im); }; im.onerror = next; im.src = `${el.dataset.pic}.${ex[i++]}`; }; next(); });
-const paint = () => document.querySelectorAll('[data-av]').forEach(b => b.classList.toggle('on', b.dataset.av === get('avatar', '')));
+const saveOf = n => { try { return JSON.parse(localStorage.getItem(`english-detective-ep${n}-v1`)) || null; } catch (e) { return null; } };
+for (const n of [1, 2, 3]) {
+  const s = saveOf(n), row = document.getElementById('r' + n), href = `game.html?ep=${n}`;
+  if (s && s.prologue && !s.done) {
+    const p = Math.max(0, Math.min(5, s.pieces || 0));
+    row.innerHTML = `<a class="go teal" href="${href}">이어하기</a><div class="prog">목소리 조각 ${p}/5<div class="dots">${[0, 1, 2, 3, 4].map(i => `<i class="${i < p ? 'on' : ''}"></i>`).join('')}</div></div>`;
+  } else if (badges[n]) {
+    row.innerHTML = `<a class="go gold" href="${href}">다시 하기</a><div class="badge"><img src="../img/ui/badge_${badges[n]}.webp" alt="">해결 · ${BADGE[badges[n]] || ''} 배지</div>`;
+  } else {
+    row.innerHTML = `<a class="go gold" href="${href}">사건 시작하기</a>`;
+  }
+}
+const paint = () => {
+  const a = get('avatar', '');
+  document.querySelectorAll('[data-av]').forEach(b => { b.classList.toggle('on', b.dataset.av === a); b.classList.toggle('off', !!a && b.dataset.av !== a); b.setAttribute('aria-pressed', b.dataset.av === a); });
+};
 document.querySelectorAll('[data-av]').forEach(b => b.onclick = () => { set('avatar', b.dataset.av); paint(); });
 paint();
+const dlg = document.getElementById('howbox');
+document.getElementById('how').onclick = () => dlg.showModal();
+dlg.querySelectorAll('.x, .ok').forEach(b => b.onclick = () => dlg.close());
 </script>
 </body>
 </html>
