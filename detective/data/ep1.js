@@ -2,7 +2,243 @@
 // 숫자 = 음성 대본 시트 '1편 대본'의 번호 · 'c3' = '공통 대사' 3번
 const bg = (img, emoji, label, tone) => ({ img, emoji, label, tone });
 
+
+// 🧭 1인칭 탐험 — 에코 타운 (선생님 체험판 EchoWalk 연결 구조를 바탕으로 함)
+// img: img/ 아래 그림 이름(확장자 없이). states: 조건이 맞으면 바뀌는 그림(열린 대문 등).
+// at: [x, y, 너비, 높이] (그림 왼쪽 위 기준 %, 0~100) — 화면 크기와 상관없이 그림에 붙어 있어요.
+// 테스터 모드의 📐 영역 편집으로 옮긴 뒤 📋 좌표 복사 → 여기에 붙여 넣으면 돼요.
+const E = n => 'explore/' + n, I = n => 'explore/items/' + n;
+const back = (to, label, at = [36, 88, 28, 12]) => ({ id: 'back', type: 'exit', to, label, at, alwaysLabel: true });
+const explore = {
+  start: 'arrival',
+  intro: [
+    { who: 'hiro', text: '에코 타운에 도착했어요! 그림 속 반짝이는 곳을 누르면 그쪽으로 걸어가거나 조사할 수 있어요.' },
+    { who: 'hiro', text: '화면을 손가락으로 끌면 옆을 둘러볼 수 있어요. 길을 모르겠으면 저, 히로를 불러 주세요!' },
+    { who: 'hiro', text: '먼저 왼쪽 청록색 문, Emma의 집부터 가 봐요!' },
+  ],
+  goal(S) {
+    if (S.room === 0) return { scene: 'lounge', hot: 'emma', msg: 'Emma를 눌러서 이야기를 나눠요!' };
+    return [
+      null,
+      { scene: 'gate', hot: 'enter', msg: '열린 대문으로 들어가 Rose 할머니를 만나요!' },
+      { scene: 'camp', hot: 'enter', msg: '캠핑장 아치 안으로 들어가 봐요!' },
+      { scene: 'police', hot: 'door', msg: '경찰서 파란 문으로 들어가요!' },
+      { scene: 'festival', hot: 'stage', msg: '축제 무대로 가요!' },
+    ][Math.min(S.room, 4)];
+  },
+  scenes: {
+    /* ---------- 마을 입구 · Emma의 집 ---------- */
+    arrival: {
+      id: 'arrival', name: '마을 입구', img: E('arrival'), amb: 'sea', outdoor: true, fx: ['petals'], shimmer: [[60, 30, 40, 22]], look: 30, next: ['emma_door', 'stairs'],
+      hots: [
+        { id: 'door', type: 'exit', to: 'emma_door', label: 'Emma의 집', at: [4, 18, 17, 66] },
+        { id: 'stairs', type: 'exit', to: 'stairs', label: '돌계단', at: [42, 55, 36, 44] },
+        { id: 'pot', type: 'zoom', label: '화분', img: I('flowers'), title: '문 옆 화분', text: '화분에 꽂힌 작은 팻말이 있어요.', en: 'Welcome to Echo Town!', enKo: '에코 타운에 온 걸 환영해요!', at: [23, 41, 13, 34] },
+        { id: 'flags', type: 'sign', label: '축제 깃발', title: '깃발에 적힌 글씨', at: [74, 2, 26, 22], lines: [{ en: 'Echo Music Festival', ko: '에코 음악 축제' }, { en: 'This Saturday!', ko: '이번 토요일!' }] },
+      ],
+    },
+    emma_door: {
+      id: 'emma_door', name: 'Emma의 집 앞', img: E('emma_closed'), states: [{ when: 'flag:emmaDoor', img: E('emma_open') }], amb: 'town', outdoor: true, fx: ['petals'], next: ['lounge'],
+      arrive: [{ who: 'hiro', text: '초록 대문 집이에요! 문을 눌러 열어 봐요.' }],
+      hots: [
+        { id: 'knock', type: 'toggle', flag: 'emmaDoor', sound: 'door', show: '!flag:emmaDoor', label: '문 두드리기', at: [31, 9, 32, 79],
+          after: [{ who: 'emma', text: 'Come in, detectives!', ko: '들어와요, 탐정님들!' }] },
+        { id: 'enter', type: 'exit', to: 'lounge', show: 'flag:emmaDoor', label: '거실로 들어가기', at: [32, 10, 30, 82] },
+        { id: 'flowers', type: 'zoom', label: '흰 꽃 화분', img: I('flowers'), title: '흰 꽃 화분', text: '꽃이 활짝 피었어요. Emma가 매일 물을 주나 봐요.', at: [65, 36, 21, 52] },
+        { id: 'lamp', type: 'zoom', label: '문패', emoji: '🏠', title: '문 옆 문패', en: "Emma's House", enKo: 'Emma의 집', at: [66, 4, 14, 26] },
+        back('arrival', '마을 입구로', [0, 84, 28, 16]),
+      ],
+    },
+    lounge: {
+      id: 'lounge', name: 'Emma의 거실', img: [E('lounge'), 'bg/ep1_r1_home'], amb: 'indoor', fx: ['dust'], look: 55, next: ['exit_view', 'bookshelf'],
+      hots: [
+        { id: 'emma', type: 'npc', room: 0, pic: 'char/emma', label: 'Emma', at: [54, 14, 17, 76] },
+        { id: 'album', type: 'photo', label: '방학 앨범', img: 'item/camp', title: 'Emma의 방학 앨범', back: 'I went camping and saw many stars.', backKo: '나는 캠핑을 가서 별을 많이 봤어.', at: [18, 52, 34, 44] },
+        { id: 'grape', type: 'zoom', label: '포도밭 사진', emoji: '🍇', title: '앨범 속 포도밭 사진', en: 'I visited my grandma. She has a grape farm.', enKo: '할머니 댁에 갔어. 할머니는 포도밭이 있어.', at: [74, 58, 22, 30] },
+        { id: 'tea', type: 'zoom', label: '찻잔', emoji: '🍵', title: '따뜻한 찻잔', text: '아직 따뜻해요. Emma가 방금까지 차를 마시고 있었나 봐요.', at: [0, 62, 14, 22] },
+        { id: 'turnL', type: 'exit', to: 'exit_view', label: '← 현관 쪽 보기', at: [0, 4, 12, 56], alwaysLabel: true },
+        { id: 'turnR', type: 'exit', to: 'bookshelf', label: '책장 쪽 보기 →', at: [88, 4, 12, 50], alwaysLabel: true },
+      ],
+    },
+    bookshelf: {
+      id: 'bookshelf', name: 'Emma의 책장', img: E('bookshelf'), amb: 'indoor', fx: ['dust'], next: ['lounge'],
+      hots: [
+        { id: 'diary', type: 'photo', label: '빨간 일기장', img: I('diary'), backImg: I('pages'), title: 'Emma의 일기장', back: 'I visited Grandma Rose yesterday. She lost her voice, too!', backKo: '어제 Rose 할머니 댁에 갔어. 할머니도 목소리를 잃어버렸어!', at: [36, 22, 16, 22] },
+        { id: 'books', type: 'zoom', label: '책장', emoji: '📚', title: '책장', text: '여행 책이 가득해요. "Summer in Echo Town"이라는 책이 눈에 띄어요.', en: 'Summer in Echo Town', at: [6, 0, 28, 70] },
+        { id: 'desk', type: 'drawer', label: '책상 서랍', img: I('lens'), title: '책상 서랍', text: '서랍 속에 돋보기가 있어요. 탐정에게 꼭 필요한 물건이에요!', at: [44, 58, 30, 22], flag: 'lens' },
+        { id: 'window', type: 'zoom', label: '창밖', emoji: '🪟', title: '창밖 풍경', text: '창밖으로 등대가 보여요.', en: 'I can see the lighthouse.', at: [56, 0, 24, 40] },
+        { id: 'turn', type: 'exit', to: 'lounge', label: '← 거실로', at: [84, 0, 16, 96], alwaysLabel: true },
+      ],
+    },
+    exit_view: {
+      id: 'exit_view', name: '거실 현관', img: [E('exit'), E('glass_door')], amb: 'indoor', next: ['arrival', 'lounge'],
+      hots: [
+        { id: 'out', type: 'exit', to: 'arrival', sound: 'door', label: '밖으로 나가기', at: [25, 3, 40, 90] },
+        { id: 'hat', type: 'zoom', label: '모자걸이', emoji: '👒', title: '모자걸이', en: 'This is my straw hat.', enKo: '이건 내 밀짚모자야.', at: [5, 8, 16, 40] },
+        { id: 'sofa', type: 'exit', to: 'lounge', label: '거실 안쪽으로 →', at: [73, 20, 27, 80], alwaysLabel: true },
+      ],
+    },
+    /* ---------- 돌계단 · 광장 · 오르막 ---------- */
+    stairs: {
+      id: 'stairs', name: '돌계단', img: E('stairs'), amb: 'town', outdoor: true, fx: ['petals'], shimmer: [[55, 30, 45, 18]], next: ['plaza'],
+      hots: [
+        { id: 'down', type: 'exit', to: 'plaza', label: '분수 광장', at: [25, 34, 55, 52] },
+        { id: 'pot', type: 'zoom', label: '빨간 꽃 화분', emoji: '🌺', title: '화분에 끼워진 쪽지', en: 'Grandma Rose lives on the grape farm.', enKo: 'Rose 할머니는 포도밭에 살아요.', at: [84, 50, 16, 34] },
+        back('arrival', '마을 입구로', [0, 86, 26, 14]),
+      ],
+    },
+    plaza: {
+      id: 'plaza', name: '분수 광장', img: [E('plaza'), 'bg/ep2_fountain'], amb: 'town', outdoor: true, fx: ['petals'], next: ['pier', 'market', 'junction', 'uphill'],
+      arrive: [{ who: 'hiro', text: '분수 광장이에요! 여기서 마을 여기저기로 갈 수 있어요.' }],
+      hots: [
+        { id: 'fountain', type: 'zoom', label: '분수', emoji: '⛲', title: '분수', text: '분수 바닥에 동전이 반짝여요.', en: 'Make a wish!', enKo: '소원을 빌어 봐!', at: [6, 30, 22, 40] },
+        { id: 'uphill', type: 'exit', to: 'uphill', label: '분수 옆 오르막', at: [0, 13, 6, 82] },
+        { id: 'pier', type: 'exit', to: 'pier', label: '아치 너머 선착장', at: [44, 18, 15, 50] },
+        { id: 'market', type: 'exit', to: 'market', label: '상점 거리', at: [62, 22, 38, 50] },
+        { id: 'junction', type: 'exit', to: 'junction', label: '광장 건너 삼거리', at: [38, 80, 62, 20], alwaysLabel: true },
+      ],
+    },
+    uphill: {
+      id: 'uphill', name: '오르막길', img: E('uphill'), amb: 'town', outdoor: true, fx: ['petals'], next: ['arrival'],
+      hots: [
+        { id: 'up', type: 'exit', to: 'arrival', label: '계단 위 마을 입구', at: [20, 22, 45, 60] },
+        { id: 'door', type: 'exit', to: 'emma_door', label: 'Emma의 집', at: [65, 5, 16, 41] },
+        back('plaza', '분수 광장으로', [66, 86, 34, 14]),
+      ],
+    },
+    /* ---------- 삼거리 · 포도밭 ---------- */
+    junction: {
+      id: 'junction', name: '삼거리', img: E('junction'), amb: 'town', outdoor: true, fx: ['leaves'], next: ['vineyard', 'police', 'pier'],
+      arrive: [{ who: 'hiro', text: '이정표가 있어요! 영어를 읽고 갈 곳을 골라요.' }],
+      hots: [
+        { id: 'sign', type: 'sign', label: '이정표', title: '삼거리 이정표', at: [56, 3, 16, 38],
+          lines: [{ en: 'Harbor ↑', ko: '항구(선착장) ↑' }, { en: '← Vineyard', ko: '← 포도밭' }, { en: 'Police Station →', ko: '경찰서 →' }] },
+        { id: 'vineyard', type: 'exit', to: 'vineyard', label: 'Vineyard', at: [0, 44, 30, 40] },
+        { id: 'police', type: 'exit', to: 'police', label: 'Police Station', at: [74, 44, 26, 44] },
+        { id: 'harbor', type: 'exit', to: 'pier', label: 'Harbor', at: [42, 46, 14, 26] },
+        back('plaza', '분수 광장으로'),
+      ],
+    },
+    vineyard: {
+      id: 'vineyard', name: '포도밭 길', img: E('vineyard_path'), amb: 'garden', outdoor: true, fx: ['leaves'], next: ['gate'],
+      hots: [
+        { id: 'go', type: 'exit', to: 'gate', label: '포도밭 대문', at: [26, 9, 44, 60] },
+        { id: 'grapes', type: 'zoom', label: '포도송이', emoji: '🍇', title: '탐스러운 포도', en: 'I picked grapes.', enKo: '나는 포도를 땄어.', at: [0, 40, 18, 40] },
+        back('junction', '삼거리로'),
+      ],
+    },
+    gate: {
+      id: 'gate', name: '포도밭 대문', img: E('gate_closed'), states: [{ when: 'room>=1', img: E('gate_open') }], amb: 'garden', outdoor: true, fx: ['leaves'], next: ['vineyard'],
+      hots: [
+        { id: 'enter', type: 'exit', room: 1, label: '포도밭 안으로', at: [26, 35, 48, 60],
+          lock: { open: 'room>=1', say: [{ who: 'hiro', text: '대문이 꽁꽁 잠겨 있어요. 먼저 Emma의 이야기를 들어 봐요!' }] } },
+        back('vineyard', '포도밭 길로', [0, 86, 24, 14]),
+      ],
+    },
+    /* ---------- 선착장 · 해안 · 캠핑장 · 축제 ---------- */
+    pier: {
+      id: 'pier', name: '선착장', img: E('pier'), amb: 'sea', outdoor: true, shimmer: [[40, 42, 60, 50]], next: ['coast', 'festival'],
+      hots: [
+        { id: 'coast', type: 'exit', to: 'coast', label: '해안 산책로', at: [16, 36, 22, 46] },
+        { id: 'festival', type: 'exit', to: 'festival', label: '축제장으로', at: [56, 18, 30, 26] },
+        { id: 'boat', type: 'zoom', label: '보트', img: 'item/boat', title: '빨간 보트', en: 'I rode in a boat.', enKo: '나는 보트를 탔어.', at: [52, 48, 36, 32] },
+        { id: 'warehouse', type: 'exit', to: 'warehouse', label: '배달 창고', at: [0, 0, 14, 90] },
+        back('plaza', '분수 광장으로'),
+      ],
+    },
+    warehouse: {
+      id: 'warehouse', name: '배달 창고', img: E('warehouse_closed'), amb: 'sea', outdoor: true, next: ['pier'],
+      hots: [
+        { id: 'door', type: 'exit', label: '창고 문', at: [32, 36, 36, 56],
+          lock: { open: 'flag:never', sign: 'CLOSED TODAY', ko: '오늘은 문을 닫았어요', style: 'note', msg: '창고 문이 굳게 닫혀 있어요. 다음 사건에서 열릴지도 몰라요!' } },
+        { id: 'box', type: 'zoom', label: '배달 상자', emoji: '📦', title: '배달 상자', en: 'To: Echo Town Festival', enKo: '받는 곳: 에코 타운 축제', at: [10, 60, 18, 30] },
+        back('pier', '선착장으로', [64, 88, 30, 12]),
+      ],
+    },
+    coast: {
+      id: 'coast', name: '해안 산책로', img: E('coast'), amb: 'sea', outdoor: true, fx: ['petals'], shimmer: [[62, 30, 38, 30]], next: ['camp'],
+      hots: [
+        { id: 'go', type: 'exit', to: 'camp', label: '캠핑장 가는 길', at: [40, 30, 32, 54] },
+        { id: 'sunset', type: 'zoom', label: '노을 지는 바다', emoji: '🌅', title: '노을', en: 'I saw the sunset.', enKo: '나는 노을을 봤어.', at: [74, 10, 26, 30] },
+        back('pier', '선착장으로'),
+      ],
+    },
+    camp: {
+      id: 'camp', name: '캠핑장 입구', img: E('camp'), amb: 'garden', outdoor: true, next: ['coast'],
+      hots: [
+        { id: 'enter', type: 'exit', room: 2, label: '캠핑장 안으로', at: [24, 18, 50, 66],
+          lock: { open: 'room>=2', sign: 'Campers only', ko: '관리인이 잠시 자리를 비웠어요', style: 'note', msg: '"잠시 외출 중" 안내판이 걸려 있어요. 포도밭 사건부터 해결해요!' } },
+        { id: 'lantern', type: 'zoom', label: '랜턴', emoji: '🏮', title: '아치의 랜턴', en: 'I saw many stars at night.', enKo: '밤에 별을 많이 봤어.', at: [52, 10, 10, 22] },
+        back('coast', '해안 산책로로'),
+      ],
+    },
+    festival: {
+      id: 'festival', name: '축제장', img: E('festival_closed'), states: [{ when: 'room>=4', img: E('festival_open') }], amb: 'sea', outdoor: true, next: ['pier'],
+      hots: [
+        { id: 'stage', type: 'exit', room: 4, label: '축제 무대', at: [0, 12, 46, 60],
+          lock: { open: 'room>=4', say: [{ who: 'hiro', text: '빨간 밧줄이 쳐져 있어요. 축제 준비 중이래요. 경찰서에서 단서를 먼저 찾아요!' }] } },
+        { id: 'rope', type: 'zoom', label: '빨간 밧줄', emoji: '🚧', title: '밧줄 앞 안내문', show: 'room<4', en: 'Festival opens soon!', enKo: '축제가 곧 시작해요!', at: [20, 56, 60, 34] },
+        back('pier', '선착장으로', [70, 88, 30, 12]),
+      ],
+    },
+    /* ---------- 경찰서 ---------- */
+    police: {
+      id: 'police', name: '경찰서', img: E('police'), amb: 'town', outdoor: true, next: ['junction'],
+      hots: [
+        { id: 'door', type: 'exit', room: 3, label: '경찰서 문', sound: 'door', at: [36, 22, 28, 66],
+          lock: { open: 'room>=3', sign: 'Back at 3:00', ko: '3시에 돌아와요', style: 'note', msg: 'Ben 경찰관이 순찰을 나갔대요. 캠핑장 사건부터 해결해요!' } },
+        { id: 'notice', type: 'zoom', label: '문 위의 안내문', img: I('letter'), title: '문에 붙은 안내문', en: 'Have you seen this person? Please help us.', enKo: '이 사람을 본 적 있나요? 도와주세요.', at: [45, 43, 13, 20] },
+        back('junction', '삼거리로', [0, 88, 30, 12]),
+      ],
+    },
+    /* ---------- 상점 거리 · 꽃골목 · 탐정 사무소 ---------- */
+    market: {
+      id: 'market', name: '상점 거리', img: E('market'), amb: 'town', outdoor: true, fx: ['petals'], next: ['boutique', 'store', 'alley'],
+      hots: [
+        { id: 'boutique', type: 'exit', to: 'boutique', label: '옷가게', at: [0, 3, 30, 70] },
+        { id: 'store', type: 'exit', to: 'store', label: '잡화점', at: [70, 3, 30, 70] },
+        { id: 'alley', type: 'exit', to: 'alley', label: '꽃골목', at: [36, 34, 28, 46] },
+        back('plaza', '분수 광장으로'),
+      ],
+    },
+    boutique: {
+      id: 'boutique', name: '옷가게', img: E('boutique'), amb: 'town', outdoor: true, next: ['market'],
+      hots: [
+        { id: 'dress', type: 'sign', label: '진열장 가격표', title: '옷가게 가격표', at: [28, 22, 14, 56], lines: [{ en: 'Dress — 20 dollars', ko: '원피스 — 20달러' }, { en: 'Sun hat — 8 dollars', ko: '햇빛 모자 — 8달러' }] },
+        { id: 'open', type: 'zoom', label: '가게 문', emoji: '🚪', title: '가게 문 팻말', en: "Sorry, we're closed today.", enKo: '오늘은 문을 닫았어요.', at: [52, 22, 16, 56] },
+        back('market', '거리로 돌아가기'),
+      ],
+    },
+    store: {
+      id: 'store', name: '잡화점', img: E('store'), amb: 'town', outdoor: true, next: ['market'],
+      hots: [
+        { id: 'fruit', type: 'sign', label: '과일 가격표', title: '과일 상자 가격표', at: [0, 58, 40, 36], lines: [{ en: 'Oranges — 2 dollars', ko: '오렌지 — 2달러' }, { en: 'Tomatoes — 3 dollars', ko: '토마토 — 3달러' }] },
+        { id: 'door', type: 'zoom', label: '가게 안', emoji: '🛒', title: '잡화점 안', text: '선반에 병조림이 가득해요. 주인은 축제 준비로 바쁜가 봐요.', at: [37, 20, 26, 60] },
+        back('market', '거리로 돌아가기'),
+      ],
+    },
+    alley: {
+      id: 'alley', name: '꽃골목', img: E('alley'), amb: 'town', outdoor: true, fx: ['petals'], next: ['pier', 'office'],
+      hots: [
+        { id: 'arch', type: 'exit', to: 'pier', label: '아치 너머 바다', at: [46, 14, 34, 60] },
+        { id: 'office', type: 'exit', to: 'office', label: '탐정 사무소', at: [3, 5, 22, 82] },
+        { id: 'bike', type: 'zoom', label: '자전거', emoji: '🚲', title: '바구니 달린 자전거', en: 'I rode a bike.', enKo: '나는 자전거를 탔어.', at: [8, 50, 22, 44] },
+        back('market', '상점 거리로', [62, 88, 30, 12]),
+      ],
+    },
+    office: {
+      id: 'office', name: '탐정 사무소', img: E('office'), amb: 'town', outdoor: true, next: ['alley'],
+      hots: [
+        { id: 'door', type: 'zoom', label: '사무소 문', img: I('lens'), title: '우리 탐정 사무소', text: '사건을 해결하고 돌아올 우리 사무소예요. 지금은 수사 중!', en: 'Detective Office', at: [34, 3, 31, 92] },
+        { id: 'mail', type: 'zoom', label: '우편함', img: I('letter'), title: '우편함 속 편지', en: 'Dear Detectives, please find our voices.', enKo: '탐정님들께, 우리 목소리를 찾아 주세요.', at: [65, 40, 10, 23] },
+        back('alley', '꽃골목으로', [0, 88, 30, 12]),
+      ],
+    },
+  },
+};
+
 export default {
+  explore,
   no: 1, title: '축제 뒤에 사라진 목소리', sub: 'Lesson 7 지난 일 말하기 · Lesson 8 생김새 말하기',
   cover: bg('ui/title_ep1', '🎪', '1탄 표지', 'fest'),
   prologue: [

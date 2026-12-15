@@ -4,6 +4,7 @@ import { play, stop as stopVoice } from '../../shared/voice.js';
 import * as SPK from '../../shared/speak.js';
 import { get, set, isTester } from '../../shared/store.js';
 import { SCRIPT, EXPR } from '../data/script.js';
+import { initExplore, showExplore, leaveExplore, exploreHint } from './explore.js';
 
 const $ = id => document.getElementById(id);
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -142,14 +143,14 @@ function toast(msg, ms = 2400) { const t = $('toast'); t.textContent = msg; t.cl
 /* ---------------- 시간 ---------------- */
 const fmt = sec => { sec = Math.max(0, Math.floor(sec)); return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`; };
 setInterval(() => {
-  if (!['scr-map', 'scr-room'].includes(current) || S.done || document.hidden) return;
+  if (!['scr-map', 'scr-room', 'scr-explore'].includes(current) || S.done || document.hidden) return;
   S.elapsed++;
   document.querySelectorAll('.t-left').forEach(el => el.textContent = fmt(40 * 60 - S.elapsed));
   if (S.elapsed % 5 === 0) save();
 }, 1000);
 function renderPieces() {
   const html = '🎵 ' + Array.from({ length: 5 }, (_, i) => `<i class="pc ${i < S.pieces ? 'on' : ''}"></i>`).join('');
-  $('map-pieces').innerHTML = html; $('room-pieces').innerHTML = html;
+  $('map-pieces').innerHTML = html; $('room-pieces').innerHTML = html; $('ex-pieces').innerHTML = html;
 }
 
 /* ---------------- 난이도 ---------------- */
@@ -165,6 +166,7 @@ function pickLevel() {
 
 /* ---------------- 지도 ---------------- */
 async function toMap() {
+  if (D.explore) return showExplore(S.scene);
   await go('scr-map', () => {
     fillBg($('map-bg'), D.map.bg);
     $('map-title').textContent = '📍 ' + D.map.title;
@@ -192,6 +194,7 @@ let RI = 0;
 const room = () => D.rooms[RI];
 const roomStep = () => (RI < S.room ? room().steps.length : RI === S.room ? S.step : 0);
 async function enterRoom(i) {
+  leaveExplore();
   RI = i; const r = room();
   if (TESTER && i > S.room) { S.room = i; S.step = 0; save(); }
   await go('scr-room', () => {
@@ -238,7 +241,7 @@ async function solveRoom() {
   if (r.done) await say(r.done);
   for (const c of r.clues || []) await getClue(c);
   if (S.room >= D.rooms.length) return playEnding();
-  toast('🗺️ 지도에 다음 장소가 열렸어요!');
+  toast(D.explore ? '🧭 에코 타운에 새로운 길이 열렸어요!' : '🗺️ 지도에 다음 장소가 열렸어요!');
   await toMap();
 }
 function pieceFx() {
@@ -264,9 +267,10 @@ function showOverlayCard(html, onClose) {
 
 /* ---------------- 힌트 ---------------- */
 async function roomHint() {
+  if (current === 'scr-explore') return exploreHint();
   if (current !== 'scr-room') { const r = D.rooms[Math.min(S.room, D.rooms.length - 1)]; return hiro(`지금은 ${S.room + 1}번 ${r.name}에 갈 차례예요. 지도에서 빛나는 곳을 눌러요!`); }
   const r = room(), k = roomStep();
-  if (k >= r.steps.length) return hiro('이 방은 이미 해결했어요! 지도로 나가서 다음 장소로 가요.');
+  if (k >= r.steps.length) return hiro(`이 방은 이미 해결했어요! ${D.explore ? '밖으로' : '지도로'} 나가서 다음 장소로 가요.`);
   const st = r.steps[k], max = LV[S.level || 1].hints, used = S.hintsUsed[RI] || 0;
   if (used >= max) { return say(['c8']); }
   const list = [].concat(st.hint || [], r.hints || []);
@@ -701,6 +705,29 @@ async function continueGame() {
   await toMap();
 }
 
+async function talkRoom(i) {
+  RI = i; const r = room();
+  if (!S.intro[i]) { S.intro[i] = true; save(); await say(r.intro); }
+  const k = roomStep();
+  if ((i === S.room || TESTER) && k < r.steps.length) {
+    // 미션을 하나 통과하면 다음 미션으로 바로 이어가요 (창을 닫으면 멈춤)
+    let before;
+    do { before = S.step; await runCurrent(); } while (S.room === i && S.step > before && S.step < r.steps.length);
+    return;
+  }
+  if (i > S.room) return hiro('아직은 이야기할 때가 아니에요. 먼저 다른 곳을 조사해요!');
+  return say(r.replay || r.intro);
+}
+function exploreApi() {
+  return {
+    get S() { return S; }, save, say, sfx, probe, fillPic, getClue, renderPieces, openNotebook, toast, go, enterRoom, talkRoom,
+    stopVoice, tester: TESTER, current: () => current, level: () => S.level || 1, muted: () => isMuted(),
+    dialogOpen: () => !$('dialog').classList.contains('hidden'),
+    roomStepOf: i => (i < S.room ? D.rooms[i].steps.length : i === S.room ? S.step : 0),
+    sayEnglish: t => sayExpr(t),
+  };
+}
+
 function bind() {
   document.addEventListener('pointerdown', unlockAudio, { capture: true });
   $('dialog').addEventListener('click', dialogTap);
@@ -740,6 +767,7 @@ async function boot() {
   fillBg($('title-bg'), D.cover, () => { if (D.coverText !== false) $('scr-title').classList.add('has-art'); });
   for (const [k, v] of Object.entries(D.cast || {})) PEOPLE[k] = { ...PEOPLE[k], ...v };
   bind();
+  if (D.explore) { initExplore(exploreApi(), D.explore); $('room-exit').textContent = '← 밖으로'; initPics($('scr-explore')); }
   const saved = load();
   if (saved && saved.prologue && !saved.done) { S = saved; $('btn-continue').classList.remove('hidden'); }
   else if (saved) S = saved;

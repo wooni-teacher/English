@@ -321,3 +321,105 @@ button { font: inherit; cursor: pointer; border: 0; color: inherit; }
 #scr-title.has-art .eyebrow, #scr-title.has-art h1, #scr-title.has-art .title-sub { display: none; }
 .opt .pic.photo + .o-t { margin-top: 2px; }
 .kp-pic.wide { width: min(380px, 85%); border-radius: 12px; }
+
+/* ===== 1인칭 탐험 ===== */
+#ex-view { position: absolute; inset: 0; overflow: hidden; background: #0e1626; touch-action: none; cursor: grab; }
+#ex-view:active { cursor: grabbing; }
+.ex-stage { position: absolute; left: 0; top: 0; transition: none; will-change: transform; }
+.ex-stage .ex-bg { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+.ex-ph { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; pointer-events: none; }
+.ex-tint { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; transition: background 2s; }
+.ex-fx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.petal { position: absolute; top: -6%; font-style: normal; font-size: 22px; opacity: .85; animation: petal linear infinite; }
+.petal.leaf { font-size: 20px; }
+@keyframes petal { 0% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(40px, 55vh) rotate(160deg); } 100% { transform: translate(-20px, 110vh) rotate(340deg); } }
+.mote { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: rgba(255,240,200,.8); box-shadow: 0 0 6px rgba(255,230,160,.9); animation: mote 7s ease-in-out infinite; }
+@keyframes mote { 50% { transform: translate(14px, -24px); opacity: .3; } }
+.ex-shimmer { position: absolute; pointer-events: none; background: repeating-linear-gradient(100deg, transparent 0 30px, rgba(255,255,255,.22) 34px, transparent 40px); background-size: 200% 100%; mix-blend-mode: screen; animation: shimmer 6s linear infinite; opacity: .55; -webkit-mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent); mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent); }
+@keyframes shimmer { to { background-position: -200% 0; } }
+.ex-hots { position: absolute; inset: 0; }
+.hot { position: absolute; background: transparent; border-radius: 14px; padding: 0; transition: box-shadow .2s, background .2s; }
+@media (hover: hover) { .hot:hover { box-shadow: 0 0 0 3px rgba(255,236,170,.85), 0 0 24px rgba(255,220,120,.7); background: rgba(255,240,190,.12); } }
+.hot .glint { position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px; border-radius: 50%; background: radial-gradient(circle, #fff 0 25%, rgba(255,235,150,.85) 40%, transparent 70%); animation: glint 2.8s ease-in-out infinite; pointer-events: none; }
+.hot.seen .glint { opacity: .25; animation: none; }
+.hot.k-exit .glint { background: radial-gradient(circle, #fff 0 22%, rgba(150,220,255,.9) 42%, transparent 72%); }
+@keyframes glint { 0%, 100% { transform: scale(.6); opacity: .35; } 50% { transform: scale(1.35); opacity: 1; } }
+.hot.guide { animation: guide 1s ease-in-out 5; box-shadow: 0 0 0 4px #ffd54a, 0 0 30px #ffd54a; }
+@keyframes guide { 50% { box-shadow: 0 0 0 8px rgba(255,213,74,.4), 0 0 44px #ffd54a; } }
+.hot.nope { animation: nope .35s; }
+@keyframes nope { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.ex-tag { position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); background: rgba(15,24,45,.85); color: #fff; font-family: Jua; font-size: 15px; padding: 2px 10px; border-radius: 10px; white-space: nowrap; pointer-events: none; }
+.ex-stage.placeholder .hot { border: 2px dashed rgba(255,255,255,.75); background: rgba(255,255,255,.12); }
+.hot.edit { border: 2px dashed #ff4d8d !important; background: rgba(255,77,141,.15) !important; cursor: move; }
+.hot .handle { position: absolute; right: -8px; bottom: -8px; width: 18px; height: 18px; border-radius: 4px; background: #ff4d8d; cursor: nwse-resize; }
+.ex-npc { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; pointer-events: none; }
+.ex-npc img { max-width: 100%; max-height: 100%; object-fit: contain; object-position: bottom; filter: drop-shadow(0 8px 12px rgba(0,0,0,.35)); }
+.ex-npc .ph { font-style: normal; font-size: 80px; }
+.hot.k-npc { border-radius: 30px; }
+.ex-over { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+/* 환경 속 잠금 표시 */
+.ex-sign { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-3deg); display: flex; flex-direction: column; align-items: center; padding: 8px 14px; min-width: 120px; text-align: center; pointer-events: none; box-shadow: 0 6px 14px rgba(0,0,0,.35); }
+.ex-sign b { font-size: 17px; line-height: 1.2; }
+.ex-sign small { font-size: 12px; margin-top: 2px; }
+.ex-sign.s-board { background: linear-gradient(#b7834f, #8f6137); color: #fff8e6; border: 3px solid #6b4423; border-radius: 8px; }
+.ex-sign.s-work { background: repeating-linear-gradient(-45deg, #ffcc00 0 14px, #222 14px 28px); color: #fff; border-radius: 6px; text-shadow: 0 1px 3px #000; }
+.ex-sign.s-work b, .ex-sign.s-work small { background: rgba(0,0,0,.55); padding: 0 6px; border-radius: 4px; }
+.ex-sign.s-rope { background: none; box-shadow: none; transform: translate(-50%, -50%); width: 100%; }
+.ex-sign.s-rope::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 7px; background: repeating-linear-gradient(90deg, #c8102e 0 18px, #fff 18px 36px); border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,.4); }
+.ex-sign.s-rope b, .ex-sign.s-rope small { position: relative; background: #fff8e6; color: #8a1a1a; padding: 2px 8px; border-radius: 6px; }
+.ex-sign.s-note { background: #fffdf2; color: #333; border-radius: 3px; transform: translate(-50%, -50%) rotate(4deg); font-family: 'Comic Sans MS', Pretendard, cursive; }
+.ex-sign.s-note::before { content: '📌'; position: absolute; top: -12px; }
+.hot.locked { cursor: not-allowed; }
+/* 이동 연출 */
+.ex-stage.leave { transition: transform .6s ease-in, opacity .6s ease-in; transform: scale(1.75); opacity: 0; }
+.ex-stage.leave-back { transition: transform .55s ease-in, opacity .55s; transform: scale(.88); opacity: 0; }
+.ex-stage.enter { animation: exIn .52s ease-out; }
+.ex-stage.enter-back { animation: exInBack .52s ease-out; }
+@keyframes exIn { from { transform: scale(1.1); opacity: 0; } }
+@keyframes exInBack { from { transform: scale(1.18); opacity: 0; } }
+#ex-view.bob { animation: bob .3s ease-in-out 2; }
+@keyframes bob { 50% { transform: translateY(5px) rotate(.25deg); } }
+#ex-fade { position: absolute; inset: 0; background: #0e1626; opacity: 0; pointer-events: none; transition: opacity .18s; }
+#ex-fade.on { opacity: 1; }
+.ex-look { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); background: rgba(15,24,45,.75); color: #fff; padding: 6px 16px; border-radius: 999px; font-size: 15px; pointer-events: none; animation: fadeHint 6s forwards; }
+@keyframes fadeHint { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
+#scr-explore .room-btns { flex-direction: column; }
+/* 조사 창 */
+#ex-inspect { z-index: 45; }
+#ex-inspect.pop .ins-box { animation: dpop .25s; }
+.ins-box { background: var(--cream); border-radius: 24px; padding: 18px 22px; width: min(620px, 100%); max-height: calc(100% - 10px); overflow: auto; display: flex; flex-direction: column; align-items: center; gap: 10px; box-shadow: 0 12px 40px rgba(0,0,0,.45); }
+.ins-title { font-family: Jua; font-size: 26px; color: var(--navy); }
+.ins-pic.pic { width: min(520px, 100%); height: min(46vh, 360px); border-radius: 14px; background: #f3ead7; }
+.ins-pic.pic img { object-fit: contain; }
+.ins-emo { font-size: 110px; }
+.ins-text { color: #4a3a20; font-size: 18px; text-align: center; word-break: keep-all; }
+.ins-en { font-size: 24px; font-weight: 800; color: #12345e; text-align: center; }
+.ins-btns { display: flex; gap: 10px; }
+.ins-sign { background: linear-gradient(#b7834f, #8f6137); border: 4px solid #6b4423; border-radius: 12px; padding: 14px 20px; display: flex; flex-direction: column; gap: 8px; min-width: min(420px, 100%); }
+.sg-line { background: #f6e7c8; border-radius: 6px; padding: 6px 12px; display: flex; flex-direction: column; }
+.sg-line .en { font-size: 22px; font-weight: 800; color: #3a2a12; }
+.sg-line small { color: #6b5a40; }
+.flip { position: relative; width: min(520px, 100%); height: min(46vh, 360px); perspective: 1000px; cursor: pointer; }
+.flip .face { position: absolute; inset: 0; backface-visibility: hidden; transition: transform .6s; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 14px; }
+.flip .face .ins-pic.pic { height: calc(100% - 26px); }
+.flip .backside { transform: rotateY(180deg); background: #fffaf0; border: 2px solid #e6d6b0; }
+.flip.flipped .front { transform: rotateY(-180deg); } .flip.flipped .backside { transform: rotateY(0); }
+.ins-back { font-family: 'Comic Sans MS', Pretendard, cursive; font-size: 24px; color: #3a2a12; text-align: center; padding: 10px; }
+.drawer { position: relative; width: min(520px, 100%); display: flex; flex-direction: column; align-items: center; }
+.dr-box { font-size: 80px; }
+.dr-in { max-height: 0; overflow: hidden; transition: max-height .6s ease-out; width: 100%; display: flex; justify-content: center; }
+.drawer.opened .dr-in { max-height: 420px; }
+.dr-in .ins-pic.pic { height: min(38vh, 300px); }
+.opt-row { display: flex; gap: 10px; align-items: center; font-size: 18px; width: 100%; padding: 8px 4px; border-bottom: 1px dashed #e6d6b0; }
+.opt-row input { width: 22px; height: 22px; }
+.ex-stage.swap { transition: opacity .25s, filter .25s; opacity: .15; filter: blur(3px); }
+.ins-pic.pic.half { height: 60%; background: transparent; }
+.ins-pic.pic img { object-fit: contain; }
+.flip { height: min(54vh, 420px); }
+.flip .backside { padding: 10px; gap: 6px; justify-content: flex-start; overflow: hidden; }
+.ins-pic.pic.half { height: 48%; flex: none; }
+.ins-back { font-size: 20px; padding: 4px 8px; }
+.flip .backside small { color: #6b5a40; font-size: 15px; }
+.hot .glint { width: 22px; height: 22px; margin: -11px; }
+.ins-pic.pic.half { height: 38%; }
+.flip .backside { overflow: auto; }
